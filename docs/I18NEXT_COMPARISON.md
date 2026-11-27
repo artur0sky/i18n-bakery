@@ -611,3 +611,19 @@ Review the compatibility matrix and current plan before choosing a migration pat
 [⭐ Star on GitHub](https://github.com/artur0sky/i18n-bakery) | [📦 View on NPM](https://www.npmjs.com/package/@i18n-bakery/core)
 
 </div>
+
+
+## Gap analysis (i18next 27.2.10, verified against source)
+
+Implemented compatibly: `BrowserLanguageDetector` (i18next-browser-languagedetector options), explicit `locale` > detector > `fallbackLocale` precedence, `cimode`.
+
+Open opportunities, in priority order (not parity claims):
+
+1. Fallback chains (`fallbackLng` arrays/maps), `nonExplicitSupportedLngs`, `load`.
+2. Per-call `lng` option in `t()`.
+3. CLDR plural suffixes with `_zero`, ordinals and context variants by default per language.
+4. Configurable `nsSeparator`/`keySeparator` and nested-first lookup; default namespace `translation`.
+5. `returnNull`, `returnEmptyString`, `returnObjects`.
+6. `escapeValue` opt-out, `{{- value}}`, Intl formatting syntax.
+7. `$t(key)` nesting with cycle detection.
+8. Separate `parseMissingKeyHandler` and `missingKeyHandler`.

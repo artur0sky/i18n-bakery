@@ -74,6 +74,12 @@ describe('BrowserLanguageDetector (i18next-browser-languagedetector parity)', ()
 });
 
 describe('I18nService + detector (migration from i18next)', () => {
+  it('cimode returns the bare key like i18next', () => {
+    const i18n = new I18nService({ locale: 'cimode', defaultNamespace: 'c' });
+    i18n.addTranslations('cimode', 'c', { a: 'Hello' });
+    expect(i18n.t('c:a', 'Default')).toBe('a');
+  });
+
   it('uses the detected locale when `locale` is omitted, limited by supportedLocales', () => {
     const detector = new BrowserLanguageDetector({}, env());
     const i18n = new I18nService({ fallbackLocale: 'en', supportedLocales: ['en', 'fr'], plugins: [detector] });

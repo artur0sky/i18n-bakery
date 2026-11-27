@@ -224,7 +224,8 @@ export class I18nService {
 
     const { namespace, key: actualKey } = this.parseKey(key);
 
-    // Per-text flags travel with the vars object but are not interpolation data
+    // i18next `cimode`: return the key untouched so CI/QA can spot untranslated UI
+    if (this.currentLocale === 'cimode') return actualKey;     // Per-text flags travel with the vars object but are not interpolation data
     const callOptions: TranslateCallOptions = vars ?? {};
     const autoTranslate = callOptions.autoTranslate ?? this.autoTranslateDefault;
     if (typeof callOptions.speechable === 'boolean') {
