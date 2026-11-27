@@ -8,22 +8,27 @@ import {
   NumberFormatPlugin,
   CapitalizePlugin,
   ChromeTranslator,
+  BrowserLanguageDetector,
 } from "@i18n-bakery/core";
 
 // Initialize plugins
 const httpBackend = new HttpBackend();
 const numberFormat = new NumberFormatPlugin();
 const capitalize = new CapitalizePlugin();
+// i18next-compatible detection: ?lng=, cookie, localStorage, navigator, <html lang>
+const detector = new BrowserLanguageDetector();
 
 const config = {
-  locale: "en-US",
+  // No `locale`: the detector picks it, falling back to fallbackLocale
   fallbackLocale: "en-US",
   supportedLocales: ["en-US", "es-MX", "it", "jp"],
   defaultNamespace: "common",
-  plugins: [httpBackend, numberFormat, capitalize],
+  plugins: [httpBackend, numberFormat, capitalize, detector],
   loader: httpBackend,
   // Fills keys missing in the active locale from en-US using the Chromium Translator API
   machineTranslator: new ChromeTranslator(),
+  autoTranslate: true,
+  speechable: false, // only texts marked speechable are read aloud
   debug: false,
 };
 

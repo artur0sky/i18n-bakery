@@ -15,7 +15,7 @@ export const Header: React.FC = () => {
         <h1 className="text-3xl font-bold text-gray-900 tracking-tight">{t('welcome')}</h1>
         <p className="mt-2 text-gray-500 text-lg">{t('description')}</p>
         <div className="mt-3 flex gap-2">
-          <SpeakButton text={t('description')} label="🔊" className="px-3 py-1 text-sm rounded-md border border-gray-300 bg-white hover:bg-gray-50" />
+          <SpeakButton i18nKey="description" speechable label="🔊" className="px-3 py-1 text-sm rounded-md border border-gray-300 bg-white hover:bg-gray-50" />
           <TranslationPackButton className="px-3 py-1 text-sm rounded-md border border-blue-300 bg-blue-50 text-blue-800 hover:bg-blue-100" />
         </div>
       </div>

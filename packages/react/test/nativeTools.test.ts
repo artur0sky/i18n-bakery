@@ -34,6 +34,17 @@ describe('native tools UI', () => {
     expect(await screen.findByRole('button', { name: 'Listen' })).toBeTruthy();
   });
 
+  it('i18nKey buttons follow the speechable flags', async () => {
+    vi.stubGlobal('speechSynthesis', { speak: vi.fn(), cancel: vi.fn() });
+    vi.stubGlobal('SpeechSynthesisUtterance', class {});
+    const off = mount(config('available'), React.createElement(SpeakButton, { i18nKey: 'a', defaultText: 'Hi' }));
+    await new Promise(r => setTimeout(r, 10));
+    expect(off.container.querySelector('button')).toBeNull();
+    cleanup();
+    mount(config('available'), React.createElement(SpeakButton, { i18nKey: 'a', defaultText: 'Hi', speechable: true, label: 'Listen' }));
+    expect(await screen.findByRole('button', { name: 'Listen' })).toBeTruthy();
+  });
+
   it('hides the pack button unless a download is needed', async () => {
     const { container } = mount(config('available'), React.createElement(TranslationPackButton));
     await new Promise(r => setTimeout(r, 10));

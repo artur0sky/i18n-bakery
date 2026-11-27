@@ -3,8 +3,14 @@ import { useMachineTranslation, useSpeech } from './useNativeTools';
 import { useI18n } from './I18nProvider';
 
 export interface SpeakButtonProps {
-  /** Plain text to read aloud (never rendered as HTML). */
-  text: string;
+  /** Plain text to read aloud (never rendered as HTML). Ignored when `i18nKey` is set. */
+  text?: string;
+  /** Translation key to read; the button follows the `speechable` flags for it. */
+  i18nKey?: string;
+  /** Default text for `i18nKey`. */
+  defaultText?: string;
+  /** Per-text override of the global `speechable` flag. */
+  speechable?: boolean;
   /** Defaults to the active locale. */
   locale?: string;
   label?: string;
@@ -13,11 +19,16 @@ export interface SpeakButtonProps {
 }
 
 /**
- * Renders nothing when the browser has no speech engine.
+ * Renders nothing when the browser has no speech engine, or when `i18nKey`
+ * is not speechable (global flag + per-text override).
  */
-export const SpeakButton: React.FC<SpeakButtonProps> = ({ text, locale, label = 'Listen', children, className }) => {
+export const SpeakButton: React.FC<SpeakButtonProps> = ({ text, i18nKey, defaultText, speechable, locale, label = 'Listen', children, className }) => {
+  const { i18n } = useI18n();
   const { supported, speaking, speak, cancel } = useSpeech();
   if (!supported) return null;
+  if (i18nKey !== undefined && !i18n.isSpeechable(i18nKey, speechable)) return null;
+  const content = i18nKey !== undefined ? i18n.t(i18nKey, defaultText ?? i18nKey) : text ?? '';
+  if (!content) return null;
 
   return (
     <button
@@ -25,7 +36,7 @@ export const SpeakButton: React.FC<SpeakButtonProps> = ({ text, locale, label = 
       className={className}
       aria-label={label}
       aria-pressed={speaking}
-      onClick={() => (speaking ? cancel() : speak(text, locale).catch(() => undefined))}
+      onClick={() => (speaking ? cancel() : speak(content, locale).catch(() => undefined))}
     >
       {children ?? label}
     </button>

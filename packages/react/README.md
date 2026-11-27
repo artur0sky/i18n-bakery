@@ -124,13 +124,14 @@ With `machineTranslator: new ChromeTranslator()` in the config (see [`@i18n-bake
 import { SpeakButton, TranslationPackButton, useSpeech, useMachineTranslation } from '@i18n-bakery/react'
 
 <TranslationPackButton />   {/* only when the language pack still needs a user-initiated download */}
-<SpeakButton text={t('description')} label="Listen" />
+<SpeakButton i18nKey="description" defaultText="Welcome" speechable label="Listen" />
+<SpeakButton text="Any plain text" label="Listen" />
 
 const { supported, speak } = useSpeech()
 const { status, progress, prepare } = useMachineTranslation()
 ```
 
-`SpeakButton` reads plain text aloud in the active locale (override with `locale`).
+`SpeakButton` reads text aloud in the active locale (override with `locale`). With `i18nKey` it renders only when the text is speechable: the global `speechable` config flag, overridden by the `speechable` prop in either direction. With `text` it always renders when speech is supported.
 
 ---
 

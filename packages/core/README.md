@@ -224,7 +224,56 @@ Rules of the oven:
 - Placeholders (`{{name}}`, `{name}`) must survive translation unchanged, otherwise the result is discarded. ICU plural/select messages, texts over 2000 characters and same-language locales (`en-US` → `en-GB`) are skipped. Plural lookups (`count`) are not machine translated yet.
 - Regional tags are tried first (`pt-BR`), then the primary subtag (`pt`). Tags are validated as BCP 47 before reaching the browser.
 - The result is plain text; keep rendering it as text and never inject it as HTML.
-- Works with language detection: detectors (plugins of type `detector`, see WORKPLAN phase 17) only decide the locale passed to `setLocale()`. `LanguageDetectorPlugin`, `isLanguageDetector()` and `normalizeLanguageTag()` define and validate that contract.
+- Works with language detection: add a detector plugin (see below). Detected languages feed the same `locale` used as the translation target; the source language is `fallbackLocale` (or `autoTranslateOptions.sourceLocale`).
+
+#### Flags: global and per text
+
+```typescript
+const i18n = initI18n({
+  fallbackLocale: 'en',
+  machineTranslator: new ChromeTranslator(),
+  autoTranslate: true,   // global; default true when a machineTranslator is set
+  speechable: false,     // global; default false
+  autoTranslateOptions: {
+    translateDefaultText: true, // also translate the default text passed to t(); default true
+    sourceLocale: 'en',         // defaults to fallbackLocale
+    maxQueue: 500,              // bounded work queue
+    notifyDelayMs: 32           // coalesces re-render notifications
+  }
+})
+
+t('home.title', 'Welcome')                          // follows the global flags
+t('legal.text', { autoTranslate: false })           // opt this text out
+t('promo', 'Big sale', { autoTranslate: true })     // opt in even if the global flag is false
+t('intro', { speechable: true })                    // mark as readable aloud
+i18n.isSpeechable('intro')                          // per-text value wins over the global flag, both ways
+```
+
+The per-text value always wins over the global one, in both directions. With `translateDefaultText` on, the default text of `t(key, 'Default')` is translated when no translation exists (and replaces a default stored by `saveMissing`). Turn it off with `translateDefaultText: false` while keeping auto-translate for fallback-language strings.
+
+#### Lazy and non-blocking
+
+`t()` never translates synchronously. Requests go into a bounded FIFO queue drained one item at a time through `requestIdleCallback` (or `setTimeout(0)`), yielding between items so rendering and other work are never blocked. Finished translations notify subscribers in one batch. Provide your own `scheduler: { schedule(task) }` to change this.
+
+#### Language detection (i18next-compatible)
+
+`BrowserLanguageDetector` mirrors `i18next-browser-languagedetector`, so projects can migrate with the same options:
+
+```typescript
+import { initI18n, BrowserLanguageDetector } from '@i18n-bakery/core'
+
+const i18n = initI18n({
+  fallbackLocale: 'en',
+  supportedLocales: ['en', 'es', 'fr'],
+  plugins: [new BrowserLanguageDetector({
+    order: ['querystring', 'cookie', 'localStorage', 'sessionStorage', 'navigator', 'htmlTag'], // default
+    lookupQuerystring: 'lng', lookupCookie: 'i18next', lookupLocalStorage: 'i18nextLng',
+    caches: ['localStorage'], excludeCacheFor: ['cimode']
+  })]
+})
+```
+
+Also available: `hash`, `path`, `subdomain`, `lookupSessionStorage`, `lookupFromPathIndex`, `lookupFromSubdomainIndex`, `cookieMinutes`, `cookieDomain`, `cookieOptions`, `supportedLngs`, `fallbackLng`, `convertDetectedLanguage` (`'Iso15897'` or a function) and `addDetector()`. Precedence is like i18next: explicit `locale` (`lng`) > detector > `fallbackLocale` > `'en'`. `setLocale()` caches the language through the detector. Detected values are validated as BCP 47 and unsafe cookie names, domains and paths are rejected.
 
 Text-to-speech uses `createSpeechSynthesizer()`: `chrome.tts` inside Chrome extensions (permission `tts`; the API does not exist on regular web pages) and the Web Speech API (`speechSynthesis`) everywhere else. `detectNativeCapabilities()` reports `{ translator, speech }` so you can hide UI. Browsers without these APIs (for example Firefox for the Translator API) are unaffected: nothing is called and `t()` behaves exactly as before.
 
