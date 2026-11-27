@@ -10,8 +10,19 @@
 import { Locale } from './types';
 import { Plugin } from './Plugin';
 
+export interface DetectorContext {
+  supportedLocales?: Locale[];
+  fallbackLocale?: Locale;
+}
+
 export interface LanguageDetectorPlugin extends Plugin {
   detect(): Locale | undefined;
+  /** All valid candidates by priority (i18next `detect()` returns this list). */
+  detectAll?(): Locale[];
+  /** Receives the I18n config limits before detection. */
+  configure?(context: DetectorContext): void;
+  /** Called by I18nService after every locale change so the choice can persist. */
+  cacheUserLanguage?(locale: Locale): void;
 }
 
 export function isLanguageDetector(plugin: Plugin): plugin is LanguageDetectorPlugin {

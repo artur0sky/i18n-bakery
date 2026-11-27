@@ -47,6 +47,7 @@ export * from './adapters/DefaultPluginManager';
 export * from './plugins/NumberFormatPlugin';
 export * from './plugins/CapitalizePlugin';
 export * from './plugins/HttpBackend';
+export * from './plugins/BrowserLanguageDetector';
 
 // Native browser tools (Chromium Translator API, speech)
 export * from './adapters/ChromeTranslator';
