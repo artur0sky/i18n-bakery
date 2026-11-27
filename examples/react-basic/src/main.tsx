@@ -7,6 +7,7 @@ import {
   HttpBackend,
   NumberFormatPlugin,
   CapitalizePlugin,
+  ChromeTranslator,
 } from "@i18n-bakery/core";
 
 // Initialize plugins
@@ -21,6 +22,8 @@ const config = {
   defaultNamespace: "common",
   plugins: [httpBackend, numberFormat, capitalize],
   loader: httpBackend,
+  // Fills keys missing in the active locale from en-US using the Chromium Translator API
+  machineTranslator: new ChromeTranslator(),
   debug: false,
 };
 

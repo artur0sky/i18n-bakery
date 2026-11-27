@@ -197,6 +197,37 @@ const nestedSaver = new JSONFileSaver('./locales', 'nested')
 const flatSaver = new JSONFileSaver('./locales', 'flat')
 await nestedSaver.save('en', 'common', 'home.title', 'Welcome')
 ```
+
+### 8. Native Browser Translation (Chromium Translator API)
+
+When the default language (`fallbackLocale`) has a string that the active locale lacks, Core can translate it on-device with the [Chromium Translator API](https://developer.chrome.com/docs/ai/translator-api) and cache it in memory.
+
+```typescript
+import { initI18n, ChromeTranslator } from '@i18n-bakery/core'
+
+const i18n = initI18n({
+  locale: 'es-MX',
+  fallbackLocale: 'en-US', // the source language; required
+  machineTranslator: new ChromeTranslator()
+})
+
+i18n.t('home:title')               // "Welcome" now, "Bienvenido" once translated
+i18n.isMachineTranslated('home:title')
+await i18n.getMachineTranslationStatus() // 'unsupported' | 'unavailable' | 'downloadable' | 'downloading' | 'available'
+await i18n.prepareMachineTranslation()   // downloads the language pack; call from a user gesture
+```
+
+Rules of the oven:
+
+- Real translations always win; machine output is only a fill-in and is never written through `saver`.
+- Translation runs only when the pair is `available`. A `downloadable` pack needs a user gesture, so call `prepareMachineTranslation()` from a click (see `TranslationPackButton` in `@i18n-bakery/react`).
+- Placeholders (`{{name}}`, `{name}`) must survive translation unchanged, otherwise the result is discarded. ICU plural/select messages, texts over 2000 characters and same-language locales (`en-US` → `en-GB`) are skipped. Plural lookups (`count`) are not machine translated yet.
+- Regional tags are tried first (`pt-BR`), then the primary subtag (`pt`). Tags are validated as BCP 47 before reaching the browser.
+- The result is plain text; keep rendering it as text and never inject it as HTML.
+- Works with language detection: detectors (plugins of type `detector`, see WORKPLAN phase 17) only decide the locale passed to `setLocale()`. `LanguageDetectorPlugin`, `isLanguageDetector()` and `normalizeLanguageTag()` define and validate that contract.
+
+Text-to-speech uses `createSpeechSynthesizer()`: `chrome.tts` inside Chrome extensions (permission `tts`; the API does not exist on regular web pages) and the Web Speech API (`speechSynthesis`) everywhere else. `detectNativeCapabilities()` reports `{ translator, speech }` so you can hide UI. Browsers without these APIs (for example Firefox for the Translator API) are unaffected: nothing is called and `t()` behaves exactly as before.
+
 ---
 
 ## 🏗️ Architecture (Kitchen Layout)

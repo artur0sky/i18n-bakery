@@ -116,6 +116,22 @@ function Header() {
 }
 ```
 
+### 5. Native Tools (Chromium-only, hidden elsewhere)
+
+With `machineTranslator: new ChromeTranslator()` in the config (see [`@i18n-bakery/core`](../core)), missing strings are translated on-device from `fallbackLocale`. These pieces render nothing when the browser lacks the API:
+
+```tsx
+import { SpeakButton, TranslationPackButton, useSpeech, useMachineTranslation } from '@i18n-bakery/react'
+
+<TranslationPackButton />   {/* only when the language pack still needs a user-initiated download */}
+<SpeakButton text={t('description')} label="Listen" />
+
+const { supported, speak } = useSpeech()
+const { status, progress, prepare } = useMachineTranslation()
+```
+
+`SpeakButton` reads plain text aloud in the active locale (override with `locale`).
+
 ---
 
 ## 📚 API Reference (Recipe Cards)
