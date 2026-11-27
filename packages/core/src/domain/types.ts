@@ -13,8 +13,44 @@ export type LocaleMap = Record<Locale, NamespaceMap>;
  */
 export type OutputFormat = 'json' | 'yml' | 'yaml' | 'toml' | 'toon';
 
+export interface TaskScheduler {
+  /** Runs `task` later without blocking the caller (idle time when possible). */
+  schedule(task: () => void): void;
+}
+
+export interface AutoTranslateOptions {
+  /**
+   * Also translate the default text passed to `t(key, 'Default')`.
+   * @default true
+   */
+  translateDefaultText?: boolean;
+  /** Language of default texts. @default fallbackLocale */
+  sourceLocale?: Locale;
+  maxTextLength?: number;
+  /** Maximum queued translations; extra requests are dropped. @default 500 */
+  maxQueue?: number;
+  /** Merges UI notifications of finished translations. @default 32 */
+  notifyDelayMs?: number;
+  /** Custom scheduling, defaults to requestIdleCallback / setTimeout. */
+  scheduler?: TaskScheduler;
+}
+
+/**
+ * Per-call options accepted as the last `t()` argument (alongside interpolation vars).
+ */
+export interface TranslateCallOptions {
+  /** Overrides the global `autoTranslate` flag for this text. */
+  autoTranslate?: boolean;
+  /** Overrides the global `speechable` flag for this text. */
+  speechable?: boolean;
+}
+
 export interface I18nConfig {
-  locale: Locale;
+  /**
+   * Active locale. When omitted, a registered detector plugin
+   * (e.g. `BrowserLanguageDetector`) decides, then `fallbackLocale`.
+   */
+  locale?: Locale;
   fallbackLocale?: Locale;
   supportedLocales?: Locale[];
   loader?: Loader;
@@ -64,6 +100,19 @@ export interface I18nConfig {
    * and cached in memory. Requires `fallbackLocale`.
    */
   machineTranslator?: MachineTranslator;
+  /**
+   * Global switch for automatic translation. A per-text `autoTranslate` option
+   * always overrides it in both directions.
+   * @default true when `machineTranslator` is set
+   */
+  autoTranslate?: boolean;
+  autoTranslateOptions?: AutoTranslateOptions;
+  /**
+   * Global default for "this text may be read aloud". A per-text `speechable`
+   * option always overrides it in both directions.
+   * @default false
+   */
+  speechable?: boolean;
 }
 
 export interface Loader {

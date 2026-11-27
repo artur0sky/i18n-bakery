@@ -11,7 +11,9 @@ import {
   detectNativeCapabilities
 } from '../src/index';
 
-const flush = () => new Promise(resolve => setTimeout(resolve, 0));
+const fast = { scheduler: { schedule: (task: () => void) => queueMicrotask(task) }, notifyDelayMs: 0 };
+const tick = () => new Promise(resolve => setTimeout(resolve, 0));
+const flush = async () => { for (let i = 0; i < 4; i++) await tick(); };
 
 function fakeTranslator(status: MachineTranslationStatus = 'available', map: (t: string) => string = t => `[es] ${t}`) {
   const translate = vi.fn(async (text: string) => map(text));
@@ -24,7 +26,7 @@ function fakeTranslator(status: MachineTranslationStatus = 'available', map: (t:
 }
 
 function service(translator: MachineTranslator, locale = 'es') {
-  const i18n = new I18nService({ locale, fallbackLocale: 'en', defaultNamespace: 'common', machineTranslator: translator });
+  const i18n = new I18nService({ locale, fallbackLocale: 'en', defaultNamespace: 'common', machineTranslator: translator, autoTranslateOptions: fast });
   i18n.addTranslations('en', 'common', { hello: 'Hello {{name}}', bye: 'Goodbye' });
   return i18n;
 }
@@ -108,7 +110,7 @@ describe('native machine translation', () => {
 
   it('is inert without a fallback locale', () => {
     const { translator } = fakeTranslator();
-    const i18n = new I18nService({ locale: 'es', machineTranslator: translator });
+    const i18n = new I18nService({ locale: 'es', machineTranslator: translator, autoTranslateOptions: fast });
     expect(i18n.t('x', 'Default')).toBe('Default');
   });
 
@@ -116,7 +118,7 @@ describe('native machine translation', () => {
     const { translator, translate } = fakeTranslator();
     let resolveLoad!: (v: Record<string, string>) => void;
     const loader = { load: vi.fn(() => new Promise<Record<string, string>>(r => { resolveLoad = r; })) };
-    const i18n = new I18nService({ locale: 'es', fallbackLocale: 'en', defaultNamespace: 'common', loader, machineTranslator: translator });
+    const i18n = new I18nService({ locale: 'es', fallbackLocale: 'en', defaultNamespace: 'common', loader, machineTranslator: translator, autoTranslateOptions: fast });
     i18n.addTranslations('en', 'common', { bye: 'Goodbye' });
 
     i18n.t('bye');
@@ -132,7 +134,7 @@ describe('native machine translation', () => {
   it('translates once the namespace turns out to have no file', async () => {
     const { translator } = fakeTranslator();
     const loader = { load: vi.fn(async () => null) };
-    const i18n = new I18nService({ locale: 'es', fallbackLocale: 'en', defaultNamespace: 'common', loader, machineTranslator: translator });
+    const i18n = new I18nService({ locale: 'es', fallbackLocale: 'en', defaultNamespace: 'common', loader, machineTranslator: translator, autoTranslateOptions: fast });
     i18n.addTranslations('en', 'common', { bye: 'Goodbye' });
     i18n.subscribe(() => i18n.t('bye')); // what a UI binding does
     i18n.t('bye');
@@ -161,7 +163,7 @@ describe('language detection compatibility (WORKPLAN phase 17)', () => {
       prepare: async () => undefined,
       translate: async t => `[es-MX] ${t}`
     };
-    const i18n = new I18nService({ locale: 'en', fallbackLocale: 'en', defaultNamespace: 'common', machineTranslator: translator, plugins: [detector] });
+    const i18n = new I18nService({ locale: 'en', fallbackLocale: 'en', defaultNamespace: 'common', machineTranslator: translator, autoTranslateOptions: fast, plugins: [detector] });
     i18n.addTranslations('en', 'common', { bye: 'Goodbye' });
     await i18n.setLocale(detector.detect()!);
     i18n.t('bye');

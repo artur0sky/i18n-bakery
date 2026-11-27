@@ -11,6 +11,9 @@ import { Logger } from '../domain/Logger';
 import { ConsoleLogger } from '../adapters/ConsoleLogger';
 import { MachineTranslationStatus } from '../domain/MachineTranslation';
 import { MachineTranslationService, MachineTranslationRequest } from './MachineTranslationService';
+import { Plugin } from '../domain/Plugin';
+import { LanguageDetectorPlugin, isLanguageDetector } from '../domain/LanguageDetector';
+import { TranslateCallOptions } from '../domain/types';
 
 export class I18nService {
   private store: Store;
@@ -34,27 +37,47 @@ export class I18nService {
   private machineTranslation?: MachineTranslationService;
   private machineTranslated: Set<string> = new Set();
   private attemptedLoads: Set<string> = new Set(); // Load attempts that finished (with or without data)
+  private detectors: LanguageDetectorPlugin[] = [];
+  private sourceLocale?: Locale;
+  private autoTranslateDefault: boolean;
+  private translateDefaultText: boolean;
+  private speechableDefault: boolean;
+  private speechableMarks: Map<string, boolean> = new Map();
+  private seededDefaults: Map<string, string> = new Map(); // default texts stored as if translated
+  private notifyDelayMs: number;
+  private notifyTimer?: ReturnType<typeof setTimeout>;
 
   constructor(config: I18nConfig) {
-    this.currentLocale = config.locale;
     this.fallbackLocale = config.fallbackLocale;
     this.defaultNamespace = config.defaultNamespace;
     this.loader = config.loader;
     this.saver = config.saver;
     this.saveMissing = config.saveMissing || false;
     this.debug = config.debug || false;
+    this.autoTranslateDefault = config.autoTranslate ?? true;
+    this.translateDefaultText = config.autoTranslateOptions?.translateDefaultText ?? true;
+    this.notifyDelayMs = config.autoTranslateOptions?.notifyDelayMs ?? 32;
+    this.speechableDefault = config.speechable ?? false;
     
     // Default adapters
     this.store = new MemoryStore();
     this.pluginManager = new DefaultPluginManager(this.debug);
     this.logger = config.logger || new ConsoleLogger(this.debug);
 
+    // Locale precedence (same as i18next): explicit `locale`, detector, fallback
+    this.detectors = (config.plugins ?? []).filter((p: Plugin) => p?.metadata && isLanguageDetector(p));
+    this.detectors.forEach(d => d.configure?.({ supportedLocales: config.supportedLocales, fallbackLocale: config.fallbackLocale }));
+    this.currentLocale = config.locale
+      ?? this.detectors.map(d => d.detect()).find((l): l is Locale => !!l)
+      ?? config.fallbackLocale
+      ?? 'en';
+
     this.logger.info(`Initialized with locale: ${this.currentLocale}`);
     
     // Initialize formatter based on messageFormat
     const messageFormat = config.messageFormat || 'mustache';
     this.formatter = messageFormat === 'icu'
-      ? new ICUMessageFormatter(config.locale)
+      ? new ICUMessageFormatter(this.currentLocale)
       : new MustacheFormatter();
     
     // Initialize plural resolver based on strategy
@@ -70,25 +93,54 @@ export class I18nService {
       });
     }
 
+    // Always created when a translator is given so per-text `autoTranslate: true`
+    // works even if the global flag is off.
+    const auto = config.autoTranslateOptions;
+    this.sourceLocale = auto?.sourceLocale ?? this.fallbackLocale;
     if (config.machineTranslator) {
-      if (this.fallbackLocale) {
+      if (this.sourceLocale) {
         this.machineTranslation = new MachineTranslationService(config.machineTranslator, {
           logger: this.logger,
+          maxTextLength: auto?.maxTextLength,
+          maxQueue: auto?.maxQueue,
+          scheduler: auto?.scheduler,
           onTranslated: (request, translated) => this.storeMachineTranslation(request, translated)
         });
       } else {
-        this.logger.warn('machineTranslator ignored: set fallbackLocale to the default language');
+        this.logger.warn('machineTranslator ignored: set fallbackLocale (or autoTranslateOptions.sourceLocale) to the default language');
       }
     }
   }
 
   private storeMachineTranslation(request: MachineTranslationRequest, translated: string) {
     const { locale, namespace, key } = request;
-    // A real translation that arrived meanwhile always wins.
-    if (this.store.get(locale, namespace, key) !== undefined) return;
+    const id = `${locale}:${namespace}:${key}`;
+    const current = this.store.get(locale, namespace, key);
+    // A real translation that arrived meanwhile always wins; a seeded default text does not.
+    if (current !== undefined && current !== this.seededDefaults.get(id)) return;
     this.store.set(locale, namespace, key, translated);
-    this.machineTranslated.add(`${locale}:${namespace}:${key}`);
-    this.notifyListeners();
+    this.machineTranslated.add(id);
+    this.seededDefaults.delete(id);
+    this.scheduleNotify();
+  }
+
+  /** Merges bursts of finished translations into a single UI update. */
+  private scheduleNotify() {
+    if (this.notifyTimer) return;
+    this.notifyTimer = setTimeout(() => {
+      this.notifyTimer = undefined;
+      this.notifyListeners();
+    }, this.notifyDelayMs);
+  }
+
+  /**
+   * Whether `key` may be read aloud. Per-text `speechable` (from `t()` options or
+   * the `perText` argument) wins over the global `speechable` config.
+   */
+  public isSpeechable(key: string, perText?: boolean): boolean {
+    if (perText !== undefined) return perText;
+    const { namespace, key: actualKey } = this.parseKey(key);
+    return this.speechableMarks.get(`${namespace}:${actualKey}`) ?? this.speechableDefault;
   }
 
   /**
@@ -103,16 +155,16 @@ export class I18nService {
    * Native translation readiness for fallbackLocale → current locale.
    */
   public async getMachineTranslationStatus(): Promise<MachineTranslationStatus> {
-    if (!this.machineTranslation || !this.fallbackLocale) return 'unsupported';
-    return this.machineTranslation.status(this.fallbackLocale, this.currentLocale);
+    if (!this.machineTranslation || !this.sourceLocale) return 'unsupported';
+    return this.machineTranslation.status(this.sourceLocale, this.currentLocale);
   }
 
   /**
    * Downloads the language pack for the current locale. Call from a user gesture.
    */
   public async prepareMachineTranslation(onProgress?: (ratio: number) => void): Promise<void> {
-    if (!this.machineTranslation || !this.fallbackLocale) return;
-    await this.machineTranslation.prepare(this.fallbackLocale, this.currentLocale, onProgress);
+    if (!this.machineTranslation || !this.sourceLocale) return;
+    await this.machineTranslation.prepare(this.sourceLocale, this.currentLocale, onProgress);
     this.notifyListeners(); // Re-render so missing keys are translated now
   }
 
@@ -138,6 +190,7 @@ export class I18nService {
   public async setLocale(locale: Locale): Promise<void> {
     const oldLocale = this.currentLocale;
     this.currentLocale = locale;
+    this.detectors.forEach(d => d.cacheUserLanguage?.(locale));
 
     // Trigger onLocaleChange hook
     await this.pluginManager.executeHook('onLocaleChange', {
@@ -170,7 +223,14 @@ export class I18nService {
     }
 
     const { namespace, key: actualKey } = this.parseKey(key);
-    
+
+    // Per-text flags travel with the vars object but are not interpolation data
+    const callOptions: TranslateCallOptions = vars ?? {};
+    const autoTranslate = callOptions.autoTranslate ?? this.autoTranslateDefault;
+    if (typeof callOptions.speechable === 'boolean') {
+      this.speechableMarks.set(`${namespace}:${actualKey}`, callOptions.speechable);
+    }
+    const textId = `${this.currentLocale}:${namespace}:${actualKey}`;
     // Create context for plugins
     const context: PluginContext = {
       locale: this.currentLocale,
@@ -204,11 +264,16 @@ export class I18nService {
       // 1. Try current locale
       translation = this.store.get(this.currentLocale, namespace, context.key || actualKey);
 
+      // A default text stored as a placeholder (saveMissing) is still untranslated
+      if (translation && autoTranslate && translation === this.seededDefaults.get(textId)) {
+        this.requestMachineTranslation(namespace, context.key || actualKey, translation, this.sourceLocale);
+      }
+
       // 2. Try fallback locale
       if (!translation && this.fallbackLocale) {
         translation = this.store.get(this.fallbackLocale, namespace, context.key || actualKey);
-        if (translation) {
-          this.requestMachineTranslation(namespace, context.key || actualKey, translation);
+        if (translation && autoTranslate) {
+          this.requestMachineTranslation(namespace, context.key || actualKey, translation, this.fallbackLocale);
         }
       }
     }
@@ -219,6 +284,10 @@ export class I18nService {
       
       if (defaultText) {
           translation = defaultText;
+          if (autoTranslate && this.translateDefaultText && !needsPluralization) {
+            this.seededDefaults.set(textId, defaultText);
+            this.requestMachineTranslation(namespace, context.key || actualKey, defaultText, this.sourceLocale);
+          }
       } else {
           translation = key; // Return full key for UI if absolutely nothing found
       }
@@ -365,8 +434,8 @@ export class I18nService {
       });
   }
 
-  private requestMachineTranslation(namespace: Namespace, key: Key, text: string) {
-    if (!this.machineTranslation || !this.fallbackLocale) return;
+  private requestMachineTranslation(namespace: Namespace, key: Key, text: string, source?: Locale) {
+    if (!this.machineTranslation || !source) return;
     // While the real namespace may still be loading, do not guess.
     const loadId = `${this.currentLocale}:${namespace}`;
     if (this.loader && !this.loadedNamespaces.has(loadId) && !this.attemptedLoads.has(loadId)) {
@@ -379,7 +448,7 @@ export class I18nService {
       namespace,
       key,
       text,
-      source: this.fallbackLocale
+      source
     });
   }
 
