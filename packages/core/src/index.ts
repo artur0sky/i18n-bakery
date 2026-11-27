@@ -48,6 +48,12 @@ export * from './plugins/NumberFormatPlugin';
 export * from './plugins/CapitalizePlugin';
 export * from './plugins/HttpBackend';
 
+// Native browser tools (Chromium Translator API, speech)
+export * from './adapters/ChromeTranslator';
+export * from './adapters/BrowserSpeechSynthesizer';
+export * from './use-cases/MachineTranslationService';
+export * from './use-cases/detectNativeCapabilities';
+
 // Encryption
 export * from './domain/Encryption';
 export * from './adapters/Aes256GcmCipher';

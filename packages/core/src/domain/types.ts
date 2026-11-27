@@ -1,4 +1,5 @@
 import { Logger } from './Logger';
+import type { MachineTranslator } from './MachineTranslation';
 export type Locale = string;
 export type Namespace = string;
 export type Key = string;
@@ -57,6 +58,12 @@ export interface I18nConfig {
    * Plugin instances to register.
    */
   plugins?: any[];
+  /**
+   * Optional machine translator (e.g. `ChromeTranslator`). When a key exists in
+   * `fallbackLocale` but not in the active locale, it is translated on-device
+   * and cached in memory. Requires `fallbackLocale`.
+   */
+  machineTranslator?: MachineTranslator;
 }
 
 export interface Loader {
@@ -86,6 +93,11 @@ export * from './Pluralization';
 
 // Re-export Plugin interfaces
 export * from './Plugin';
+
+// Native machine translation & speech
+export * from './MachineTranslation';
+export * from './LanguageDetector';
+export * from './LanguageTag';
 
 // Logger
 export * from './Logger';

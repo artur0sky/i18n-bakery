@@ -9,6 +9,8 @@ import { PluginManager, PluginContext } from '../domain/Plugin';
 import { DefaultPluginManager } from '../adapters/DefaultPluginManager';
 import { Logger } from '../domain/Logger';
 import { ConsoleLogger } from '../adapters/ConsoleLogger';
+import { MachineTranslationStatus } from '../domain/MachineTranslation';
+import { MachineTranslationService, MachineTranslationRequest } from './MachineTranslationService';
 
 export class I18nService {
   private store: Store;
@@ -29,6 +31,9 @@ export class I18nService {
   private pendingLoads: Map<string, Promise<void>> = new Map();
   private pendingSaves: Set<string> = new Set(); // Prevent spamming saves for same key
   private listeners: Set<() => void> = new Set();
+  private machineTranslation?: MachineTranslationService;
+  private machineTranslated: Set<string> = new Set();
+  private attemptedLoads: Set<string> = new Set(); // Load attempts that finished (with or without data)
 
   constructor(config: I18nConfig) {
     this.currentLocale = config.locale;
@@ -64,6 +69,51 @@ export class I18nService {
         this.pluginManager.register(plugin);
       });
     }
+
+    if (config.machineTranslator) {
+      if (this.fallbackLocale) {
+        this.machineTranslation = new MachineTranslationService(config.machineTranslator, {
+          logger: this.logger,
+          onTranslated: (request, translated) => this.storeMachineTranslation(request, translated)
+        });
+      } else {
+        this.logger.warn('machineTranslator ignored: set fallbackLocale to the default language');
+      }
+    }
+  }
+
+  private storeMachineTranslation(request: MachineTranslationRequest, translated: string) {
+    const { locale, namespace, key } = request;
+    // A real translation that arrived meanwhile always wins.
+    if (this.store.get(locale, namespace, key) !== undefined) return;
+    this.store.set(locale, namespace, key, translated);
+    this.machineTranslated.add(`${locale}:${namespace}:${key}`);
+    this.notifyListeners();
+  }
+
+  /**
+   * True when the active translation for `key` was produced by the native translator.
+   */
+  public isMachineTranslated(key: string, locale: Locale = this.currentLocale): boolean {
+    const { namespace, key: actualKey } = this.parseKey(key);
+    return this.machineTranslated.has(`${locale}:${namespace}:${actualKey}`);
+  }
+
+  /**
+   * Native translation readiness for fallbackLocale → current locale.
+   */
+  public async getMachineTranslationStatus(): Promise<MachineTranslationStatus> {
+    if (!this.machineTranslation || !this.fallbackLocale) return 'unsupported';
+    return this.machineTranslation.status(this.fallbackLocale, this.currentLocale);
+  }
+
+  /**
+   * Downloads the language pack for the current locale. Call from a user gesture.
+   */
+  public async prepareMachineTranslation(onProgress?: (ratio: number) => void): Promise<void> {
+    if (!this.machineTranslation || !this.fallbackLocale) return;
+    await this.machineTranslation.prepare(this.fallbackLocale, this.currentLocale, onProgress);
+    this.notifyListeners(); // Re-render so missing keys are translated now
   }
 
   public getCurrentLocale(): Locale {
@@ -157,6 +207,9 @@ export class I18nService {
       // 2. Try fallback locale
       if (!translation && this.fallbackLocale) {
         translation = this.store.get(this.fallbackLocale, namespace, context.key || actualKey);
+        if (translation) {
+          this.requestMachineTranslation(namespace, context.key || actualKey, translation);
+        }
       }
     }
 
@@ -312,6 +365,24 @@ export class I18nService {
       });
   }
 
+  private requestMachineTranslation(namespace: Namespace, key: Key, text: string) {
+    if (!this.machineTranslation || !this.fallbackLocale) return;
+    // While the real namespace may still be loading, do not guess.
+    const loadId = `${this.currentLocale}:${namespace}`;
+    if (this.loader && !this.loadedNamespaces.has(loadId) && !this.attemptedLoads.has(loadId)) {
+      this.ensureNamespaceLoaded(this.currentLocale, namespace);
+      return;
+    }
+
+    this.machineTranslation.request({
+      locale: this.currentLocale,
+      namespace,
+      key,
+      text,
+      source: this.fallbackLocale
+    });
+  }
+
   private ensureNamespaceLoaded(locale: Locale, namespace: Namespace) {
     if (!this.loader) return;
     
@@ -332,6 +403,11 @@ export class I18nService {
       })
       .finally(() => {
         this.pendingLoads.delete(cacheKey);
+        // Wake machine translation once, even if the namespace had no file.
+        if (!this.attemptedLoads.has(cacheKey)) {
+          this.attemptedLoads.add(cacheKey);
+          if (this.machineTranslation && !this.loadedNamespaces.has(cacheKey)) this.notifyListeners();
+        }
       });
 
     this.pendingLoads.set(cacheKey, promise);
