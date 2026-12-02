@@ -22,7 +22,7 @@ const LOCALES = [
   { value: 'en-US', label: 'English (US)', flag: 'US', soon: false },
   { value: 'es-MX', label: 'Español (MX)', flag: 'MX', soon: false },
   { value: 'it', label: 'Italiano', flag: 'IT', soon: false },
-  { value: 'jp', label: '日本語', flag: 'JP', soon: false },
+  { value: 'ja', label: '日本語', flag: 'JP', soon: false },
   { value: 'fr', label: 'Français', flag: 'FR', soon: true },
   { value: 'pt', label: 'Português', flag: 'PT', soon: true },
   { value: 'zh', label: '中文', flag: 'CN', soon: true },

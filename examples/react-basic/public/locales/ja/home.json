@@ -12,7 +12,7 @@
       "desc": "数値形式、大文字小文字変換、各種検出などの拡張機能。",
       "title": "プラグイン・システム"
     },
-    "section_title": "焼き上がりの新機能",
+    "sectionHeading": "焼き上がりの新機能",
     "toml_json": {
       "desc": "JSONまたはTOML形式で翻訳を記述。自己完結型のTOMLパーサー内蔵。",
       "title": "TOML＋JSON"

@@ -12,6 +12,10 @@
       "desc": "bake_bundleツールはBakingManagerに委任する前にツールレベルでencryptionKeyが提供されていることを検証し、サイレントな無効操作を防止します。",
       "title": "暗号化キーの検証"
     },
+    "prototype": {
+      "desc": "MCP ツールに渡されるすべてのキーとパスを検証し、ファイル操作の前にプロトタイプ汚染を防止します。",
+      "title": "プロトタイプ汚染の防止"
+    },
     "traversal": {
       "desc": "ユーザーが提供するすべてのロケール、ネームスペース、キーのセグメントを検証して、ディレクトリトラバーサル攻撃（../etc/passwdなど）を防止します。",
       "title": "パストラバーサル防止"
@@ -21,8 +25,9 @@
       "title": "ドット記法キーの検証"
     }
   },
+  "serverBadge": "MCPサーバー",
   "setup": {
-    "claude_title": "Claude Desktopの設定",
+    "claudeTitle": "Claude Desktopの設定",
     "this_project": "MCPサーバーを起動（このプロジェクト）"
   },
   "tabs": {

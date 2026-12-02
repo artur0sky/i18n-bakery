@@ -12,7 +12,7 @@
       "desc": "NumberFormat, Capitalize, Custom backends, detectors & more.",
       "title": "Plugin System"
     },
-    "section_title": "What's in the Oven",
+    "sectionHeading": "What's in the Oven",
     "toml_json": {
       "desc": "Write translations in JSON or TOML. Zero-dep TOML parser built-in.",
       "title": "TOML + JSON"

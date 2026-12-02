@@ -9,6 +9,7 @@
     "nestedVar": "Variabile Annidata",
     "ordinal": "Plurali ordinali (ICU)",
     "percentage": "Percentuale e Compatto",
+    "prototype": "Prevenzione della Prototype Pollution",
     "reactive": "Aggiornamenti Reattivi",
     "sanitization": "Sanitizzazione Chiavi",
     "simpleVar": "Variabile Semplice",
@@ -19,6 +20,64 @@
   "page": {
     "description": "Esempi interattivi che dimostrano le caratteristiche di i18n-bakery",
     "title": "Dimostrazione"
+  },
+  "nativeDemo": {
+    "browser": {
+      "andReload": "e ricarica.",
+      "badge": "Core",
+      "candidates": "Lingue rilevate (in ordine di priorità)",
+      "detectedLocale": "Lingua rilevata",
+      "noCandidates": "Nessuna lingua candidata",
+      "noLocale": "Nessuna lingua valida rilevata",
+      "or": "oppure",
+      "priority": "Il rilevamento controlla prima la query string, poi le preferenze salvate e quelle del browser.",
+      "title": "Rilevamento della lingua del browser",
+      "try": "Prova"
+    },
+    "cimode": {
+      "badge": "QA",
+      "currentTitle": "Titolo della vetrina nella modalità corrente",
+      "descriptionEnd": "per visualizzare le chiavi di traduzione al posto del testo localizzato e individuare facilmente le stringhe non tradotte.",
+      "descriptionStart": "Passa a",
+      "exit": "Esci dall'anteprima cimode",
+      "preview": "Mostra le chiavi di traduzione",
+      "title": "i18next cimode"
+    },
+    "perText": {
+      "badge": "Runtime",
+      "override": "Le opzioni per singolo testo prevalgono su quelle globali.",
+      "refresh": "Il cambio della lingua aggiorna anche la disponibilità del modello.",
+      "title": "Comportamento per testo"
+    },
+    "speech": {
+      "available": "Disponibile",
+      "badge": "Web Speech",
+      "capability": "Disponibilità della sintesi vocale",
+      "descriptionEnd": "Il controllo viene nascosto se il browser non dispone di un motore vocale.",
+      "descriptionStart": "La traduzione di esempio è contrassegnata come",
+      "listen": "Ascolta la traduzione",
+      "title": "Sintesi vocale",
+      "unavailable": "Non disponibile in questo browser"
+    },
+    "translation": {
+      "badge": "API Chromium",
+      "downloadHint": "Il pulsante di download appare solo quando il browser richiede un'azione dell'utente.",
+      "enable": "Attiva la traduzione sul dispositivo",
+      "keyMode": "Non verificato in modalità chiavi",
+      "modelStatus": "Stato del modello · en-US → {{locale}}",
+      "optOut": "Esclusione per singolo testo",
+      "pending": "Testo originale finché la traduzione non è disponibile",
+      "sourceLocale": "Lingua sorgente; non è necessaria alcuna traduzione",
+      "status": {
+        "available": "Pronto per la traduzione sul dispositivo",
+        "downloadable": "Il pacchetto lingua richiede un'azione dell'utente",
+        "downloading": "Preparazione del pacchetto lingua",
+        "unavailable": "Questa coppia di lingue non è disponibile",
+        "unsupported": "API non disponibile in questo browser"
+      },
+      "title": "Traduzione sul dispositivo",
+      "translated": "Tradotto sul dispositivo"
+    }
   },
   "sections": {
     "core": {
@@ -41,6 +100,10 @@
       "desc": "Hook e componenti React con re-render automatici.",
       "title": "Integrazione con React"
     },
+    "native": {
+      "desc": "Prova il rilevamento della lingua del browser, la traduzione sul dispositivo, la sintesi vocale e la modalità chiavi.",
+      "title": "Funzioni Native del Browser"
+    },
     "security": {
       "desc": "Prevenzione path traversal, protezione prototipi e sanitizzazione chiavi.",
       "title": "Funzioni di Sicurezza"
@@ -52,37 +115,60 @@
       "value": "Ciao, Mondo!"
     },
     "defaultValue": {
-      "object": "[TODO] Default from options object",
-      "string": "[TODO] Freshly baked default!"
+      "objectLabel": "Valore predefinito dell'oggetto opzioni",
+      "stringLabel": "Chiave mancante con valore predefinito",
+      "title": "Valore predefinito (v1.0.8)"
     },
     "fallback": {
       "hint": "Questa chiave esiste solo in en-US per dimostrare il fallback",
-      "note": "[TODO] tests.fallback.note",
-      "title": "Comportamento di Fallback",
-      "value": "[TODO] tests.fallback.value"
+      "label": "Usa en-US come fallback",
+      "title": "Comportamento di Fallback"
     },
     "formatting": {
-      "compact": "[TODO] tests.formatting.compact",
+      "compact": "{{views|compact}} visualizzazioni",
       "percent": "Sconto: {{val, percent}}",
       "title": "Formattazione Numeri",
       "value": "Prezzo: {{price, currency}}"
     },
     "interpolation": {
-      "nested": "[TODO] tests.interpolation.nested",
+      "nested": "Ciao, {{user.name}}!",
+      "nestedLabel": "Interpolazione profonda {{user.name}}",
       "title": "Interpolazione di Variabili",
       "value": "Ciao, {{name}}!"
     },
     "plugins": {
+      "text": "ciao mondo",
       "text_capitalize": "ciao mondo | capitalize",
+      "text_title": "ciao mondo",
       "text_upper": "ciao mondo | upper",
       "title": "Trasformazioni Plugin"
     },
     "plural": {
+      "reset": "Reimposta",
       "title": "Pluralizzazione",
       "value": "Hai {{count}} elemento",
-      "value_plural": "Hai {{count}} elementi"
+      "value_0": "Nessun articolo nel carrello",
+      "value_plural": "Hai {{count}} elementi",
+      "zero": "Nessun articolo nel carrello"
     },
-    "plural_cases": "[TODO] tests.plural_cases"
-  },
-  "{n, ordinal, one{#st} two{#nd} few{#rd} other{#th}} place": "[TODO] {n, ordinal, one{#st} two{#nd} few{#rd} other{#th}} place"
+    "plural_cases": "Nessun articolo nel carrello",
+    "ordinal": {
+      "label": "Ordinali (1º, 2º, 3º)",
+      "value": "{n, selectordinal, one{#º} other{#º}} posto"
+    },
+    "react": {
+      "asyncLoading": "Funziona con il caricamento asincrono",
+      "autoRenders": "Si aggiorna al cambio della lingua",
+      "subscribed": "Sottoscritto"
+    },
+    "security": {
+      "blocked": "Bloccato",
+      "constructor": "Blocco della chiave constructor",
+      "injection": "Tentativi di iniezione tramite chiavi",
+      "nullByte": "Iniezione di byte nullo",
+      "rejected": "Rifiutato",
+      "tomlPrototype": "Blocco di __proto__ in TOML",
+      "traversal": "Tentativi di attraversamento ../"
+    }
+  }
 }

@@ -12,6 +12,10 @@
       "desc": "La herramienta bake_bundle valida que se proporcione encryptionKey a nivel de herramienta antes de delegar al BakingManager, previniendo operaciones silenciosas sin efecto.",
       "title": "Validación de Clave de Cifrado"
     },
+    "prototype": {
+      "desc": "Todas las claves y rutas que reciben las herramientas MCP se validan para prevenir la contaminación de prototipos antes de escribir archivos.",
+      "title": "Prevención de contaminación de prototipos"
+    },
     "traversal": {
       "desc": "Todos los segmentos de locale, namespace y clave proporcionados por el usuario se validan para prevenir ataques de traversal de directorios (ej. ../etc/passwd).",
       "title": "Prevención de Traversal de Rutas"
@@ -21,8 +25,9 @@
       "title": "Validación de Claves en Notación de Puntos"
     }
   },
+  "serverBadge": "Servidor MCP",
   "setup": {
-    "claude_title": "Configuración de Claude Desktop",
+    "claudeTitle": "Configuración de Claude Desktop",
     "this_project": "Iniciar el Servidor MCP (este proyecto)"
   },
   "tabs": {

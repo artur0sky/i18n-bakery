@@ -25,6 +25,8 @@ A simple slice of cake demonstrating how to use `i18n-bakery` in a React applica
 
 ## 📝 Key Ingredients
 
-Check out `src/main.tsx` to see how the `I18nProvider` is configured with a custom loader and the `ChromeTranslator`.
+Check out `src/i18n.ts` to see the `I18nProvider` config: the HTTP loader, number and text plugins, language detector, Chromium translator, auto-translation defaults, and speech policy.
 
-In Chromium 138+ (Chrome, and Edge where the API ships), switch to a locale with missing strings: they are translated on-device from `en-US`. The header shows a listen button (when speech is available) and an "Enable on-device translation" button (only while a language pack must be downloaded). Both disappear in browsers without these APIs. The language is picked by `BrowserLanguageDetector` (i18next-compatible: `?lng=es-MX`, cookie, localStorage, navigator, `<html lang>`), and the listen button only shows because its text is marked `speechable`.
+The Showcase's **Native** tab demonstrates browser language detection, auto-translation of default text, per-text opt-outs, speech synthesis, language-pack preparation, and i18next `cimode`. In Chromium with the Translator API, switch to another locale and the marked sample can be translated on-device from `en-US`; other browsers still show the API's unsupported state. The header's listen control appears only when speech is available and its text is marked `speechable`.
+
+The initial locale is detected by `BrowserLanguageDetector` using `?lng=`, cookie, localStorage, navigator, and `<html lang>` (in that priority order). For example, open `/?lng=it` to try query-string detection. The Japanese locale uses its standard language tag, `ja`.

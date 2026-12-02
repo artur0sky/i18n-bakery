@@ -12,6 +12,10 @@
       "desc": "The bake_bundle tool validates that an encryptionKey is provided at the tool level before delegating to the BakingManager, preventing silent no-ops.",
       "title": "Encryption Key Enforcement"
     },
+    "prototype": {
+      "desc": "All keys and paths passed to MCP tools are validated to prevent prototype pollution before file operations.",
+      "title": "Prototype Pollution Prevention"
+    },
     "traversal": {
       "desc": "All user-provided locale, namespace, and key segments are validated to prevent directory traversal attacks (e.g., ../etc/passwd).",
       "title": "Path Traversal Prevention"
@@ -21,8 +25,9 @@
       "title": "Dot-Notation Key Validation"
     }
   },
+  "serverBadge": "MCP Server",
   "setup": {
-    "claude_title": "Claude Desktop Configuration",
+    "claudeTitle": "Claude Desktop Configuration",
     "this_project": "Start the MCP Server (this project)"
   },
   "tabs": {

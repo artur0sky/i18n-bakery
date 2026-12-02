@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Add a native-browser feature tour to the React example for language detection, on-device translation, speech, and i18next `cimode`.
+- Use the standard `ja` language tag for the example's Japanese locale.
+- Load fallback namespaces on demand so missing active-locale keys resolve from `fallbackLocale`.
+
 ## [1.0.10] - 2026-11-26
 
 ### Fixed

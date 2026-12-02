@@ -9,6 +9,7 @@
     "nestedVar": "Variable Anidada",
     "ordinal": "Plurales ordinales (ICU)",
     "percentage": "Porcentaje y Compacto",
+    "prototype": "Prevención de contaminación de prototipos",
     "reactive": "Actualizaciones Reactivas",
     "sanitization": "Sanitización de Claves",
     "simpleVar": "Variable Simple",
@@ -19,6 +20,64 @@
   "page": {
     "description": "Ejemplos interactivos que demuestran las características de i18n-bakery",
     "title": "Demostración"
+  },
+  "nativeDemo": {
+    "browser": {
+      "andReload": "y vuelve a cargar.",
+      "badge": "Núcleo",
+      "candidates": "Candidatos de detección (orden de prioridad)",
+      "detectedLocale": "Idioma detectado",
+      "noCandidates": "No se encontraron candidatos",
+      "noLocale": "No se detectó un idioma válido",
+      "or": "o",
+      "priority": "La detección revisa primero la cadena de consulta, antes de las preferencias guardadas y del navegador.",
+      "title": "Detección del idioma del navegador",
+      "try": "Prueba"
+    },
+    "cimode": {
+      "badge": "QA",
+      "currentTitle": "Título de Showcase en el modo actual",
+      "descriptionEnd": "para mostrar claves de traducción en lugar del texto localizado y encontrar fácilmente elementos sin traducir.",
+      "descriptionStart": "Cambia a",
+      "exit": "Salir de la vista previa de cimode",
+      "preview": "Ver claves de traducción",
+      "title": "i18next cimode"
+    },
+    "perText": {
+      "badge": "Ejecución",
+      "override": "Las opciones por texto prevalecen sobre los valores globales.",
+      "refresh": "Al cambiar de idioma también se actualiza la disponibilidad del modelo.",
+      "title": "Comportamiento por texto"
+    },
+    "speech": {
+      "available": "Disponible",
+      "badge": "Voz web",
+      "capability": "Disponibilidad de voz",
+      "descriptionEnd": "El control se oculta si el navegador no tiene un motor de voz.",
+      "descriptionStart": "La traducción de ejemplo está marcada como",
+      "listen": "Escuchar la traducción",
+      "title": "Síntesis de voz",
+      "unavailable": "No disponible en este navegador"
+    },
+    "translation": {
+      "badge": "API de Chromium",
+      "downloadHint": "El botón de descarga solo aparece si el navegador requiere una acción del usuario.",
+      "enable": "Activar traducción en el dispositivo",
+      "keyMode": "No se comprobó en el modo de claves",
+      "modelStatus": "Estado del modelo · en-US → {{locale}}",
+      "optOut": "Exclusión por texto",
+      "pending": "Texto original hasta que haya una traducción disponible",
+      "sourceLocale": "Idioma de origen; no se necesita traducción",
+      "status": {
+        "available": "Listo para traducir en el dispositivo",
+        "downloadable": "El paquete de idioma requiere una acción del usuario",
+        "downloading": "Preparando el paquete de idioma",
+        "unavailable": "Este par de idiomas no está disponible",
+        "unsupported": "La API no está disponible en este navegador"
+      },
+      "title": "Traducción en el dispositivo",
+      "translated": "Traducido en el dispositivo"
+    }
   },
   "sections": {
     "core": {
@@ -41,6 +100,10 @@
       "desc": "Hooks y componentes de React integrados con renderizados automáticos.",
       "title": "Integración con React"
     },
+    "native": {
+      "desc": "Prueba la detección de idioma del navegador, traducción local, voz y modo de claves.",
+      "title": "Funciones Nativas del Navegador"
+    },
     "security": {
       "desc": "Prevención de recorrido de ruta, protección contra contaminación de prototipos, sanitización de claves.",
       "title": "Características de Seguridad"
@@ -53,14 +116,15 @@
     },
     "defaultValue": {
       "object": "Default del objeto de opciones",
+      "objectLabel": "Valor predeterminado del objeto de opciones",
       "string": "¡Default recién horneado! 🥯",
+      "stringLabel": "Clave faltante con valor predeterminado",
       "title": "Valor por Defecto (v1.0.8)"
     },
     "fallback": {
       "hint": "Esta clave solo existe en en-US; otros idiomas usan el inglés como respaldo",
-      "note": "(Falta en otros idiomas)",
-      "title": "Comportamiento Fallback",
-      "value": "Este texto siempre volverá al inglés en otros idiomas"
+      "label": "Usa en-US como respaldo",
+      "title": "Comportamiento Fallback"
     },
     "formatting": {
       "compact": "{{views|compact}} vistas",
@@ -70,6 +134,7 @@
     },
     "interpolation": {
       "nested": "¡Hola, {{user.name}}!",
+      "nestedLabel": "Interpolación profunda {{user.name}}",
       "title": "Interpolación de Variables",
       "value": "¡Hola, {{name}}!"
     },
@@ -81,13 +146,31 @@
       "title": "Transformaciones de Plugin"
     },
     "plural": {
+      "reset": "Restablecer",
       "title": "Pluralización",
       "value": "Tienes {{count}} artículo",
       "value_0": "No hay artículos en tu carrito",
       "value_plural": "Tienes {{count}} artículos",
       "zero": "No hay artículos en tu carrito"
     },
-    "plural_cases": "[TODO] tests.plural_cases"
-  },
-  "{n, ordinal, one{#st} two{#nd} few{#rd} other{#th}} place": "[TODO] {n, ordinal, one{#st} two{#nd} few{#rd} other{#th}} place"
+    "plural_cases": "No hay artículos en tu carrito",
+    "ordinal": {
+      "label": "Ordinales (1.º, 2.º, 3.º)",
+      "value": "{n, selectordinal, one{#.º} other{#.º}} puesto"
+    },
+    "react": {
+      "asyncLoading": "Funciona con carga asíncrona",
+      "autoRenders": "Se vuelve a renderizar al cambiar de idioma",
+      "subscribed": "Suscrito"
+    },
+    "security": {
+      "blocked": "Bloqueado",
+      "constructor": "Bloqueo de la clave constructor",
+      "injection": "Intentos de inyección mediante claves",
+      "nullByte": "Inyección de byte nulo",
+      "rejected": "Rechazado",
+      "tomlPrototype": "Bloqueo de __proto__ en TOML",
+      "traversal": "Intentos de recorrido de rutas ../"
+    }
+  }
 }

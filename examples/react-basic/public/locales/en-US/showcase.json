@@ -9,6 +9,7 @@
     "nestedVar": "Nested Variable",
     "ordinal": "Ordinal plurals (ICU)",
     "percentage": "Percentage & Compact",
+    "prototype": "Prototype Pollution Prevention",
     "reactive": "Reactive Updates",
     "sanitization": "Key Sanitization",
     "simpleVar": "Simple Variable",
@@ -19,6 +20,64 @@
   "page": {
     "description": "Interactive examples demonstrating i18n-bakery features",
     "title": "Showcase"
+  },
+  "nativeDemo": {
+    "browser": {
+      "andReload": "and reload.",
+      "badge": "Core",
+      "candidates": "Detection candidates (priority order)",
+      "detectedLocale": "Detected locale",
+      "noCandidates": "No candidates found",
+      "noLocale": "No valid language detected",
+      "or": "or",
+      "priority": "Detection checks the query string before stored and browser preferences.",
+      "title": "Browser language detection",
+      "try": "Try"
+    },
+    "cimode": {
+      "badge": "QA",
+      "currentTitle": "Showcase title in the current mode",
+      "descriptionEnd": "to display translation keys in place of localized text, making untranslated UI easy to spot.",
+      "descriptionStart": "Switch into",
+      "exit": "Exit cimode preview",
+      "preview": "Preview translation keys",
+      "title": "i18next cimode"
+    },
+    "perText": {
+      "badge": "Runtime",
+      "override": "Per-text flags override the global defaults.",
+      "refresh": "Language switching also refreshes model availability.",
+      "title": "Per-text behavior"
+    },
+    "speech": {
+      "available": "Available",
+      "badge": "Web Speech",
+      "capability": "Speech capability",
+      "descriptionEnd": "The control is hidden when the browser has no speech engine.",
+      "descriptionStart": "The sample translation is marked",
+      "listen": "Listen to translated sample",
+      "title": "Speech synthesis",
+      "unavailable": "Not available in this browser"
+    },
+    "translation": {
+      "badge": "Chromium API",
+      "downloadHint": "A download button appears only when the browser requires a user gesture.",
+      "enable": "Enable on-device translation",
+      "keyMode": "Not checked in key mode",
+      "modelStatus": "Model status · en-US → {{locale}}",
+      "optOut": "Per-text opt-out",
+      "pending": "Source text until a translation is available",
+      "sourceLocale": "Source locale; no translation is needed",
+      "status": {
+        "available": "Ready for on-device translation",
+        "downloadable": "Language pack needs a user gesture",
+        "downloading": "Preparing language pack",
+        "unavailable": "This language pair is unavailable",
+        "unsupported": "API not available in this browser"
+      },
+      "title": "On-device translation",
+      "translated": "Translated on-device"
+    }
   },
   "sections": {
     "core": {
@@ -41,6 +100,10 @@
       "desc": "Seamless React hooks and components with automatic re-renders.",
       "title": "React Integration"
     },
+    "native": {
+      "desc": "Try browser language detection, on-device translation, speech synthesis, and key mode.",
+      "title": "Native Browser Features"
+    },
     "security": {
       "desc": "Path traversal prevention, prototype pollution guard, key sanitization.",
       "title": "Security Features"
@@ -53,11 +116,14 @@
     },
     "defaultValue": {
       "object": "Default from options object",
+      "objectLabel": "Options object defaultValue",
       "string": "Freshly baked default! 🥯",
+      "stringLabel": "Missing key with default",
       "title": "Default Value (v1.0.8)"
     },
     "fallback": {
       "hint": "This key only exists in en-US — other locales fall back to English",
+      "label": "Falls back to en-US",
       "note": "(Missing in other locales)",
       "title": "Fallback Behavior",
       "value": "This text will always fallback to English in other languages"
@@ -70,6 +136,7 @@
     },
     "interpolation": {
       "nested": "Hello, {{user.name}}!",
+      "nestedLabel": "Deep interpolation {{user.name}}",
       "title": "Variable Interpolation",
       "value": "Hello, {{name}}!"
     },
@@ -81,13 +148,31 @@
       "title": "Plugin Transformations"
     },
     "plural": {
+      "reset": "Reset",
       "title": "Pluralization",
       "value": "You have {{count}} item",
       "value_0": "No items in your cart",
       "value_plural": "You have {{count}} items",
       "zero": "No items in your cart"
     },
-    "plural_cases": "[TODO] tests.plural_cases"
-  },
-  "{n, ordinal, one{#st} two{#nd} few{#rd} other{#th}} place": "[TODO] {n, ordinal, one{#st} two{#nd} few{#rd} other{#th}} place"
+    "plural_cases": "No items in your cart",
+    "ordinal": {
+      "label": "Ordinal (1st, 2nd, 3rd)",
+      "value": "{n, selectordinal, one{#st} two{#nd} few{#rd} other{#th}} place"
+    },
+    "react": {
+      "asyncLoading": "Works with async loading",
+      "autoRenders": "Auto re-renders on locale change",
+      "subscribed": "Subscribed"
+    },
+    "security": {
+      "blocked": "Blocked",
+      "constructor": "constructor key blocking",
+      "injection": "Injection attempts via keys",
+      "nullByte": "Null byte injection",
+      "rejected": "Rejected",
+      "tomlPrototype": "TOML __proto__ blocking",
+      "traversal": "../ traversal attempts"
+    }
+  }
 }

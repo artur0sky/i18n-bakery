@@ -12,7 +12,7 @@
       "desc": "Formato numeri, capitalize, backend personalizzati, detector e altro.",
       "title": "Sistema a Plugin"
     },
-    "section_title": "Cosa c'è nel Forno",
+    "sectionHeading": "Cosa c'è nel Forno",
     "toml_json": {
       "desc": "Scrivi traduzioni in JSON o TOML. Parser TOML zero-dep integrato.",
       "title": "TOML + JSON"

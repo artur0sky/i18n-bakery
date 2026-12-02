@@ -173,7 +173,7 @@ export const HomePage: React.FC = () => {
       {/* Features Grid */}
       <div>
         <h2 className="text-lg font-bold text-ink-50 mb-5 flex items-center gap-2">
-          <IconSparkles size={18} className="text-amber-400" /> {t('features.section_title', "What's in the Oven")}
+          <IconSparkles size={18} className="text-amber-400" /> {t('features.sectionHeading')}
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {features.map((f) => (

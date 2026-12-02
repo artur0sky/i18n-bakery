@@ -131,7 +131,7 @@ const StructureDoc: React.FC = () => {
           { text: '      auth/', color: 'blue' },
           { text: '        login.json', color: 'yellow' },
           { text: '    es-MX/', color: 'blue' },
-          { text: '    jp/', color: 'blue' },
+          { text: '    ja/', color: 'blue' },
           { text: '  vite.config.ts', color: 'muted' },
           { text: '  package.json', color: 'muted' },
         ]} />

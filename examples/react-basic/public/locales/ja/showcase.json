@@ -1,0 +1,174 @@
+{
+  "cards": {
+    "basic": "基本的な翻訳",
+    "currency": "通貨のフォーマット",
+    "defaultValueOptions": "デフォルト値 (オプション)",
+    "defaultValueString": "デフォルト値 (文字列)",
+    "fallback": "フォールバック・ロケール",
+    "hook": "useTranslation フック",
+    "nestedVar": "入れ子構造の変数",
+    "ordinal": "序数 (ICU)",
+    "percentage": "パーセントとコンパクト表示",
+    "prototype": "プロトタイプ汚染の防止",
+    "reactive": "リアクティブな更新",
+    "sanitization": "キーのサニタイズ",
+    "simpleVar": "単純な変数",
+    "standardPlural": "標準的な複数形",
+    "traversal": "パス・トラバーサル防止",
+    "zeroPlural": "カウント 0 の上書き"
+  },
+  "page": {
+    "description": "i18n-bakeryの機能を示すインタラクティブな例",
+    "title": "デモ"
+  },
+  "nativeDemo": {
+    "browser": {
+      "andReload": "再読み込みしてください。",
+      "badge": "コア",
+      "candidates": "検出候補（優先順位順）",
+      "detectedLocale": "検出された言語",
+      "noCandidates": "候補が見つかりません",
+      "noLocale": "有効な言語を検出できませんでした",
+      "or": "または",
+      "priority": "クエリ文字列、保存済みの設定、ブラウザーの優先言語の順に検出します。",
+      "title": "ブラウザーの言語検出",
+      "try": "次を試してください:"
+    },
+    "cimode": {
+      "badge": "QA",
+      "currentTitle": "現在のモードでのショーケースのタイトル",
+      "descriptionEnd": "に切り替えると、ローカライズ済みテキストの代わりに翻訳キーが表示され、未翻訳の箇所を見つけられます。",
+      "descriptionStart": "次の",
+      "exit": "cimode プレビューを終了",
+      "preview": "翻訳キーをプレビュー",
+      "title": "i18next cimode"
+    },
+    "perText": {
+      "badge": "ランタイム",
+      "override": "テキストごとの設定はグローバル設定より優先されます。",
+      "refresh": "言語を切り替えるとモデルの利用状況も更新されます。",
+      "title": "テキストごとの動作"
+    },
+    "speech": {
+      "available": "利用可能",
+      "badge": "Web Speech",
+      "capability": "音声合成の状態",
+      "descriptionEnd": "ブラウザーに音声エンジンがない場合、操作ボタンは表示されません。",
+      "descriptionStart": "サンプルの翻訳には",
+      "listen": "翻訳を聞く",
+      "title": "音声合成",
+      "unavailable": "このブラウザーでは利用できません"
+    },
+    "translation": {
+      "badge": "Chromium API",
+      "downloadHint": "ユーザー操作が必要な場合のみ、ダウンロードボタンが表示されます。",
+      "enable": "オンデバイス翻訳を有効にする",
+      "keyMode": "キー表示モードでは確認しません",
+      "modelStatus": "モデルの状態 · en-US → {{locale}}",
+      "optOut": "このテキストでは翻訳しない",
+      "pending": "翻訳が利用可能になるまで原文を表示します",
+      "sourceLocale": "原文の言語です。翻訳は必要ありません",
+      "status": {
+        "available": "オンデバイス翻訳を利用できます",
+        "downloadable": "言語パックの準備にユーザー操作が必要です",
+        "downloading": "言語パックを準備しています",
+        "unavailable": "この言語の組み合わせは利用できません",
+        "unsupported": "このブラウザーでは API を利用できません"
+      },
+      "title": "オンデバイス翻訳",
+      "translated": "オンデバイスで翻訳しました"
+    }
+  },
+  "sections": {
+    "core": {
+      "desc": "基本的な t() API — すべての i18n ワークフローの基盤です。",
+      "title": "コア翻訳"
+    },
+    "formatting": {
+      "desc": "組み込みのプラグインシステムを使用して、数値、通貨、パーセンテージをフォーマットします。",
+      "title": "高度なフォーマット"
+    },
+    "interpolation": {
+      "desc": "Mustache 構文を使用して、動的な値を翻訳に注入します。",
+      "title": "変数の補間"
+    },
+    "pluralization": {
+      "desc": "CLDR ルールと ICU MessageFormat を使用して、カウントを正しく処理します。",
+      "title": "複数形と ICU"
+    },
+    "react": {
+      "desc": "シームレスな React フックとコンポーネントによる自動再レンダリング。",
+      "title": "React 統合"
+    },
+    "native": {
+      "desc": "ブラウザーの言語検出、オンデバイス翻訳、音声合成、キー表示モードを試します。",
+      "title": "ブラウザーのネイティブ機能"
+    },
+    "security": {
+      "desc": "パス・トラバーサル防止、プロトタイプ汚染ガード、キーのサニタイズ。",
+      "title": "セキュリティ機能"
+    }
+  },
+  "tests": {
+    "basic": {
+      "title": "基本的な翻訳",
+      "value": "こんにちは、世界！"
+    },
+    "defaultValue": {
+      "objectLabel": "オプションオブジェクトのデフォルト値",
+      "stringLabel": "デフォルト値付きの未定義キー",
+      "title": "デフォルト値 (v1.0.8)"
+    },
+    "fallback": {
+      "hint": "このキーはen-USにのみ存在し、フォールバックを示します",
+      "label": "en-US にフォールバック",
+      "title": "フォールバック動作"
+    },
+    "formatting": {
+      "compact": "{{views|compact}} 回の表示",
+      "percent": "割引：{{val, percent}}",
+      "title": "数値のフォーマット",
+      "value": "価格：{{price, currency}}"
+    },
+    "interpolation": {
+      "nested": "こんにちは、{{user.name}}さん！",
+      "nestedLabel": "深い階層の補間 {{user.name}}",
+      "title": "変数の補間",
+      "value": "こんにちは、{{name}}さん！"
+    },
+    "plugins": {
+      "text": "こんにちは世界",
+      "text_capitalize": "こんにちは世界 | capitalize",
+      "text_title": "こんにちは世界",
+      "text_upper": "こんにちは世界 | upper",
+      "title": "プラグイン変換"
+    },
+    "plural": {
+      "reset": "リセット",
+      "title": "複数形",
+      "value": "{{count}}個のアイテムがあります",
+      "value_0": "カートに商品はありません",
+      "value_plural": "{{count}}個の商品があります",
+      "zero": "カートに商品はありません"
+    },
+    "plural_cases": "カートに商品はありません",
+    "ordinal": {
+      "label": "序数（1位、2位、3位）",
+      "value": "{n, selectordinal, other{第#位}}"
+    },
+    "react": {
+      "asyncLoading": "非同期読み込みに対応",
+      "autoRenders": "言語変更時に自動で再描画",
+      "subscribed": "購読中"
+    },
+    "security": {
+      "blocked": "ブロックしました",
+      "constructor": "constructor キーをブロック",
+      "injection": "キーによるインジェクション試行",
+      "nullByte": "ヌルバイトの挿入",
+      "rejected": "拒否しました",
+      "tomlPrototype": "TOML の __proto__ をブロック",
+      "traversal": "../ によるパス走査の試行"
+    }
+  }
+}

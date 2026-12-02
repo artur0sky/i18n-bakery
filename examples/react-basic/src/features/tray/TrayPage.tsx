@@ -104,7 +104,7 @@ const OverviewSection: React.FC = () => {
 
       {/* Claude Desktop config */}
       <div>
-        <h3 className="text-sm font-bold text-ink-50 mb-3">{t('setup.claude_title')}</h3>
+        <h3 className="text-sm font-bold text-ink-50 mb-3">        {t('setup.claudeTitle')}</h3>
         <CodeSnippet lines={[
           { text: '// ~/.config/claude/claude_desktop_config.json', color: 'muted' },
           { text: '{', color: 'white' },
@@ -150,13 +150,13 @@ const ToolsSection: React.FC = () => {
       { text: '// → Returns:', color: 'muted' },
       { text: '// es-MX [████████░░] 80% (missing 12 keys)', color: 'yellow' },
       { text: '// it    [██████░░░░] 60% (missing 24 keys)', color: 'yellow' },
-      { text: '// jp    [████░░░░░░] 40% (missing 36 keys)', color: 'yellow' },
+      { text: '// ja    [████░░░░░░] 40% (missing 36 keys)', color: 'yellow' },
     ],
     fry_batter: [
       { text: '// AI calls: fry_batter', color: 'muted' },
       { text: '{', color: 'white' },
       { text: '  "source": "src",', color: 'blue' },
-      { text: '  "locales": "en-US,es-MX,it,jp",', color: 'blue' },
+      { text: '  "locales": "en-US,es-MX,it,ja",', color: 'blue' },
       { text: '  "out": "locales",', color: 'blue' },
       { text: '  "cwd": "/your/project"', color: 'blue' },
       { text: '}', color: 'white' },
@@ -291,7 +291,7 @@ export const TrayPage: React.FC = () => {
       <div className="mb-8">
         <div className="inline-flex items-center gap-2 bg-violet-500/8 border border-violet-500/20 text-violet-400 px-3 py-1.5 rounded-full text-xs font-semibold mb-5">
           <IconRobot size={13} />
-          MCP Server
+          {t('serverBadge')}
         </div>
 
         <h1 className="text-2xl font-black text-ink-50 mb-2 flex items-center gap-3">

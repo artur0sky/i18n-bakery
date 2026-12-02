@@ -12,7 +12,7 @@
       "desc": "Formato de números, mayúsculas, backends personalizados, detectores y más.",
       "title": "Sistema de Plugins"
     },
-    "section_title": "Lo que hay en el horno",
+    "sectionHeading": "Lo que hay en el horno",
     "toml_json": {
       "desc": "Escribe traducciones en JSON o TOML. Parser TOML sin dependencias incluido.",
       "title": "TOML + JSON"

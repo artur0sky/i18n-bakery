@@ -6,6 +6,7 @@ import {
   IconNumber123,
   IconCurrencyDollar,
   IconBrandReact,
+  IconRobot,
   IconShieldCheck,
 } from '@tabler/icons-react';
 import { Card } from '../../components/ui/Card';
@@ -13,6 +14,7 @@ import { TestItem } from '../../components/ui/TestItem';
 import { Button } from '../../components/ui/Button';
 import { CodeSnippet } from '../../components/ui/CodeSnippet';
 import { useCounter } from '../../hooks/useCounter';
+import { NativeFeaturesSection } from './NativeFeaturesSection';
 
 // ---------- Section Header ----------
 interface SectionHeaderProps {
@@ -54,11 +56,11 @@ const CoreSection: React.FC = () => {
 
         <Card title={t('cards.fallback')} accent="amber" badge="Core" badgeVariant="stable">
           <p className="text-xs text-ink-500 mb-3">{t('tests.fallback.hint')}</p>
-          <TestItem label="Falls back to en-US" value={t('tests.fallback.value')} status="warning" note={t('tests.fallback.note')} />
+          <TestItem label={t('tests.fallback.label')} value={t('tests.fallback.value')} status="warning" note={t('tests.fallback.note')} />
         </Card>
 
         <Card title={t('cards.defaultValueString')} accent="amber" badge="v1.0.8" badgeVariant="stable">
-          <TestItem label="Missing key with default" value={t('tests.defaultValue.string', 'Freshly baked default!')} status="success" />
+          <TestItem label={t('tests.defaultValue.stringLabel')} value={t('tests.defaultValue.string', 'Freshly baked default!')} status="success" />
           <CodeSnippet lines={[
             { text: "t('missing.key', 'Freshly baked default!')", color: 'yellow' },
             { text: `// → "Freshly baked default!"`, color: 'green' },
@@ -66,7 +68,7 @@ const CoreSection: React.FC = () => {
         </Card>
 
         <Card title={t('cards.defaultValueOptions')} accent="amber" badge="v1.0.8" badgeVariant="stable">
-          <TestItem label="Options object defaultValue" value={t('tests.defaultValue.object', { defaultValue: 'Default from options object' })} status="success" />
+          <TestItem label={t('tests.defaultValue.objectLabel')} value={t('tests.defaultValue.object', { defaultValue: 'Default from options object' })} status="success" />
           <CodeSnippet lines={[
             { text: "t('missing', { defaultValue: 'Default...' })", color: 'yellow' },
             { text: `// i18next-compatible syntax`, color: 'muted' },
@@ -96,7 +98,7 @@ const InterpolationSection: React.FC = () => {
 
         <Card title={t('cards.nestedVar')} accent="sky">
           <TestItem
-            label="Deep interpolation {{user.name}}"
+            label={t('tests.interpolation.nestedLabel')}
             value={t('tests.interpolation.nested', { user: { name: 'Arturo' } }) || 'Hello, Arturo!'}
             status="success"
           />
@@ -130,7 +132,7 @@ const PluralSection: React.FC = () => {
             <Button onClick={dec} variant="secondary" size="sm">-</Button>
             <span className="text-xl font-black text-jade-400 w-8 text-center">{count}</span>
             <Button onClick={inc} variant="secondary" size="sm">+</Button>
-            <Button onClick={(() => setCount(0))} variant="ghost" size="sm">Reset</Button>
+            <Button onClick={(() => setCount(0))} variant="ghost" size="sm">{t('tests.plural.reset')}</Button>
           </div>
           <TestItem label="t('plural.value', { count })" value={t('tests.plural.value', { count })} status="success" />
           <CodeSnippet lines={[
@@ -148,8 +150,8 @@ const PluralSection: React.FC = () => {
         </Card>
 
         <Card title={t('cards.ordinal')} accent="jade" badge="ICU" badgeVariant="stable">
-          <TestItem label="Ordinal (1st, 2nd, 3rd)" value={t('{n, ordinal, one{#st} two{#nd} few{#rd} other{#th}} place', { n: 1 })} status="success" />
-          <TestItem label="" value={t('{n, ordinal, one{#st} two{#nd} few{#rd} other{#th}} place', { n: 2 })} status="success" />
+          <TestItem label={t('tests.ordinal.label')} value={t('tests.ordinal.value', { n: 1 })} status="success" />
+          <TestItem label="" value={t('tests.ordinal.value', { n: 2 })} status="success" />
           <CodeSnippet lines={[
             { text: "// Built-in ICU support via native Intl", color: 'muted' },
             { text: "t('{n, ordinal, ...}', { n: 2 })", color: 'yellow' },
@@ -211,7 +213,7 @@ const ReactSection: React.FC = () => {
             { text: "return <h1>{t('title')}</h1>;", color: 'white' },
           ]} />
           <div className="flex flex-wrap gap-2 mt-4">
-            {['en-US', 'es-MX', 'it', 'jp'].map(l => (
+            {['en-US', 'es-MX', 'it', 'ja'].map(l => (
               <button
                 key={l}
                 onClick={() => setLocale(l)}
@@ -228,8 +230,8 @@ const ReactSection: React.FC = () => {
         </Card>
 
         <Card title={t('cards.reactive')} accent="sky">
-          <TestItem label="Auto re-renders on locale change" value="Subscribed" status="success" />
-          <TestItem label="Works with async loading" value="HttpBackend" status="success" />
+          <TestItem label={t('tests.react.autoRenders')} value={t('tests.react.subscribed')} status="success" />
+          <TestItem label={t('tests.react.asyncLoading')} value="HttpBackend" status="success" />
           <CodeSnippet lines={[
             { text: "// I18nProvider subscribes automatically", color: 'muted' },
             { text: "// Components update on locale change", color: 'muted' },
@@ -254,8 +256,8 @@ const SecuritySection: React.FC = () => {
       />
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <Card title={t('cards.prototype')} accent="rose" badge="v1.0.8" badgeVariant="stable">
-          <TestItem label="TOML __proto__ blocking" value="Rejected" status="success" />
-          <TestItem label="constructor key blocking" value="Rejected" status="success" />
+        <TestItem label={t('tests.security.tomlPrototype')} value={t('tests.security.rejected')} status="success" />
+        <TestItem label={t('tests.security.constructor')} value={t('tests.security.rejected')} status="success" />
           <CodeSnippet lines={[
             { text: "# Malicious TOML:", color: 'muted' },
             { text: "[__proto__]", color: 'orange' },
@@ -265,8 +267,8 @@ const SecuritySection: React.FC = () => {
         </Card>
 
         <Card title={t('cards.traversal')} accent="rose" badge="v1.0.2" badgeVariant="stable">
-          <TestItem label="../ traversal attempts" value="Blocked" status="success" />
-          <TestItem label="Null byte injection" value="Blocked" status="success" />
+          <TestItem label={t('tests.security.traversal')} value={t('tests.security.blocked')} status="success" />
+          <TestItem label={t('tests.security.nullByte')} value={t('tests.security.blocked')} status="success" />
           <CodeSnippet lines={[
             { text: "// FileSystemPathResolver validates:", color: 'muted' },
             { text: "// ✗  ../../etc/passwd", color: 'orange' },
@@ -276,7 +278,7 @@ const SecuritySection: React.FC = () => {
         </Card>
 
         <Card title={t('cards.sanitization')} accent="rose" badge="v1.0.2">
-          <TestItem label="Injection attempts via keys" value="Rejected" status="success" />
+          <TestItem label={t('tests.security.injection')} value={t('tests.security.rejected')} status="success" />
           <CodeSnippet lines={[
             { text: "// Allowed: a-zA-Z0-9_-.:", color: 'muted' },
             { text: "// ✗ '<script>...'" , color: 'orange' },
@@ -301,6 +303,7 @@ const SECTION_TABS: SectionTab[] = [
   { id: 'plural', Icon: IconNumber123, key: 'sections.pluralization.title' },
   { id: 'formatting', Icon: IconCurrencyDollar, key: 'sections.formatting.title' },
   { id: 'react', Icon: IconBrandReact, key: 'sections.react.title' },
+  { id: 'native', Icon: IconRobot, key: 'sections.native.title' },
   { id: 'security', Icon: IconShieldCheck, key: 'sections.security.title' },
 ];
 
@@ -350,6 +353,7 @@ export const ShowcasePage: React.FC = () => {
         {activeTab === 'plural' && <PluralSection />}
         {activeTab === 'formatting' && <FormattingSection />}
         {activeTab === 'react' && <ReactSection />}
+        {activeTab === 'native' && <NativeFeaturesSection />}
         {activeTab === 'security' && <SecuritySection />}
       </div>
     </div>
