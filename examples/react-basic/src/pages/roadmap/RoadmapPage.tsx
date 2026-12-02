@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { useTranslation } from '@i18n-bakery/react';
+import { useState } from 'react'
+import type { ComponentType } from 'react'
+import { useTranslation } from '@i18n-bakery/react'
 import {
   IconBuildingFactory2,
   IconDeviceFloppy,
@@ -21,18 +22,18 @@ import {
   IconCircleDot,
   IconClockPlay,
   IconMap,
-} from '@tabler/icons-react';
+} from '@tabler/icons-react'
 
-type TablerIconFC = React.FC<{ size?: number; className?: string }>;
+type TablerIconFC = ComponentType<{ size?: number; className?: string }>
 
 interface RoadmapItem {
-  phase: number;
-  version: string;
-  id: string;
-  status: 'done' | 'in-progress' | 'planned' | 'future';
-  eta?: string;
-  features: string[];
-  Icon: TablerIconFC;
+  phase: number
+  version: string
+  id: string
+  status: 'done' | 'in-progress' | 'planned' | 'future'
+  eta?: string
+  features: string[]
+  Icon: TablerIconFC
 }
 
 const roadmapData: RoadmapItem[] = [
@@ -162,7 +163,7 @@ const roadmapData: RoadmapItem[] = [
       'Custom fallback strategies',
     ],
   },
-];
+]
 
 const statusConfig: Record<string, { id: string; badge: string; dot: string; border: string; iconClass: string }> = {
   done: {
@@ -193,12 +194,12 @@ const statusConfig: Record<string, { id: string; badge: string; dot: string; bor
     border: 'border-ink-600/30',
     iconClass: 'text-ink-500',
   },
-};
+}
 
-const RoadmapCard: React.FC<{ item: RoadmapItem; index: number }> = ({ item, index }) => {
-  const { t } = useTranslation('roadmap');
-  const [open, setOpen] = useState(item.status === 'done' && index < 2);
-  const s = statusConfig[item.status];
+const RoadmapCard: ComponentType<{ item: RoadmapItem; index: number }> = ({ item, index }) => {
+  const { t } = useTranslation('roadmap')
+  const [open, setOpen] = useState(item.status === 'done' && index < 2)
+  const s = statusConfig[item.status]
 
   return (
     <div className={`bg-surface-2 border ${s.border} rounded-2xl overflow-hidden transition-all duration-200 hover:border-white/12`}>
@@ -261,40 +262,37 @@ const RoadmapCard: React.FC<{ item: RoadmapItem; index: number }> = ({ item, ind
         </div>
       )}
     </div>
-  );
-};
+  )
+}
 
-type FilterKey = 'all' | 'done' | 'planned' | 'future';
+type FilterKey = 'all' | 'done' | 'planned' | 'future'
 
 const filterConfig: Array<{ key: FilterKey; id: string; Icon: TablerIconFC }> = [
   { key: 'all', id: 'all', Icon: IconMap },
   { key: 'done', id: 'released', Icon: IconCheck },
   { key: 'planned', id: 'planned', Icon: IconCircleDot },
   { key: 'future', id: 'future', Icon: IconCircle },
-];
+]
 
-export const RoadmapPage: React.FC = () => {
-  const { t } = useTranslation('roadmap');
-  const [filter, setFilter] = useState<FilterKey>('all');
+export function RoadmapPage() {
+  const { t } = useTranslation('roadmap')
+  const [filter, setFilter] = useState<FilterKey>('all')
 
   const filtered = filter === 'all' ? roadmapData : roadmapData.filter(r => {
-    if (filter === 'done') return r.status === 'done';
-    if (filter === 'planned') return r.status === 'planned' || r.status === 'in-progress';
-    if (filter === 'future') return r.status === 'future';
-    return true;
-  });
+    if (filter === 'done') return r.status === 'done'
+    if (filter === 'planned') return r.status === 'planned' || r.status === 'in-progress'
+    if (filter === 'future') return r.status === 'future'
+    return true
+  })
 
   return (
     <div className="max-w-4xl mx-auto">
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-2xl font-black text-ink-50 mb-2 flex items-center gap-3">
-          <span style={{
-            background: 'linear-gradient(135deg, #a78bfa, #818cf8)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}>{t('title')}</span>
+          <span className="bg-gradient-to-r from-violet-400 to-violet-500 bg-clip-text text-transparent">
+            {t('title')}
+          </span>
           <IconMap size={24} className="text-violet-400" />
         </h1>
         <p className="text-sm text-ink-500 leading-relaxed">
@@ -359,5 +357,5 @@ export const RoadmapPage: React.FC = () => {
         ))}
       </div>
     </div>
-  );
-};
+  )
+}

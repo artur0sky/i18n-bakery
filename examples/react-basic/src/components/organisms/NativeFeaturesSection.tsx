@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   detectNativeCapabilities,
   type MachineTranslationStatus,
@@ -10,10 +10,10 @@ import {
   useTranslation,
 } from '@i18n-bakery/react'
 import { IconLanguage, IconRobot, IconVolume, IconBraces } from '@tabler/icons-react'
-import { browserLanguageDetector } from '../../i18n'
-import { Card } from '../../components/ui/Card'
-import { CodeSnippet } from '../../components/ui/CodeSnippet'
-import { TestItem } from '../../components/ui/TestItem'
+import { browserLanguageDetector } from '../../shared/config/i18n'
+import { Card } from '../../shared/ui/molecules/Card'
+import { CodeSnippet } from '../../shared/ui/molecules/CodeSnippet'
+import { TestItem } from '../../shared/ui/molecules/TestItem'
 
 const machineTextKey = 'showcase:nativeMachineSample'
 const literalTextKey = 'showcase:nativeLiteralSample'
@@ -28,14 +28,21 @@ const STATUS_LABEL_KEYS: Record<MachineTranslationStatus, string> = {
   available: 'nativeDemo.translation.status.available',
 }
 
-export const NativeFeaturesSection: React.FC = () => {
+export function NativeFeaturesSection() {
   const { t, i18n } = useTranslation('showcase')
   const { locale, setLocale } = useI18n()
-  const [status, setStatus] = useState<MachineTranslationStatus>('unsupported')
+  const [translationStatus, setTranslationStatus] = useState<{
+    locale: string
+    value: MachineTranslationStatus
+  }>({ locale: '', value: 'unsupported' })
   const capabilities = useMemo(() => detectNativeCapabilities(), [])
   const detectedLocales = browserLanguageDetector.detectAll()
   const detectedLocale = browserLanguageDetector.detect()
   const previousLocale = useRef(locale === 'cimode' ? 'en-US' : locale)
+  const status =
+    locale === 'en-US' || locale === 'cimode' || translationStatus.locale !== locale
+      ? 'unsupported'
+      : translationStatus.value
 
   useEffect(() => {
     if (locale !== 'cimode') previousLocale.current = locale
@@ -43,15 +50,10 @@ export const NativeFeaturesSection: React.FC = () => {
 
   useEffect(() => {
     let active = true
-    if (locale === 'en-US' || locale === 'cimode') {
-      setStatus('unsupported')
-      return () => {
-        active = false
-      }
-    }
+    if (locale === 'en-US' || locale === 'cimode') return
 
     i18n.getMachineTranslationStatus().then(next => {
-      if (active) setStatus(next)
+      if (active) setTranslationStatus({ locale, value: next })
     })
     return () => {
       active = false

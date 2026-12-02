@@ -69,3 +69,13 @@ body {
 ::-webkit-scrollbar-track { background: var(--color-surface-1); }
 ::-webkit-scrollbar-thumb { background: var(--color-surface-4); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: color-mix(in oklch, var(--color-amber-500) 40%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,10 +1,8 @@
-import React from 'react';
-
 interface CodeSnippetProps {
   lines: Array<{
-    text: string;
-    color?: 'green' | 'yellow' | 'blue' | 'purple' | 'cyan' | 'orange' | 'white' | 'muted';
-  }>;
+    text: string
+    color?: 'green' | 'yellow' | 'blue' | 'purple' | 'cyan' | 'orange' | 'white' | 'muted'
+  }>
 }
 
 const colorMap: Record<string, string> = {
@@ -16,9 +14,9 @@ const colorMap: Record<string, string> = {
   orange: 'text-orange-400',
   white: 'text-ink-100',
   muted: 'text-ink-500',
-};
+}
 
-export const CodeSnippet: React.FC<CodeSnippetProps> = ({ lines }) => {
+export function CodeSnippet({ lines }: CodeSnippetProps) {
   return (
     <div className="bg-surface-0 border border-white/7 rounded-xl p-4 font-mono text-xs leading-6 overflow-x-auto">
       {lines.map((line, i) => (
@@ -27,5 +25,5 @@ export const CodeSnippet: React.FC<CodeSnippetProps> = ({ lines }) => {
         </div>
       ))}
     </div>
-  );
-};
+  )
+}

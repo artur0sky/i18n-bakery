@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { useTranslation } from '@i18n-bakery/react';
+import { useState } from 'react'
+import type { ComponentType } from 'react'
+import { useTranslation } from '@i18n-bakery/react'
 import {
   IconRocket,
   IconFolder,
@@ -12,15 +13,15 @@ import {
   IconLock,
   IconShield,
   IconBook,
-} from '@tabler/icons-react';
-import { CodeSnippet } from '../../components/ui/CodeSnippet';
+} from '@tabler/icons-react'
+import { CodeSnippet } from '../../shared/ui/molecules/CodeSnippet'
 
-type TablerIconFC = React.FC<{ size?: number; className?: string }>;
+type TablerIconFC = ComponentType<{ size?: number; className?: string }>
 
 interface DocSection {
-  id: string;
-  Icon: TablerIconFC;
-  titleKey: string;
+  id: string
+  Icon: TablerIconFC
+  titleKey: string
 }
 
 const sections: DocSection[] = [
@@ -30,11 +31,11 @@ const sections: DocSection[] = [
   { id: 'react', Icon: IconBrandReact, titleKey: 'sections.react' },
   { id: 'cli', Icon: IconTerminal2, titleKey: 'sections.cli' },
   { id: 'best-practices', Icon: IconListCheck, titleKey: 'sections.best_practices' },
-];
+]
 
 // ---- Quick Start ----
-const QuickStartDoc: React.FC = () => {
-  const { t } = useTranslation('docs');
+const QuickStartDoc: ComponentType = () => {
+  const { t } = useTranslation('docs')
   return (
     <div className="space-y-6">
       <div>
@@ -68,12 +69,12 @@ const QuickStartDoc: React.FC = () => {
         ]} />
       </div>
     </div>
-  );
-};
+  )
+}
 
 // ---- Namespaces ----
-const NamespacesDoc: React.FC = () => {
-  const { t } = useTranslation('docs');
+const NamespacesDoc: ComponentType = () => {
+  const { t } = useTranslation('docs')
   return (
     <div className="space-y-6">
       <div>
@@ -111,12 +112,12 @@ const NamespacesDoc: React.FC = () => {
         ]} />
       </div>
     </div>
-  );
-};
+  )
+}
 
 // ---- File Structure ----
-const StructureDoc: React.FC = () => {
-  const { t } = useTranslation('docs');
+const StructureDoc: ComponentType = () => {
+  const { t } = useTranslation('docs')
   return (
     <div className="space-y-6">
       <div>
@@ -155,12 +156,12 @@ const StructureDoc: React.FC = () => {
         ]} />
       </div>
     </div>
-  );
-};
+  )
+}
 
 // ---- React API ----
-const ReactAPIDoc: React.FC = () => {
-  const { t } = useTranslation('docs');
+const ReactAPIDoc: ComponentType = () => {
+  const { t } = useTranslation('docs')
   return (
     <div className="space-y-6">
       <div>
@@ -201,12 +202,12 @@ const ReactAPIDoc: React.FC = () => {
         ]} />
       </div>
     </div>
-  );
-};
+  )
+}
 
 // ---- CLI ----
-const CLIDoc: React.FC = () => {
-  const { t } = useTranslation('docs');
+const CLIDoc: ComponentType = () => {
+  const { t } = useTranslation('docs')
   return (
     <div className="space-y-6">
       <div>
@@ -241,12 +242,12 @@ const CLIDoc: React.FC = () => {
         ]} />
       </div>
     </div>
-  );
-};
+  )
+}
 
 // ---- Best Practices ----
-const BestPracticesDoc: React.FC = () => {
-  const { t } = useTranslation('docs');
+const BestPracticesDoc: ComponentType = () => {
+  const { t } = useTranslation('docs')
   
   const bestPracticesItems = [
     {
@@ -285,7 +286,7 @@ const BestPracticesDoc: React.FC = () => {
       id: 'whitelist',
       code: "allowed: 'common:nav.home'    rejected: '<script>alert(1)'",
     },
-  ];
+  ]
 
   return (
     <div className="space-y-4">
@@ -300,35 +301,30 @@ const BestPracticesDoc: React.FC = () => {
         </div>
       ))}
     </div>
-  );
-};
+  )
+}
 
-const CONTENT: Record<string, React.FC> = {
+const CONTENT: Record<string, ComponentType> = {
   quickstart: QuickStartDoc,
   namespaces: NamespacesDoc,
   structure: StructureDoc,
   react: ReactAPIDoc,
   cli: CLIDoc,
   'best-practices': BestPracticesDoc,
-};
+}
 
-export const DocsPage: React.FC = () => {
-  const { t } = useTranslation('docs');
-  const [active, setActive] = useState('quickstart');
-  const Content = CONTENT[active] ?? QuickStartDoc;
-  const activeSection = sections.find(s => s.id === active);
+export function DocsPage() {
+  const { t } = useTranslation('docs')
+  const [active, setActive] = useState('quickstart')
+  const Content = CONTENT[active] ?? QuickStartDoc
+  const activeSection = sections.find(s => s.id === active)
 
   return (
     <div className="max-w-5xl mx-auto">
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-2xl font-black text-ink-50 mb-2 flex items-center gap-3">
-          <span style={{
-            background: 'linear-gradient(135deg, #38bdf8, #818cf8)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}>
+          <span className="bg-gradient-to-r from-sky-400 to-violet-400 bg-clip-text text-transparent">
             {t('title')}
           </span>
           <IconBook size={24} className="text-sky-400" />
@@ -369,5 +365,5 @@ export const DocsPage: React.FC = () => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}

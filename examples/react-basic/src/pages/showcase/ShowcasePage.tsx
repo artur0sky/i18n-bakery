@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { useTranslation, useI18n } from '@i18n-bakery/react';
+import { useState } from 'react'
+import type { ComponentType } from 'react'
+import { useTranslation, useI18n } from '@i18n-bakery/react'
 import {
   IconLetterT,
   IconArrowsShuffle,
@@ -8,22 +9,22 @@ import {
   IconBrandReact,
   IconRobot,
   IconShieldCheck,
-} from '@tabler/icons-react';
-import { Card } from '../../components/ui/Card';
-import { TestItem } from '../../components/ui/TestItem';
-import { Button } from '../../components/ui/Button';
-import { CodeSnippet } from '../../components/ui/CodeSnippet';
-import { useCounter } from '../../hooks/useCounter';
-import { NativeFeaturesSection } from './NativeFeaturesSection';
+} from '@tabler/icons-react'
+import { NativeFeaturesSection } from '../../components/organisms/NativeFeaturesSection'
+import { useCounter } from '../../shared/lib/useCounter'
+import { Button } from '../../shared/ui/atoms/Button'
+import { Card } from '../../shared/ui/molecules/Card'
+import { CodeSnippet } from '../../shared/ui/molecules/CodeSnippet'
+import { TestItem } from '../../shared/ui/molecules/TestItem'
 
 // ---------- Section Header ----------
 interface SectionHeaderProps {
-  Icon: React.FC<{ size?: number; className?: string }>;
-  iconClass?: string;
-  title: string;
-  desc: string;
+  Icon: ComponentType<{ size?: number; className?: string }>
+  iconClass?: string
+  title: string
+  desc: string
 }
-const SectionHeader: React.FC<SectionHeaderProps> = ({ Icon, iconClass = 'text-amber-400', title, desc }) => (
+const SectionHeader: ComponentType<SectionHeaderProps> = ({ Icon, iconClass = 'text-amber-400', title, desc }) => (
   <div className="mb-6">
     <div className="flex items-center gap-2 mb-1.5">
       <Icon size={18} className={iconClass} />
@@ -31,11 +32,11 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({ Icon, iconClass = 'text-a
     </div>
     <p className="text-xs text-ink-500 leading-relaxed">{desc}</p>
   </div>
-);
+)
 
 // ---------- SECTION: Core Translation ----------
-const CoreSection: React.FC = () => {
-  const { t } = useTranslation('showcase');
+const CoreSection: ComponentType = () => {
+  const { t } = useTranslation('showcase')
 
   return (
     <div>
@@ -76,12 +77,12 @@ const CoreSection: React.FC = () => {
         </Card>
       </div>
     </div>
-  );
-};
+  )
+}
 
 // ---------- SECTION: Interpolation ----------
-const InterpolationSection: React.FC = () => {
-  const { t } = useTranslation('showcase');
+const InterpolationSection: ComponentType = () => {
+  const { t } = useTranslation('showcase')
 
   return (
     <div>
@@ -110,13 +111,13 @@ const InterpolationSection: React.FC = () => {
         </Card>
       </div>
     </div>
-  );
-};
+  )
+}
 
 // ---------- SECTION: Pluralization ----------
-const PluralSection: React.FC = () => {
-  const { t } = useTranslation('showcase');
-  const { count, increment: inc, decrement: dec, setCount } = useCounter(0);
+const PluralSection: ComponentType = () => {
+  const { t } = useTranslation('showcase')
+  const { count, increment: inc, decrement: dec, setCount } = useCounter(0)
 
   return (
     <div>
@@ -159,12 +160,12 @@ const PluralSection: React.FC = () => {
         </Card>
       </div>
     </div>
-  );
-};
+  )
+}
 
 // ---------- SECTION: Formatting ----------
-const FormattingSection: React.FC = () => {
-  const { t } = useTranslation('showcase');
+const FormattingSection: ComponentType = () => {
+  const { t } = useTranslation('showcase')
 
   return (
     <div>
@@ -190,13 +191,13 @@ const FormattingSection: React.FC = () => {
         </Card>
       </div>
     </div>
-  );
-};
+  )
+}
 
 // ---------- SECTION: React Integration ----------
-const ReactSection: React.FC = () => {
-  const { t } = useTranslation('showcase');
-  const { locale, setLocale } = useI18n();
+const ReactSection: ComponentType = () => {
+  const { t } = useTranslation('showcase')
+  const { locale, setLocale } = useI18n()
 
   return (
     <div>
@@ -239,12 +240,12 @@ const ReactSection: React.FC = () => {
         </Card>
       </div>
     </div>
-  );
-};
+  )
+}
 
 // ---------- SECTION: Security ----------
-const SecuritySection: React.FC = () => {
-  const { t } = useTranslation('showcase');
+const SecuritySection: ComponentType = () => {
+  const { t } = useTranslation('showcase')
 
   return (
     <div>
@@ -287,14 +288,14 @@ const SecuritySection: React.FC = () => {
         </Card>
       </div>
     </div>
-  );
-};
+  )
+}
 
 // ---------- Section Tab Config ----------
 interface SectionTab {
-  id: string;
-  Icon: React.FC<{ size?: number; className?: string }>;
-  key: string;
+  id: string
+  Icon: ComponentType<{ size?: number; className?: string }>
+  key: string
 }
 
 const SECTION_TABS: SectionTab[] = [
@@ -305,23 +306,20 @@ const SECTION_TABS: SectionTab[] = [
   { id: 'react', Icon: IconBrandReact, key: 'sections.react.title' },
   { id: 'native', Icon: IconRobot, key: 'sections.native.title' },
   { id: 'security', Icon: IconShieldCheck, key: 'sections.security.title' },
-];
+]
 
-export const ShowcasePage: React.FC = () => {
-  const { t } = useTranslation('showcase');
-  const [activeTab, setActiveTab] = useState('core');
+export function ShowcasePage() {
+  const { t } = useTranslation('showcase')
+  const [activeTab, setActiveTab] = useState('core')
 
   return (
     <div className="max-w-7xl mx-auto">
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-2xl font-black text-ink-50 mb-2">
-          <span style={{
-            background: 'linear-gradient(135deg, #f59e0b, #fbbf24)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}>{t('page.title')}</span>
+          <span className="bg-gradient-to-r from-amber-500 to-amber-400 bg-clip-text text-transparent">
+            {t('page.title')}
+          </span>
         </h1>
         <p className="text-sm text-ink-500 max-w-2xl">
           {t('page.description')}
@@ -357,5 +355,5 @@ export const ShowcasePage: React.FC = () => {
         {activeTab === 'security' && <SecuritySection />}
       </div>
     </div>
-  );
-};
+  )
+}

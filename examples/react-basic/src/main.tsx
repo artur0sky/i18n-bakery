@@ -1,14 +1,16 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App.tsx";
-import "./index.css";
-import { I18nProvider } from "@i18n-bakery/react";
-import { i18nConfig } from "./i18n";
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { App } from './app/App'
+import './index.css'
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <I18nProvider config={i18nConfig}>
-      <App />
-    </I18nProvider>
-  </React.StrictMode>
-);
+const rootElement = document.getElementById('root')
+
+if (!rootElement) {
+  throw new Error('The application root element was not found')
+}
+
+createRoot(rootElement).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)

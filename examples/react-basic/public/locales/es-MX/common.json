@@ -3,13 +3,18 @@
   "description": "La solución moderna de i18n diseñada para flujos de trabajo de IA agéntica.",
   "errors": {
     "go_home": "Volver al inicio",
-    "not_found": "Página no encontrada"
+    "not_found": "Página no encontrada",
+    "unexpected": "No se pudo mostrar esta página."
   },
   "footer": {
     "description": "i18n-bakery — Traducciones frescas, horneadas a la perfección",
     "github": "GitHub",
     "mit_license": "Licencia MIT",
     "version": "v{{version}}"
+  },
+  "loading": "Cargando página",
+  "locale": {
+    "soon": "Próximamente"
   },
   "nav": {
     "docs": "Docs",

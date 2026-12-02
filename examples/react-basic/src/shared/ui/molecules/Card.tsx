@@ -1,13 +1,13 @@
-import React from 'react';
-import { twMerge } from 'tailwind-merge';
+import type { ReactNode } from 'react'
+import { twMerge } from 'tailwind-merge'
 
 interface CardProps {
-  title?: string;
-  children: React.ReactNode;
-  className?: string;
-  accent?: 'amber' | 'jade' | 'violet' | 'rose' | 'sky' | 'none';
-  badge?: string;
-  badgeVariant?: 'stable' | 'planned' | 'upcoming' | 'beta';
+  title?: string
+  children: ReactNode
+  className?: string
+  accent?: 'amber' | 'jade' | 'violet' | 'rose' | 'sky' | 'none'
+  badge?: string
+  badgeVariant?: 'stable' | 'planned' | 'upcoming' | 'beta'
 }
 
 const accentBorder: Record<string, string> = {
@@ -17,23 +17,23 @@ const accentBorder: Record<string, string> = {
   rose: 'border-t-rose-500/60',
   sky: 'border-t-sky-500/60',
   none: 'border-t-transparent',
-};
+}
 
 const badgeStyles: Record<string, string> = {
   stable: 'bg-jade-500/10 text-jade-400 border border-jade-500/20',
   beta: 'bg-amber-500/10 text-amber-400 border border-amber-500/20',
   planned: 'bg-violet-500/10 text-violet-400 border border-violet-500/20',
   upcoming: 'bg-rose-500/10 text-rose-400 border border-rose-500/20',
-};
+}
 
-export const Card: React.FC<CardProps> = ({
+export function Card({
   title,
   children,
   className,
   accent = 'none',
   badge,
   badgeVariant = 'stable',
-}) => {
+}: CardProps) {
   return (
     <div
       className={twMerge(
@@ -55,5 +55,5 @@ export const Card: React.FC<CardProps> = ({
       )}
       <div className="p-5">{children}</div>
     </div>
-  );
-};
+  )
+}

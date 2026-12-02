@@ -3,13 +3,18 @@
   "description": "Agentic AI ワークフローのために設計された最新の i18n ソリューション。",
   "errors": {
     "go_home": "ホームへ戻る",
-    "not_found": "ページが見つかりません"
+    "not_found": "ページが見つかりません",
+    "unexpected": "このページを表示できませんでした。"
   },
   "footer": {
     "description": "i18n-bakery — 焼きたての翻訳を、完璧な形でお届けします",
     "github": "GitHub",
     "mit_license": "MITライセンス",
     "version": "v{{version}}"
+  },
+  "loading": "ページを読み込み中",
+  "locale": {
+    "soon": "近日公開"
   },
   "nav": {
     "docs": "ドキュメント",

@@ -3,13 +3,18 @@
   "description": "The modern i18n solution designed for Agentic AI workflows.",
   "errors": {
     "go_home": "Go back home",
-    "not_found": "Page not found"
+    "not_found": "Page not found",
+    "unexpected": "This page could not be displayed."
   },
   "footer": {
     "description": "i18n-bakery — Fresh translations, baked to perfection",
     "github": "GitHub",
     "mit_license": "MIT License",
     "version": "v{{version}}"
+  },
+  "loading": "Loading page",
+  "locale": {
+    "soon": "Soon"
   },
   "nav": {
     "docs": "Docs",

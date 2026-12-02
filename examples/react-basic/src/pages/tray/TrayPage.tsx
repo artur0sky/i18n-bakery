@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { useTranslation } from '@i18n-bakery/react';
+import { Fragment, useState } from 'react'
+import type { ComponentType } from 'react'
+import { useTranslation } from '@i18n-bakery/react'
 import {
   IconRobot,
   IconSearch,
@@ -12,18 +13,18 @@ import {
   IconSparkles,
   IconBolt,
   IconShieldCheck,
-} from '@tabler/icons-react';
-import { CodeSnippet } from '../../components/ui/CodeSnippet';
+} from '@tabler/icons-react'
+import { CodeSnippet } from '../../shared/ui/molecules/CodeSnippet'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 interface TrayTool {
-  id: string;
-  icon: React.FC<{ size?: number; className?: string }>;
-  color: string;
-  bg: string;
-  border: string;
-  command: string;
+  id: string
+  icon: ComponentType<{ size?: number; className?: string }>
+  color: string
+  bg: string
+  border: string
+  command: string
 }
 
 const TOOLS: TrayTool[] = [
@@ -59,19 +60,19 @@ const TOOLS: TrayTool[] = [
     border: 'border-orange-500/20',
     command: 'bake_bundle',
   },
-];
+]
 
 // ─── Sub-sections ─────────────────────────────────────────────────────────────
 
-const OverviewSection: React.FC = () => {
-  const { t } = useTranslation('tray');
+const OverviewSection: ComponentType = () => {
+  const { t } = useTranslation('tray')
 
   const steps = [
     { n: '1', key: 'workflow.step1', Icon: IconSearch, color: 'text-violet-400' },
     { n: '2', key: 'workflow.step2', Icon: IconSparkles, color: 'text-amber-400' },
     { n: '3', key: 'workflow.step3', Icon: IconPencil, color: 'text-sky-400' },
     { n: '4', key: 'workflow.step4', Icon: IconFlame, color: 'text-orange-400' },
-  ];
+  ]
 
   return (
     <div className="space-y-8">
@@ -86,7 +87,7 @@ const OverviewSection: React.FC = () => {
         </h3>
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-0">
           {steps.map((step, i) => (
-            <React.Fragment key={step.n}>
+            <Fragment key={step.n}>
               <div className="flex items-center gap-3 bg-surface-1 border border-white/7 rounded-xl px-4 py-3 flex-1">
                 <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black border ${step.color} border-current bg-current/10`}>
                   {step.n}
@@ -97,7 +98,7 @@ const OverviewSection: React.FC = () => {
               {i < steps.length - 1 && (
                 <IconChevronRight size={16} className="text-ink-700 hidden sm:block mx-1 flex-shrink-0" />
               )}
-            </React.Fragment>
+            </Fragment>
           ))}
         </div>
       </div>
@@ -130,13 +131,13 @@ const OverviewSection: React.FC = () => {
         ]} />
       </div>
     </div>
-  );
-};
+  )
+}
 
-const ToolsSection: React.FC = () => {
-  const { t } = useTranslation('tray');
-  const [activeToolId, setActiveToolId] = useState<string>(TOOLS[0].id);
-  const activeTool = TOOLS.find(tool => tool.id === activeToolId)!;
+const ToolsSection: ComponentType = () => {
+  const { t } = useTranslation('tray')
+  const [activeToolId, setActiveToolId] = useState<string>(TOOLS[0].id)
+  const activeTool = TOOLS.find(tool => tool.id === activeToolId)!
 
   const toolCodeMap: Record<string, Array<{ text: string; color: 'green' | 'yellow' | 'blue' | 'purple' | 'cyan' | 'orange' | 'white' | 'muted' | undefined }>> = {
     check_pantry: [
@@ -188,7 +189,7 @@ const ToolsSection: React.FC = () => {
       { text: '}', color: 'white' },
       { text: '// → Baked 4 locales × 5 namespaces = 20 files', color: 'yellow' },
     ],
-  };
+  }
 
   return (
     <div className="space-y-4">
@@ -226,18 +227,18 @@ const ToolsSection: React.FC = () => {
         <CodeSnippet lines={toolCodeMap[activeTool.id]} />
       </div>
     </div>
-  );
-};
+  )
+}
 
-const SecuritySection: React.FC = () => {
-  const { t } = useTranslation('tray');
+const SecuritySection: ComponentType = () => {
+  const { t } = useTranslation('tray')
 
   const items = [
     { key: 'traversal', Icon: IconShieldCheck, color: 'text-jade-400' },
     { key: 'prototype', Icon: IconShieldCheck, color: 'text-jade-400' },
     { key: 'encryption', Icon: IconShieldCheck, color: 'text-jade-400' },
     { key: 'validation', Icon: IconShieldCheck, color: 'text-jade-400' },
-  ];
+  ]
 
   return (
     <div className="space-y-3">
@@ -255,35 +256,35 @@ const SecuritySection: React.FC = () => {
         </div>
       ))}
     </div>
-  );
-};
+  )
+}
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
-type TabId = 'overview' | 'tools' | 'security';
+type TabId = 'overview' | 'tools' | 'security'
 
 interface Tab {
-  id: TabId;
-  icon: React.FC<{ size?: number; className?: string }>;
-  key: string;
+  id: TabId
+  icon: ComponentType<{ size?: number; className?: string }>
+  key: string
 }
 
 const TABS: Tab[] = [
   { id: 'overview', icon: IconRobot, key: 'tabs.overview' },
   { id: 'tools', icon: IconTerminal2, key: 'tabs.tools' },
   { id: 'security', icon: IconShieldCheck, key: 'tabs.security' },
-];
+]
 
-const TAB_CONTENT: Record<TabId, React.FC> = {
+const TAB_CONTENT: Record<TabId, ComponentType> = {
   overview: OverviewSection,
   tools: ToolsSection,
   security: SecuritySection,
-};
+}
 
-export const TrayPage: React.FC = () => {
-  const { t } = useTranslation('tray');
-  const [activeTab, setActiveTab] = useState<TabId>('overview');
-  const Content = TAB_CONTENT[activeTab];
+export function TrayPage() {
+  const { t } = useTranslation('tray')
+  const [activeTab, setActiveTab] = useState<TabId>('overview')
+  const Content = TAB_CONTENT[activeTab]
 
   return (
     <div className="max-w-5xl mx-auto">
@@ -295,12 +296,7 @@ export const TrayPage: React.FC = () => {
         </div>
 
         <h1 className="text-2xl font-black text-ink-50 mb-2 flex items-center gap-3">
-          <span style={{
-            background: 'linear-gradient(135deg, #a78bfa, #818cf8)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}>
+          <span className="bg-gradient-to-r from-violet-400 to-violet-500 bg-clip-text text-transparent">
             {t('title')}
           </span>
           <IconRobot size={24} className="text-violet-400" />
@@ -345,5 +341,5 @@ export const TrayPage: React.FC = () => {
         </code>
       </div>
     </div>
-  );
-};
+  )
+}

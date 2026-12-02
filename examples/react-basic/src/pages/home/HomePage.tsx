@@ -1,6 +1,5 @@
-import React from 'react';
-import { Link } from 'wouter';
-import { useTranslation } from '@i18n-bakery/react';
+import { Link } from 'wouter'
+import { useTranslation } from '@i18n-bakery/react'
 import {
   IconWorld,
   IconBolt,
@@ -13,10 +12,10 @@ import {
   IconSparkles,
   IconMap,
   IconBook,
-} from '@tabler/icons-react';
+} from '@tabler/icons-react'
 
-export const HomePage: React.FC = () => {
-  const { t } = useTranslation('home');
+export function HomePage() {
+  const { t } = useTranslation('home')
 
   const features = [
     {
@@ -55,14 +54,14 @@ export const HomePage: React.FC = () => {
       bg: 'bg-orange-500/8 border-orange-500/15',
       id: 'encryption',
     },
-  ];
+  ]
 
   const stats = [
     { value: '100+', id: 'languages' },
     { value: '316', id: 'tests' },
     { value: '0', id: 'runtime_deps' },
     { value: '6', id: 'packages' },
-  ];
+  ]
 
   const navCards = [
     {
@@ -86,7 +85,7 @@ export const HomePage: React.FC = () => {
       id: 'roadmap',
       accent: 'hover:border-violet-500/30 hover:bg-violet-500/4',
     },
-  ];
+  ]
 
   return (
     <div className="max-w-5xl mx-auto">
@@ -101,13 +100,10 @@ export const HomePage: React.FC = () => {
         {/* Title */}
         <h1 className="text-5xl sm:text-6xl font-black tracking-tight mb-5 leading-none flex items-center justify-center gap-4 flex-wrap">
           <span className="text-ink-50">i18n</span>
-          <span style={{
-            background: 'linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #f97316 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-          }}>{t('hero.title_bakery')}</span>
-          <IconBread size={52} className="text-amber-400" />
+          <span className="bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 bg-clip-text text-transparent">
+            {t('hero.title_bakery')}
+          </span>
+          <IconBread aria-hidden="true" size={52} className="text-amber-400" />
         </h1>
 
         <p className="text-lg sm:text-xl text-ink-300 font-medium mb-3">
@@ -119,18 +115,21 @@ export const HomePage: React.FC = () => {
 
         {/* CTA */}
         <div className="mt-8 flex items-center justify-center gap-3 flex-wrap">
-          <Link href="/showcase">
-            <button className="inline-flex items-center gap-2 bg-amber-500 text-surface-0 px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-amber-400 transition-all shadow-lg shadow-amber-500/20 active:scale-95 cursor-pointer">
-              <IconBolt size={15} /> {t('hero.cta.showcase')}
-            </button>
+          <Link
+            href="/showcase"
+            className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-surface-0 shadow-lg shadow-amber-500/20 transition-all hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 active:scale-95"
+          >
+            <IconBolt aria-hidden="true" size={15} />
+            {t('hero.cta.showcase')}
           </Link>
           <a
             href="https://github.com/artur0sky/i18n-bakery"
             target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-surface-2 border border-white/10 text-ink-200 px-5 py-2.5 rounded-xl font-semibold text-sm hover:border-white/20 hover:text-ink-50 transition-all active:scale-95"
+            rel="noreferrer noopener"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-surface-2 px-5 py-2.5 text-sm font-semibold text-ink-200 transition-all hover:border-white/20 hover:text-ink-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 active:scale-95"
           >
-            <IconBrandGithub size={15} /> {t('hero.cta.github')}
+            <IconBrandGithub aria-hidden="true" size={15} />
+            {t('hero.cta.github')}
           </a>
         </div>
       </div>
@@ -148,25 +147,28 @@ export const HomePage: React.FC = () => {
       {/* Nav Cards */}
       <div className="grid sm:grid-cols-3 gap-4 mb-14">
         {navCards.map((c) => {
-          const badge = c.id === 'roadmap' ? t(`nav_cards.${c.id}.badge`) : undefined;
+          const badge = c.id === 'roadmap' ? t(`nav_cards.${c.id}.badge`) : undefined
 
           return (
-            <Link key={c.href} href={c.href}>
-              <div className={`relative bg-surface-2 border border-white/7 rounded-2xl p-5 cursor-pointer transition-all duration-200 group ${c.accent}`}>
-                {badge && (
-                  <span className="absolute top-3 right-3 text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-full">
-                    {badge}
-                  </span>
-                )}
-                <c.Icon
-                  size={28}
-                  className={`mb-3 transition-transform duration-200 group-hover:scale-110 ${c.iconColor}`}
-                />
-                <h3 className="text-sm font-bold text-ink-50 mb-1.5">{t(`nav_cards.${c.id}.title`)}</h3>
-                <p className="text-xs text-ink-500 leading-relaxed">{t(`nav_cards.${c.id}.desc`)}</p>
-              </div>
+            <Link
+              key={c.href}
+              href={c.href}
+              className={`group relative rounded-2xl border border-white/7 bg-surface-2 p-5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${c.accent}`}
+            >
+              {badge && (
+                <span className="absolute top-3 right-3 text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-full">
+                  {badge}
+                </span>
+              )}
+              <c.Icon
+                aria-hidden="true"
+                size={28}
+                className={`mb-3 transition-transform duration-200 group-hover:scale-110 ${c.iconColor}`}
+              />
+              <h3 className="text-sm font-bold text-ink-50 mb-1.5">{t(`nav_cards.${c.id}.title`)}</h3>
+              <p className="text-xs text-ink-500 leading-relaxed">{t(`nav_cards.${c.id}.desc`)}</p>
             </Link>
-          );
+          )
         })}
       </div>
 
@@ -191,5 +193,5 @@ export const HomePage: React.FC = () => {
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
