@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { initI18n, t, addTranslations, setLocale } from '../src/index';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { I18nService, initI18n, t, addTranslations, setLocale } from '../src/index';
 
 describe('i18n-bakery core', () => {
   beforeEach(() => {
@@ -20,6 +20,24 @@ describe('i18n-bakery core', () => {
     addTranslations('es', 'common', { hello: 'Hola Mundo' });
     // 'en' does not have 'hello'
     expect(t('common:hello')).toBe('Hola Mundo');
+  });
+
+  it('loads the fallback namespace when the active locale is missing a key', async () => {
+    const load = vi.fn(async (locale: string) => (
+      locale === 'en' ? { hello: 'Hello from fallback' } : {}
+    ));
+    const i18n = new I18nService({
+      locale: 'es',
+      fallbackLocale: 'en',
+      defaultNamespace: 'common',
+      loader: { load },
+    });
+
+    expect(i18n.t('hello')).toBe('hello');
+    await new Promise(resolve => setTimeout(resolve, 0));
+
+    expect(i18n.t('hello')).toBe('Hello from fallback');
+    expect(load).toHaveBeenCalledWith('en', 'common');
   });
 
   it('should return default text if key missing', () => {

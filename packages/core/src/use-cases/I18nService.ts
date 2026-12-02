@@ -298,6 +298,9 @@ export class I18nService {
       
       // Trigger load if not loaded/loading
       this.ensureNamespaceLoaded(this.currentLocale, namespace);
+      if (this.fallbackLocale && this.fallbackLocale !== this.currentLocale) {
+        this.ensureNamespaceLoaded(this.fallbackLocale, namespace);
+      }
     }
 
     // Interpolate

@@ -67,6 +67,8 @@ t('common:welcome', 'Welcome!') // Logs the missing entry through ConsoleSaver
 ### 1. Translation Engine (The Oven)
 
 Translate keys, use a fallback value, and interpolate Mustache-style variables:
+When a key is absent from the active locale, Core loads the fallback namespace
+as needed so the translation can resolve after the asynchronous load completes.
 
 ```typescript
 t('home:title', 'Welcome')
