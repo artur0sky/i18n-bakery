@@ -7,6 +7,8 @@
 [![npm version](https://img.shields.io/npm/v/@i18n-bakery/core.svg)](https://www.npmjs.com/package/@i18n-bakery/core)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+🍰 [Taste the live React example](https://i18n-bakery.web.app/)
+
 ---
 
 ## 🌟 Why i18n-bakery?
