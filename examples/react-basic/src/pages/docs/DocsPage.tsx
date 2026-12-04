@@ -15,6 +15,7 @@ import {
 } from '@tabler/icons-react'
 import { CodeSnippet } from '../../shared/ui/molecules/CodeSnippet'
 import { PageIntro } from '../../shared/ui/molecules/PageIntro'
+import { SectionLayout } from '../../shared/ui/molecules/SectionLayout'
 import { SectionTabs } from '../../shared/ui/molecules/SectionTabs'
 
 type TablerIconFC = ComponentType<{ size?: number; className?: string }>
@@ -321,20 +322,18 @@ export function DocsPage() {
   const activeSection = sections.find(s => s.id === active)
 
   return (
-    <div className="max-w-5xl mx-auto">
+    <div>
       <PageIntro title={t('title')} description={t('description')} />
 
-      <div className="mb-6">
-        <SectionTabs label={t('title')} items={sections.map(s => ({ id: s.id, label: t(s.titleKey), Icon: s.Icon }))} active={active} onChange={setActive} />
-      </div>
-
-      <div className="min-w-0 bg-surface-1 border border-white/8 rounded-xl p-6">
-        <h2 className="text-base font-bold text-ink-50 mb-6 pb-3 border-b border-white/5 flex items-center gap-2">
-          {activeSection && <activeSection.Icon size={16} className="text-amber-400" />}
-          {activeSection && t(activeSection.titleKey)}
-        </h2>
-        <Content />
-      </div>
+      <SectionLayout navigation={<SectionTabs label={t('title')} items={sections.map(s => ({ id: s.id, label: t(s.titleKey), Icon: s.Icon }))} active={active} onChange={setActive} />}>
+        <div className="min-w-0 bg-surface-1 border border-white/8 rounded-xl p-6">
+          <h2 className="text-base font-bold text-ink-50 mb-6 pb-3 border-b border-white/5 flex items-center gap-2">
+            {activeSection && <activeSection.Icon size={16} className="text-amber-400" />}
+            {activeSection && t(activeSection.titleKey)}
+          </h2>
+          <Content />
+        </div>
+      </SectionLayout>
     </div>
   )
 }

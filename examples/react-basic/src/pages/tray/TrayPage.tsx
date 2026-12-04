@@ -15,6 +15,7 @@ import {
 } from '@tabler/icons-react'
 import { CodeSnippet } from '../../shared/ui/molecules/CodeSnippet'
 import { PageIntro } from '../../shared/ui/molecules/PageIntro'
+import { SectionLayout } from '../../shared/ui/molecules/SectionLayout'
 import { SectionTabs } from '../../shared/ui/molecules/SectionTabs'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -189,7 +190,7 @@ const ToolsSection: ComponentType = () => {
 
   return (
     <div className="space-y-4">
-      <SectionTabs label={t('tabs.tools')} items={TOOLS.map(tool => ({ id: tool.id, label: tool.command, Icon: tool.icon }))} active={activeToolId} onChange={setActiveToolId} />
+      <SectionTabs label={t('tabs.tools')} items={TOOLS.map(tool => ({ id: tool.id, label: tool.command, Icon: tool.icon }))} active={activeToolId} onChange={setActiveToolId} inline />
 
       {/* Tool detail */}
       <div className={`rounded-2xl border p-5 ${activeTool.bg} ${activeTool.border}`}>
@@ -267,31 +268,27 @@ export function TrayPage() {
   const Content = TAB_CONTENT[activeTab]
 
   return (
-    <div className="max-w-5xl mx-auto">
+    <div>
       <PageIntro title={t('title')} description={t('description')} />
 
-      <div className="mb-6">
-        <SectionTabs label={t('title')} items={TABS.map(tab => ({ id: tab.id, label: t(tab.key), Icon: tab.icon }))} active={activeTab} onChange={setActiveTab} />
-      </div>
-
-      {/* Content panel */}
-      <div className="bg-surface-1 border border-white/8 rounded-xl p-6">
-        <Content />
-      </div>
-
-      {/* Bottom CTA */}
-      <div className="mt-6 p-5 bg-surface-1 border border-white/8 rounded-xl flex items-center justify-between gap-4 flex-wrap">
-        <div className="flex items-center gap-3">
-          <IconBolt size={20} className="text-amber-400 flex-shrink-0" />
-          <div>
-            <p className="text-sm font-bold text-ink-50">{t('cta.title')}</p>
-            <p className="text-xs text-ink-500">{t('cta.subtitle')}</p>
-          </div>
+      <SectionLayout navigation={<SectionTabs label={t('title')} items={TABS.map(tab => ({ id: tab.id, label: t(tab.key), Icon: tab.icon }))} active={activeTab} onChange={setActiveTab} />}>
+        <div className="bg-surface-1 border border-white/8 rounded-xl p-6">
+          <Content />
         </div>
-        <code className="text-xs font-mono text-amber-400 bg-amber-500/8 border border-amber-500/15 px-3 py-1.5 rounded-lg whitespace-nowrap">
-          pnpm i18n:tray
-        </code>
-      </div>
+
+        <div className="mt-6 p-5 bg-surface-1 border border-white/8 rounded-xl flex items-center justify-between gap-4 flex-wrap">
+          <div className="flex items-center gap-3">
+            <IconBolt size={20} className="text-amber-400 flex-shrink-0" />
+            <div>
+              <p className="text-sm font-bold text-ink-50">{t('cta.title')}</p>
+              <p className="text-xs text-ink-500">{t('cta.subtitle')}</p>
+            </div>
+          </div>
+          <code className="text-xs font-mono text-amber-400 bg-amber-500/8 border border-amber-500/15 px-3 py-1.5 rounded-lg whitespace-nowrap">
+            pnpm i18n:tray
+          </code>
+        </div>
+      </SectionLayout>
     </div>
   )
 }

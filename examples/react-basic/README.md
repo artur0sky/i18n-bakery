@@ -43,7 +43,7 @@ The formatting samples use `NumberFormatPlugin`'s single-brace recipes, such as 
 
 The landing page includes a live pluralization preview: change the loaf count or select a different language in the header to see the translated result. The preview count is held in an in-memory Zustand store across route changes; the i18n provider remains the source of truth for the language. The install command can be copied when the browser's Clipboard API is available; otherwise it can be selected and copied manually.
 
-The showcase, documentation, roadmap, and Tray pages share the landing page's visual system and reusable section controls. The layout and motion follow principles from [Vercel's Web Interface Guidelines](https://vercel.com/design/guidelines), including visible focus, responsive layouts, and reduced-motion support.
+The showcase, documentation, roadmap, and Tray pages share a sidebar for section navigation; on small screens it becomes a collapsible selector. The mobile header has a separate navigation menu. All pages use the same main container width. The layout and motion follow principles from [Vercel's Web Interface Guidelines](https://vercel.com/design/guidelines), including visible focus, responsive layouts, and reduced-motion support.
 
 The initial locale is detected by `BrowserLanguageDetector` using `?lng=`, cookie, localStorage, navigator, and `<html lang>` (in that priority order). For example, open `/?lng=it` to try query-string detection. The Japanese locale uses its standard language tag, `ja`.
 

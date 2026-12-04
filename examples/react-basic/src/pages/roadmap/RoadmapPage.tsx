@@ -24,6 +24,7 @@ import {
   IconMap,
 } from '@tabler/icons-react'
 import { PageIntro } from '../../shared/ui/molecules/PageIntro'
+import { SectionLayout } from '../../shared/ui/molecules/SectionLayout'
 import { SectionTabs } from '../../shared/ui/molecules/SectionTabs'
 
 type TablerIconFC = ComponentType<{ size?: number; className?: string }>
@@ -290,53 +291,51 @@ export function RoadmapPage() {
   })
 
   return (
-    <div className="max-w-5xl mx-auto">
+    <div>
       <PageIntro title={t('title')} description={t('subtitle')} />
 
-      <div className="mb-6">
-        <SectionTabs label={t('title')} items={filterConfig.map(f => ({ id: f.key, label: t(`filters.${f.id}`), Icon: f.Icon }))} active={filter} onChange={setFilter} />
-      </div>
-
-      <div className="mb-8">
-        {/* Progress bar */}
-        <div className="bg-surface-1 border border-white/8 rounded-xl p-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-ink-300">{t('progress.title')}</span>
-            <span className="text-xs font-bold text-amber-400">{t('progress.parity')}</span>
+      <SectionLayout navigation={<SectionTabs label={t('title')} items={filterConfig.map(f => ({ id: f.key, label: t(`filters.${f.id}`), Icon: f.Icon }))} active={filter} onChange={setFilter} />}>
+        <div className="mb-8">
+          {/* Progress bar */}
+          <div className="bg-surface-1 border border-white/8 rounded-xl p-4">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-semibold text-ink-300">{t('progress.title')}</span>
+              <span className="text-xs font-bold text-amber-400">{t('progress.parity')}</span>
+            </div>
+            <div className="flex justify-between mt-2 text-[10px] text-ink-600">
+              <span>v0.1.0</span>
+              <span>v1.0.10 (current)</span>
+              <span>{t('progress.target')}</span>
+            </div>
           </div>
-          <div className="flex justify-between mt-2 text-[10px] text-ink-600">
-            <span>v0.1.0</span>
-            <span>v1.0.10 (current)</span>
-            <span>{t('progress.target')}</span>
-          </div>
-        </div>
 
-        {/* Next release teaser */}
-        <div className="mt-3 flex items-center gap-3 bg-surface-1 border border-white/8 rounded-xl px-4 py-3">
-          <div className="w-2 h-2 rounded-full bg-amber-400 flex-shrink-0" />
-          <div>
-            <span className="text-xs font-bold text-ink-100">{t('next_release.title')}{' '}</span>
-            <span className="text-xs text-ink-300 ml-2">{t('next_release.desc')}</span>
+          {/* Next release teaser */}
+          <div className="mt-3 flex items-center gap-3 bg-surface-1 border border-white/8 rounded-xl px-4 py-3">
+            <div className="w-2 h-2 rounded-full bg-amber-400 flex-shrink-0" />
+            <div>
+              <span className="text-xs font-bold text-ink-100">{t('next_release.title')}{' '}</span>
+              <span className="text-xs text-ink-300 ml-2">{t('next_release.desc')}</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Cards */}
-      <div className="space-y-3">
-        {filtered.map((item, i) => (
-          <RoadmapCard key={`${item.version}-${item.phase}`} item={item} index={i} />
-        ))}
-      </div>
+        {/* Cards */}
+        <div className="space-y-3">
+          {filtered.map((item, i) => (
+            <RoadmapCard key={`${item.version}-${item.phase}`} item={item} index={i} />
+          ))}
+        </div>
 
-      {/* Legend */}
-      <div className="mt-8 flex flex-wrap gap-5 text-[11px] text-ink-500">
-        {Object.entries(statusConfig).map(([key, val]) => (
-          <div key={key} className="flex items-center gap-1.5">
-            <div className={`w-2 h-2 rounded-full ${val.dot}`} />
-            <span>{t(`status.${val.id}`)}</span>
-          </div>
-        ))}
-      </div>
+        {/* Legend */}
+        <div className="mt-8 flex flex-wrap gap-5 text-[11px] text-ink-500">
+          {Object.entries(statusConfig).map(([key, val]) => (
+            <div key={key} className="flex items-center gap-1.5">
+              <div className={`w-2 h-2 rounded-full ${val.dot}`} />
+              <span>{t(`status.${val.id}`)}</span>
+            </div>
+          ))}
+        </div>
+      </SectionLayout>
     </div>
   )
 }

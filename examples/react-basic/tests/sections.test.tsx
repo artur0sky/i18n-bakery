@@ -5,11 +5,13 @@ import type { I18nConfig, TranslationMap } from '@i18n-bakery/core'
 import { DocsPage } from '../src/pages/docs/DocsPage'
 import { RoadmapPage } from '../src/pages/roadmap/RoadmapPage'
 import { TrayPage } from '../src/pages/tray/TrayPage'
+import { SiteHeader } from '../src/components/organisms/SiteHeader'
+import common from '../public/locales/en-US/common.json'
 import docs from '../public/locales/en-US/docs.json'
 import roadmap from '../public/locales/en-US/roadmap.json'
 import tray from '../public/locales/en-US/tray.json'
 
-const catalogs: Record<string, TranslationMap> = { docs, roadmap, tray }
+const catalogs: Record<string, TranslationMap> = { common, docs, roadmap, tray }
 const config: I18nConfig = {
   locale: 'en-US',
   fallbackLocale: 'en-US',
@@ -20,10 +22,42 @@ afterEach(cleanup)
 
 it('switches documentation sections and exposes the selected control', async () => {
   render(<I18nProvider config={config}><DocsPage /></I18nProvider>)
+  const selector = await screen.findByRole('button', { name: `${docs.title}: ${docs.sections.quickstart}` })
+  expect(selector.getAttribute('aria-expanded')).toBe('false')
+  fireEvent.click(selector)
+  expect(selector.getAttribute('aria-expanded')).toBe('true')
   const namespaces = await screen.findByRole('button', { name: docs.sections.namespaces })
+  namespaces.focus()
+  fireEvent.keyDown(namespaces, { key: 'Escape' })
+  expect(selector.getAttribute('aria-expanded')).toBe('false')
+  expect(document.activeElement).toBe(selector)
+  fireEvent.click(selector)
   fireEvent.click(namespaces)
   expect(namespaces.getAttribute('aria-pressed')).toBe('true')
+  expect(selector.getAttribute('aria-expanded')).toBe('false')
+  expect(document.activeElement).toBe(selector)
   expect(screen.getByText(docs.namespaces.colon_syntax)).toBeTruthy()
+})
+
+it('opens and dismisses mobile navigation with Escape', async () => {
+  render(<I18nProvider config={config}><SiteHeader /></I18nProvider>)
+  const menu = await screen.findByRole('button', { name: common.nav.open_menu })
+  expect(menu.getAttribute('aria-expanded')).toBe('false')
+  fireEvent.click(menu)
+  expect(menu.getAttribute('aria-expanded')).toBe('true')
+  const mobileMenu = document.getElementById('mobile-navigation')
+  expect(mobileMenu).not.toBeNull()
+  const link = mobileMenu?.querySelector('a')
+  link?.focus()
+  fireEvent.keyDown(document, { key: 'Escape' })
+  expect(menu.getAttribute('aria-expanded')).toBe('false')
+  expect(document.getElementById('mobile-navigation')).toBeNull()
+  expect(document.activeElement).toBe(menu)
+  fireEvent.click(menu)
+  const home = document.querySelector('#mobile-navigation a[href="/"]')
+  expect(home).not.toBeNull()
+  if (home) fireEvent.click(home)
+  expect(menu.getAttribute('aria-expanded')).toBe('false')
 })
 
 it('switches Tray sections and exposes the selected control', async () => {

@@ -39,7 +39,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl py-16 sm:py-20" aria-labelledby="ingredients-title">
+      <section className="py-16 sm:py-20" aria-labelledby="ingredients-title">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-amber-400">{t('landing.ingredients')}</p>
@@ -60,7 +60,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-8 rounded-xl border border-white/8 bg-surface-2 p-6 sm:p-10 md:grid-cols-2 md:items-center">
+      <section className="grid gap-8 rounded-xl border border-white/8 bg-surface-2 p-6 sm:p-10 md:grid-cols-2 md:items-center">
         <div>
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-amber-400">{t('landing.getStarted')}</p>
           <h2 className="text-2xl font-semibold tracking-tight text-ink-50">{t('landing.installTitle')}</h2>

@@ -17,6 +17,8 @@
     "soon": "Soon"
   },
   "nav": {
+    "open_menu": "Open navigation",
+    "close_menu": "Close navigation",
     "docs": "Docs",
     "home": "Home",
     "roadmap": "Roadmap",

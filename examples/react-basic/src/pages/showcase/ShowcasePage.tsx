@@ -18,6 +18,7 @@ import { Card } from '../../shared/ui/molecules/Card'
 import { CodeSnippet } from '../../shared/ui/molecules/CodeSnippet'
 import { TestItem } from '../../shared/ui/molecules/TestItem'
 import { PageIntro } from '../../shared/ui/molecules/PageIntro'
+import { SectionLayout } from '../../shared/ui/molecules/SectionLayout'
 import { SectionTabs } from '../../shared/ui/molecules/SectionTabs'
 
 // ---------- Section Header ----------
@@ -319,23 +320,20 @@ export function ShowcasePage() {
   const [activeTab, setActiveTab] = useState('core')
 
   return (
-    <div className="max-w-7xl mx-auto">
+    <div>
       <PageIntro title={t('page.title')} description={t('page.description')} />
 
-      <div className="mb-8">
-        <SectionTabs label={t('page.title')} items={SECTION_TABS.map(tab => ({ id: tab.id, label: t(tab.key), Icon: tab.Icon }))} active={activeTab} onChange={setActiveTab} />
-      </div>
-
-      {/* Sections */}
-      <div className="bg-surface-0 rounded-2xl">
-        {activeTab === 'core' && <CoreSection />}
-        {activeTab === 'interpolation' && <InterpolationSection />}
-        {activeTab === 'plural' && <PluralSection />}
-        {activeTab === 'formatting' && <FormattingSection />}
-        {activeTab === 'react' && <ReactSection />}
-        {activeTab === 'native' && <NativeFeaturesSection />}
-        {activeTab === 'security' && <SecuritySection />}
-      </div>
+      <SectionLayout navigation={<SectionTabs label={t('page.title')} items={SECTION_TABS.map(tab => ({ id: tab.id, label: t(tab.key), Icon: tab.Icon }))} active={activeTab} onChange={setActiveTab} />}>
+        <div className="bg-surface-0 rounded-2xl">
+          {activeTab === 'core' && <CoreSection />}
+          {activeTab === 'interpolation' && <InterpolationSection />}
+          {activeTab === 'plural' && <PluralSection />}
+          {activeTab === 'formatting' && <FormattingSection />}
+          {activeTab === 'react' && <ReactSection />}
+          {activeTab === 'native' && <NativeFeaturesSection />}
+          {activeTab === 'security' && <SecuritySection />}
+        </div>
+      </SectionLayout>
     </div>
   )
 }
