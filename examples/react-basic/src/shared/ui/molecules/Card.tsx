@@ -37,8 +37,7 @@ export function Card({
   return (
     <div
       className={twMerge(
-        'relative bg-surface-2 rounded-2xl border border-white/7 border-t-2 overflow-hidden',
-        'transition-all duration-200 hover:border-white/12 hover:bg-surface-3',
+        'relative bg-surface-1 rounded-xl border border-white/8 border-t-2 overflow-hidden',
         accentBorder[accent],
         className
       )}

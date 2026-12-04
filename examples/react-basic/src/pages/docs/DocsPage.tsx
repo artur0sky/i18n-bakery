@@ -12,9 +12,10 @@ import {
   IconPackage,
   IconLock,
   IconShield,
-  IconBook,
 } from '@tabler/icons-react'
 import { CodeSnippet } from '../../shared/ui/molecules/CodeSnippet'
+import { PageIntro } from '../../shared/ui/molecules/PageIntro'
+import { SectionTabs } from '../../shared/ui/molecules/SectionTabs'
 
 type TablerIconFC = ComponentType<{ size?: number; className?: string }>
 
@@ -321,48 +322,18 @@ export function DocsPage() {
 
   return (
     <div className="max-w-5xl mx-auto">
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-2xl font-black text-ink-50 mb-2 flex items-center gap-3">
-          <span className="bg-gradient-to-r from-sky-400 to-violet-400 bg-clip-text text-transparent">
-            {t('title')}
-          </span>
-          <IconBook size={24} className="text-sky-400" />
-        </h1>
-        <p className="text-sm text-ink-500">
-          {t('description')}
-        </p>
+      <PageIntro title={t('title')} description={t('description')} />
+
+      <div className="mb-6">
+        <SectionTabs label={t('title')} items={sections.map(s => ({ id: s.id, label: t(s.titleKey), Icon: s.Icon }))} active={active} onChange={setActive} />
       </div>
 
-      <div className="flex flex-col md:flex-row gap-6">
-        {/* Sidebar */}
-        <div className="flex-shrink-0 md:w-44">
-          <nav className="flex flex-row md:flex-col gap-1 flex-wrap md:flex-nowrap sticky top-20">
-            {sections.map(s => (
-              <button
-                key={s.id}
-                onClick={() => setActive(s.id)}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium cursor-pointer transition-all duration-150 text-left ${
-                  active === s.id
-                    ? 'bg-sky-500/10 text-sky-300 border border-sky-500/20'
-                    : 'text-ink-500 hover:text-ink-100 hover:bg-white/4'
-                }`}
-              >
-                <s.Icon size={13} />
-                <span className="whitespace-nowrap">{t(s.titleKey)}</span>
-              </button>
-            ))}
-          </nav>
-        </div>
-
-        {/* Content */}
-        <div className="flex-1 min-w-0 bg-surface-2 border border-white/7 rounded-2xl p-6">
-          <h2 className="text-base font-bold text-ink-50 mb-6 pb-3 border-b border-white/5 flex items-center gap-2">
-            {activeSection && <activeSection.Icon size={16} className="text-sky-400" />}
-            {activeSection && t(activeSection.titleKey)}
-          </h2>
-          <Content />
-        </div>
+      <div className="min-w-0 bg-surface-1 border border-white/8 rounded-xl p-6">
+        <h2 className="text-base font-bold text-ink-50 mb-6 pb-3 border-b border-white/5 flex items-center gap-2">
+          {activeSection && <activeSection.Icon size={16} className="text-amber-400" />}
+          {activeSection && t(activeSection.titleKey)}
+        </h2>
+        <Content />
       </div>
     </div>
   )

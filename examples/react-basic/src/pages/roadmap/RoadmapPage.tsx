@@ -23,6 +23,8 @@ import {
   IconClockPlay,
   IconMap,
 } from '@tabler/icons-react'
+import { PageIntro } from '../../shared/ui/molecules/PageIntro'
+import { SectionTabs } from '../../shared/ui/molecules/SectionTabs'
 
 type TablerIconFC = ComponentType<{ size?: number; className?: string }>
 
@@ -176,7 +178,7 @@ const statusConfig: Record<string, { id: string; badge: string; dot: string; bor
   'in-progress': {
     id: 'in_progress',
     badge: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-    dot: 'bg-amber-400 animate-pulse',
+    dot: 'bg-amber-400',
     border: 'border-amber-500/20',
     iconClass: 'text-amber-400',
   },
@@ -202,11 +204,13 @@ const RoadmapCard: ComponentType<{ item: RoadmapItem; index: number }> = ({ item
   const s = statusConfig[item.status]
 
   return (
-    <div className={`bg-surface-2 border ${s.border} rounded-2xl overflow-hidden transition-all duration-200 hover:border-white/12`}>
+    <div className={`bg-surface-1 border ${s.border} rounded-xl overflow-hidden transition-colors duration-150 hover:border-white/20`}>
       {/* Header */}
       <button
+        type="button"
+        aria-expanded={open}
         onClick={() => setOpen(o => !o)}
-        className="w-full text-left p-5 flex items-center gap-4 cursor-pointer group"
+        className="w-full text-left p-5 flex items-center gap-4 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400"
       >
         {/* Icon + timeline dot */}
         <div className="flex flex-col items-center gap-1.5 flex-shrink-0">
@@ -286,21 +290,16 @@ export function RoadmapPage() {
   })
 
   return (
-    <div className="max-w-4xl mx-auto">
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-2xl font-black text-ink-50 mb-2 flex items-center gap-3">
-          <span className="bg-gradient-to-r from-violet-400 to-violet-500 bg-clip-text text-transparent">
-            {t('title')}
-          </span>
-          <IconMap size={24} className="text-violet-400" />
-        </h1>
-        <p className="text-sm text-ink-500 leading-relaxed">
-          {t('subtitle')}
-        </p>
+    <div className="max-w-5xl mx-auto">
+      <PageIntro title={t('title')} description={t('subtitle')} />
 
+      <div className="mb-6">
+        <SectionTabs label={t('title')} items={filterConfig.map(f => ({ id: f.key, label: t(`filters.${f.id}`), Icon: f.Icon }))} active={filter} onChange={setFilter} />
+      </div>
+
+      <div className="mb-8">
         {/* Progress bar */}
-        <div className="mt-4 bg-surface-2 border border-white/7 rounded-xl p-4">
+        <div className="bg-surface-1 border border-white/8 rounded-xl p-4">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold text-ink-300">{t('progress.title')}</span>
             <span className="text-xs font-bold text-amber-400">{t('progress.parity')}</span>
@@ -313,31 +312,13 @@ export function RoadmapPage() {
         </div>
 
         {/* Next release teaser */}
-        <div className="mt-3 flex items-center gap-3 bg-violet-500/5 border border-violet-500/15 rounded-xl px-4 py-3">
-          <div className="w-2 h-2 rounded-full bg-violet-400 animate-pulse flex-shrink-0" />
+        <div className="mt-3 flex items-center gap-3 bg-surface-1 border border-white/8 rounded-xl px-4 py-3">
+          <div className="w-2 h-2 rounded-full bg-amber-400 flex-shrink-0" />
           <div>
-            <span className="text-xs font-bold text-violet-300">{t('next_release.title')}{' '}</span>
-            <span className="text-xs text-ink-500 ml-2">{t('next_release.desc')}</span>
+            <span className="text-xs font-bold text-ink-100">{t('next_release.title')}{' '}</span>
+            <span className="text-xs text-ink-300 ml-2">{t('next_release.desc')}</span>
           </div>
         </div>
-      </div>
-
-      {/* Filter tabs */}
-      <div className="flex gap-1.5 mb-6 bg-surface-2 border border-white/7 p-1.5 rounded-xl w-fit">
-        {filterConfig.map(f => (
-          <button
-            key={f.key}
-            onClick={() => setFilter(f.key)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all duration-150 ${
-              filter === f.key
-                ? 'bg-amber-500 text-surface-0 shadow-md shadow-amber-500/20'
-                : 'text-ink-400 hover:text-ink-100 hover:bg-white/5'
-            }`}
-          >
-            <f.Icon size={11} />
-            {t(`filters.${f.id}`)}
-          </button>
-        ))}
       </div>
 
       {/* Cards */}

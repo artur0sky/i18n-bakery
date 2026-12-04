@@ -18,7 +18,7 @@ const colorMap: Record<string, string> = {
 
 export function CodeSnippet({ lines }: CodeSnippetProps) {
   return (
-    <div className="bg-surface-0 border border-white/7 rounded-xl p-4 font-mono text-xs leading-6 overflow-x-auto">
+    <div translate="no" className="bg-surface-0 border border-white/8 rounded-lg p-4 font-mono text-xs leading-6 overflow-x-auto">
       {lines.map((line, i) => (
         <div key={i} className={colorMap[line.color ?? 'white']}>
           {line.text || '\u00a0'}

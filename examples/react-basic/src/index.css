@@ -25,10 +25,10 @@
   --color-ink-50: #f0eff0;
   --color-ink-100: #d6d4d7;
   --color-ink-200: #b8b5bb;
-  --color-ink-300: #9a969f;
-  --color-ink-400: #7c7882;
-  --color-ink-500: #5e5b65;
-  --color-ink-600: #413e48;
+  --color-ink-300: #bab5bc;
+  --color-ink-400: #a49fa8;
+  --color-ink-500: #938e97;
+  --color-ink-600: #77727c;
   --color-ink-700: #2a2730;
   --color-ink-800: #1a1820;
   --color-ink-900: #0d0c12;
@@ -52,6 +52,7 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
@@ -59,6 +60,12 @@ body {
   color: var(--color-ink-50);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-amber-400);
+  outline-offset: 2px;
 }
 
 .landing-grid {

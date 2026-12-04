@@ -64,10 +64,6 @@ export function SiteHeader() {
 
   return (
     <header>
-      <div
-        aria-hidden="true"
-        className="fixed inset-x-0 top-0 z-50 h-px bg-gradient-to-r from-transparent via-amber-500/50 to-transparent"
-      />
       <nav
         aria-label={t('app_name')}
         className="sticky top-0 z-40 border-b border-white/7 bg-surface-0/80 backdrop-blur-xl"
@@ -89,7 +85,7 @@ export function SiteHeader() {
               </span>
             </Link>
 
-            <div className="hidden items-center gap-1 md:flex">
+            <div className="hidden items-center gap-1 lg:flex">
               {NAV_ITEMS.map(({ path, key, Icon }) => {
                 const isActive = location === path
 
@@ -98,20 +94,14 @@ export function SiteHeader() {
                     key={path}
                     href={path}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 ${
+                    className={`relative flex min-h-11 items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                       isActive
-                        ? 'bg-amber-500/8 text-amber-400'
+                        ? 'bg-surface-3 text-ink-50'
                         : 'text-ink-400 hover:bg-white/5 hover:text-ink-100'
                     } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400`}
                   >
                     <Icon aria-hidden="true" size={13} />
                     <span>{t(`nav.${key}`)}</span>
-                    {isActive && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-x-2 bottom-0 h-px bg-gradient-to-r from-transparent via-amber-500 to-transparent"
-                      />
-                    )}
                   </Link>
                 )
               })}
@@ -123,7 +113,7 @@ export function SiteHeader() {
                 aria-expanded={isLocaleOpen}
                 aria-controls={isLocaleOpen ? 'locale-menu' : undefined}
                 onClick={() => setIsLocaleOpen((open) => !open)}
-                className="flex min-w-[140px] items-center justify-between gap-2 rounded-xl border border-white/8 bg-surface-2 px-3 py-1.5 text-xs font-semibold text-ink-200 shadow-sm transition-all hover:border-white/20 hover:text-ink-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="flex min-h-11 min-w-[140px] items-center justify-between gap-2 rounded-lg border border-white/8 bg-surface-1 px-3 py-1.5 text-xs font-semibold text-ink-200 transition-colors hover:border-white/20 hover:text-ink-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
                 <span className="flex items-center gap-2">
                   <ReactCountryFlag
@@ -160,7 +150,7 @@ export function SiteHeader() {
                             setIsLocaleOpen(false)
                           }}
                           disabled={localeOption.soon}
-                          className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-xs transition-all duration-100 ${
+                          className={`flex min-h-11 w-full items-center justify-between rounded-lg px-3 py-2 text-xs transition-colors duration-150 ${
                             isActive
                               ? 'bg-amber-500 font-bold text-surface-0'
                               : localeOption.soon
@@ -191,7 +181,7 @@ export function SiteHeader() {
             </div>
           </div>
 
-          <div className="no-scrollbar flex items-center gap-1 overflow-x-auto pb-2 md:hidden">
+          <div className="grid grid-cols-2 gap-1 pb-2 sm:grid-cols-5 lg:hidden">
             {NAV_ITEMS.map(({ path, key, Icon }) => {
               const isActive = location === path
 
@@ -200,14 +190,14 @@ export function SiteHeader() {
                   key={path}
                   href={path}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+                  className={`flex min-h-11 min-w-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors ${
                     isActive
-                      ? 'bg-amber-500/8 text-amber-400'
+                      ? 'bg-surface-3 text-ink-50'
                       : 'text-ink-400 hover:text-ink-100'
                   } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400`}
                 >
-                  <Icon aria-hidden="true" size={12} />
-                  {t(`nav.${key}`)}
+                  <Icon aria-hidden="true" size={12} className="shrink-0" />
+                  <span className="min-w-0 break-words">{t(`nav.${key}`)}</span>
                 </Link>
               )
             })}

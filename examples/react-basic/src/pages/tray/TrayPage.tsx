@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react'
+import { useState } from 'react'
 import type { ComponentType } from 'react'
 import { useTranslation } from '@i18n-bakery/react'
 import {
@@ -9,12 +9,13 @@ import {
   IconPencil,
   IconTerminal2,
   IconCheck,
-  IconChevronRight,
   IconSparkles,
   IconBolt,
   IconShieldCheck,
 } from '@tabler/icons-react'
 import { CodeSnippet } from '../../shared/ui/molecules/CodeSnippet'
+import { PageIntro } from '../../shared/ui/molecules/PageIntro'
+import { SectionTabs } from '../../shared/ui/molecules/SectionTabs'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -85,22 +86,17 @@ const OverviewSection: ComponentType = () => {
         <h3 className="text-xs font-bold text-ink-300 uppercase tracking-widest mb-4">
           {t('workflow.title')}
         </h3>
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-0">
-          {steps.map((step, i) => (
-            <Fragment key={step.n}>
-              <div className="flex items-center gap-3 bg-surface-1 border border-white/7 rounded-xl px-4 py-3 flex-1">
-                <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black border ${step.color} border-current bg-current/10`}>
-                  {step.n}
-                </div>
-                <step.Icon size={14} className={`flex-shrink-0 ${step.color}`} />
-                <span className="text-xs text-ink-300 leading-snug">{t(step.key)}</span>
-              </div>
-              {i < steps.length - 1 && (
-                <IconChevronRight size={16} className="text-ink-700 hidden sm:block mx-1 flex-shrink-0" />
-              )}
-            </Fragment>
+        <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map(step => (
+            <li key={step.n} className="flex min-w-0 items-center gap-3 rounded-lg border border-white/8 bg-surface-0 px-4 py-3">
+              <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-current text-[10px] font-bold ${step.color}`}>
+                {step.n}
+              </span>
+              <step.Icon size={14} className={`flex-shrink-0 ${step.color}`} />
+              <span className="min-w-0 break-words text-xs leading-snug text-ink-300">{t(step.key)}</span>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
 
       {/* Claude Desktop config */}
@@ -193,23 +189,7 @@ const ToolsSection: ComponentType = () => {
 
   return (
     <div className="space-y-4">
-      {/* Tool tabs */}
-      <div className="flex flex-wrap gap-2">
-        {TOOLS.map(tool => (
-          <button
-            key={tool.id}
-            onClick={() => setActiveToolId(tool.id)}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition-all duration-150 ${
-              activeToolId === tool.id
-                ? `${tool.bg} ${tool.border} ${tool.color}`
-                : 'bg-surface-1 border-white/7 text-ink-500 hover:text-ink-200 hover:border-white/15'
-            }`}
-          >
-            <tool.icon size={13} />
-            <code>{tool.command}</code>
-          </button>
-        ))}
-      </div>
+      <SectionTabs label={t('tabs.tools')} items={TOOLS.map(tool => ({ id: tool.id, label: tool.command, Icon: tool.icon }))} active={activeToolId} onChange={setActiveToolId} />
 
       {/* Tool detail */}
       <div className={`rounded-2xl border p-5 ${activeTool.bg} ${activeTool.border}`}>
@@ -288,47 +268,19 @@ export function TrayPage() {
 
   return (
     <div className="max-w-5xl mx-auto">
-      {/* Header */}
-      <div className="mb-8">
-        <div className="inline-flex items-center gap-2 bg-violet-500/8 border border-violet-500/20 text-violet-400 px-3 py-1.5 rounded-full text-xs font-semibold mb-5">
-          <IconRobot size={13} />
-          {t('serverBadge')}
-        </div>
+      <PageIntro title={t('title')} description={t('description')} />
 
-        <h1 className="text-2xl font-black text-ink-50 mb-2 flex items-center gap-3">
-          <span className="bg-gradient-to-r from-violet-400 to-violet-500 bg-clip-text text-transparent">
-            {t('title')}
-          </span>
-          <IconRobot size={24} className="text-violet-400" />
-        </h1>
-        <p className="text-sm text-ink-500">{t('description')}</p>
-      </div>
-
-      {/* Tabs */}
-      <div className="flex items-center gap-1 mb-6">
-        {TABS.map(tab => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-medium cursor-pointer transition-all duration-150 ${
-              activeTab === tab.id
-                ? 'bg-violet-500/10 text-violet-300 border border-violet-500/20'
-                : 'text-ink-500 hover:text-ink-100 hover:bg-white/4'
-            }`}
-          >
-            <tab.icon size={13} />
-            {t(tab.key)}
-          </button>
-        ))}
+      <div className="mb-6">
+        <SectionTabs label={t('title')} items={TABS.map(tab => ({ id: tab.id, label: t(tab.key), Icon: tab.icon }))} active={activeTab} onChange={setActiveTab} />
       </div>
 
       {/* Content panel */}
-      <div className="bg-surface-2 border border-white/7 rounded-2xl p-6">
+      <div className="bg-surface-1 border border-white/8 rounded-xl p-6">
         <Content />
       </div>
 
       {/* Bottom CTA */}
-      <div className="mt-6 p-5 bg-gradient-to-r from-violet-500/5 to-amber-500/5 border border-violet-500/15 rounded-2xl flex items-center justify-between gap-4 flex-wrap">
+      <div className="mt-6 p-5 bg-surface-1 border border-white/8 rounded-xl flex items-center justify-between gap-4 flex-wrap">
         <div className="flex items-center gap-3">
           <IconBolt size={20} className="text-amber-400 flex-shrink-0" />
           <div>

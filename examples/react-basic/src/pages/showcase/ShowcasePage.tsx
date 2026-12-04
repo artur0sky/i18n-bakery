@@ -17,6 +17,8 @@ import { Button } from '../../shared/ui/atoms/Button'
 import { Card } from '../../shared/ui/molecules/Card'
 import { CodeSnippet } from '../../shared/ui/molecules/CodeSnippet'
 import { TestItem } from '../../shared/ui/molecules/TestItem'
+import { PageIntro } from '../../shared/ui/molecules/PageIntro'
+import { SectionTabs } from '../../shared/ui/molecules/SectionTabs'
 
 // ---------- Section Header ----------
 interface SectionHeaderProps {
@@ -222,7 +224,7 @@ const ReactSection: ComponentType = () => {
               <button
                 key={l}
                 onClick={() => setLocale(l)}
-                className={`text-xs px-2.5 py-1 rounded-lg cursor-pointer transition-all font-medium ${
+                className={`text-xs px-2.5 py-1 rounded-lg cursor-pointer transition-colors font-medium ${
                   locale === l
                     ? 'bg-amber-500 text-surface-0'
                     : 'bg-surface-1 border border-white/8 text-ink-400 hover:text-ink-100'
@@ -318,34 +320,10 @@ export function ShowcasePage() {
 
   return (
     <div className="max-w-7xl mx-auto">
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-2xl font-black text-ink-50 mb-2">
-          <span className="bg-gradient-to-r from-amber-500 to-amber-400 bg-clip-text text-transparent">
-            {t('page.title')}
-          </span>
-        </h1>
-        <p className="text-sm text-ink-500 max-w-2xl">
-          {t('page.description')}
-        </p>
-      </div>
+      <PageIntro title={t('page.title')} description={t('page.description')} />
 
-      {/* Tabs */}
-      <div className="flex items-center gap-1.5 mb-8 p-1.5 bg-surface-2 border border-white/7 rounded-2xl w-fit overflow-x-auto max-w-full no-scrollbar">
-        {SECTION_TABS.map(tab => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer whitespace-nowrap ${
-              activeTab === tab.id
-                ? 'bg-amber-500 text-surface-0 shadow-lg shadow-amber-500/20'
-                : 'text-ink-400 hover:text-ink-100 hover:bg-white/5'
-            }`}
-          >
-            <tab.Icon size={14} />
-            {t(tab.key)}
-          </button>
-        ))}
+      <div className="mb-8">
+        <SectionTabs label={t('page.title')} items={SECTION_TABS.map(tab => ({ id: tab.id, label: t(tab.key), Icon: tab.Icon }))} active={activeTab} onChange={setActiveTab} />
       </div>
 
       {/* Sections */}

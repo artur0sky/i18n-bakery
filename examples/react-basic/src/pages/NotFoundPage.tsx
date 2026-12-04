@@ -12,7 +12,7 @@ export function NotFoundPage() {
       <p className="mb-6 text-ink-400">{t('errors.not_found')}</p>
       <Link
         href="/"
-        className="rounded-xl border border-amber-500/20 bg-amber-500/10 px-4 py-2 text-sm font-medium text-amber-400 transition-all hover:bg-amber-500/20"
+        className="rounded-md border border-white/15 bg-surface-1 px-4 py-2.5 text-sm font-medium text-ink-100 transition-colors hover:border-amber-400/50"
       >
         {t('errors.go_home')}
       </Link>
