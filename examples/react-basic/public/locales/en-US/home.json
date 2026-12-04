@@ -1,4 +1,35 @@
 {
+  "landing": {
+    "eyebrow": "A fresh take on internationalization",
+    "title": "Translations made for the way you build.",
+    "description": "A flexible internationalization toolkit for JavaScript and React. Bring your words, and let the bakery handle the rest.",
+    "tryDemo": "Try the demo",
+    "readDocs": "Read the docs",
+    "previewTitle": "Live translation",
+    "input": "Your code",
+    "output": "Fresh from the oven",
+    "addLoaf": "Add a loaf",
+    "removeLoaf": "Remove a loaf",
+    "loaves": "{{count}} loaf ready to share",
+    "loaves_0": "No loaves in the oven yet",
+    "loaves_plural": "{{count}} loaves ready to share",
+    "previewHint": "Change the count or language to see it work.",
+    "easterEgg": "A baker's lucky number. Seven looks delicious.",
+    "ingredients": "The ingredients",
+    "featuresTitle": "Everything you need to get started.",
+    "explore": "Explore the showcase",
+    "features": {
+      "multi_lang": "Translate messages and handle plural forms for your users.",
+      "zero_deps": "The framework-independent core has no third-party runtime dependencies.",
+      "plugin_system": "Extend your setup with formatters, loaders, and language detection."
+    },
+    "getStarted": "Ready to bake?",
+    "installTitle": "Start with the essentials.",
+    "installDescription": "Add the core and React integration, then follow the docs to set up your first translations.",
+    "copy": "Copy install command",
+    "copied": "Freshly copied.",
+    "copyError": "Could not copy. Select the command and copy it manually."
+  },
   "features": {
     "encryption": {
       "desc": "Encrypt translation bundles at build time. Decrypt on-the-fly client-side.",

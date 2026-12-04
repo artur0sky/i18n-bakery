@@ -1,4 +1,35 @@
 {
+  "landing": {
+    "eyebrow": "Una forma fresca de internacionalizar",
+    "title": "Traducciones hechas para tu forma de crear.",
+    "description": "Un kit flexible de internacionalización para JavaScript y React. Tú pones las palabras; la panadería se encarga del resto.",
+    "tryDemo": "Probar la demo",
+    "readDocs": "Leer la documentación",
+    "previewTitle": "Traducción en vivo",
+    "input": "Tu código",
+    "output": "Recién salido del horno",
+    "addLoaf": "Agregar un pan",
+    "removeLoaf": "Quitar un pan",
+    "loaves": "{{count}} pan listo para compartir",
+    "loaves_0": "Aún no hay panes en el horno",
+    "loaves_plural": "{{count}} panes listos para compartir",
+    "previewHint": "Cambia la cantidad o el idioma para verlo funcionar.",
+    "easterEgg": "El número de la suerte del panadero. Siete se ve delicioso.",
+    "ingredients": "Los ingredientes",
+    "featuresTitle": "Todo lo que necesitas para empezar.",
+    "explore": "Explorar la demostración",
+    "features": {
+      "multi_lang": "Traduce mensajes y utiliza las formas plurales para tus usuarios.",
+      "zero_deps": "El núcleo independiente de frameworks no tiene dependencias de terceros en ejecución.",
+      "plugin_system": "Amplía tu configuración con formatos, cargadores y detección de idioma."
+    },
+    "getStarted": "¿Listo para hornear?",
+    "installTitle": "Empieza con lo esencial.",
+    "installDescription": "Agrega el núcleo y la integración de React, y sigue la documentación para configurar tus primeras traducciones.",
+    "copy": "Copiar comando de instalación",
+    "copied": "Recién copiado.",
+    "copyError": "No se pudo copiar. Selecciona el comando y cópialo manualmente."
+  },
   "features": {
     "encryption": {
       "desc": "Cifra paquetes de traducción en tiempo de compilación. Descifra sobre la marcha en el lado del cliente.",

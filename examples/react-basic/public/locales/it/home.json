@@ -1,4 +1,35 @@
 {
+  "landing": {
+    "eyebrow": "Un nuovo modo di internazionalizzare",
+    "title": "Traduzioni pensate per come sviluppi.",
+    "description": "Un toolkit flessibile per l'internazionalizzazione in JavaScript e React. Tu porti le parole, la panetteria pensa al resto.",
+    "tryDemo": "Prova la demo",
+    "readDocs": "Leggi la documentazione",
+    "previewTitle": "Traduzione dal vivo",
+    "input": "Il tuo codice",
+    "output": "Appena sfornato",
+    "addLoaf": "Aggiungi una pagnotta",
+    "removeLoaf": "Rimuovi una pagnotta",
+    "loaves": "{{count}} pagnotta pronta da condividere",
+    "loaves_0": "Nessuna pagnotta nel forno",
+    "loaves_plural": "{{count}} pagnotte pronte da condividere",
+    "previewHint": "Cambia la quantità o la lingua per vedere il risultato.",
+    "easterEgg": "Il numero fortunato del panettiere. Sette è delizioso.",
+    "ingredients": "Gli ingredienti",
+    "featuresTitle": "Tutto ciò che serve per iniziare.",
+    "explore": "Esplora la demo",
+    "features": {
+      "multi_lang": "Traduci i messaggi e gestisci le forme plurali per i tuoi utenti.",
+      "zero_deps": "Il core indipendente dai framework non ha dipendenze runtime di terze parti.",
+      "plugin_system": "Estendi la configurazione con formattatori, loader e rilevamento della lingua."
+    },
+    "getStarted": "Pronto a infornare?",
+    "installTitle": "Inizia dall'essenziale.",
+    "installDescription": "Aggiungi il core e l'integrazione React, poi segui la documentazione per configurare le prime traduzioni.",
+    "copy": "Copia il comando di installazione",
+    "copied": "Appena copiato.",
+    "copyError": "Impossibile copiare. Seleziona il comando e copialo manualmente."
+  },
   "features": {
     "encryption": {
       "desc": "Cripta i pacchetti di traduzione al momento del build. Decripta on-the-fly lato client.",

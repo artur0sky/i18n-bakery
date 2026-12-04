@@ -1,197 +1,76 @@
 import { Link } from 'wouter'
 import { useTranslation } from '@i18n-bakery/react'
-import {
-  IconWorld,
-  IconBolt,
-  IconPuzzle,
-  IconShield,
-  IconPackage,
-  IconLock,
-  IconBrandGithub,
-  IconBread,
-  IconSparkles,
-  IconMap,
-  IconBook,
-} from '@tabler/icons-react'
+import { IconArrowRight, IconBook, IconBrandGithub, IconCode, IconPuzzle, IconWorld } from '@tabler/icons-react'
+import { TranslationPreview } from '../../components/organisms/TranslationPreview'
+import { InstallCommand } from '../../shared/ui/molecules/InstallCommand'
+
+const features = [
+  { id: 'multi_lang', Icon: IconWorld },
+  { id: 'zero_deps', Icon: IconCode },
+  { id: 'plugin_system', Icon: IconPuzzle },
+] as const
 
 export function HomePage() {
   const { t } = useTranslation('home')
 
-  const features = [
-    {
-      Icon: IconWorld,
-      color: 'text-sky-400',
-      bg: 'bg-sky-500/8 border-sky-500/15',
-      id: 'multi_lang',
-    },
-    {
-      Icon: IconBolt,
-      color: 'text-amber-400',
-      bg: 'bg-amber-500/8 border-amber-500/15',
-      id: 'zero_deps',
-    },
-    {
-      Icon: IconPuzzle,
-      color: 'text-violet-400',
-      bg: 'bg-violet-500/8 border-violet-500/15',
-      id: 'plugin_system',
-    },
-    {
-      Icon: IconShield,
-      color: 'text-jade-400',
-      bg: 'bg-jade-500/8 border-jade-500/15',
-      id: 'type_safe',
-    },
-    {
-      Icon: IconPackage,
-      color: 'text-rose-400',
-      bg: 'bg-rose-500/8 border-rose-500/15',
-      id: 'toml_json',
-    },
-    {
-      Icon: IconLock,
-      color: 'text-orange-400',
-      bg: 'bg-orange-500/8 border-orange-500/15',
-      id: 'encryption',
-    },
-  ]
-
-  const stats = [
-    { value: '100+', id: 'languages' },
-    { value: '316', id: 'tests' },
-    { value: '0', id: 'runtime_deps' },
-    { value: '6', id: 'packages' },
-  ]
-
-  const navCards = [
-    {
-      href: '/showcase',
-      Icon: IconBolt,
-      iconColor: 'text-amber-400',
-      id: 'showcase',
-      accent: 'hover:border-amber-500/30 hover:bg-amber-500/4',
-    },
-    {
-      href: '/docs',
-      Icon: IconBook,
-      iconColor: 'text-sky-400',
-      id: 'docs',
-      accent: 'hover:border-sky-500/30 hover:bg-sky-500/4',
-    },
-    {
-      href: '/roadmap',
-      Icon: IconMap,
-      iconColor: 'text-violet-400',
-      id: 'roadmap',
-      accent: 'hover:border-violet-500/30 hover:bg-violet-500/4',
-    },
-  ]
-
   return (
-    <div className="max-w-5xl mx-auto">
-      {/* Hero */}
-      <div className="text-center mb-16 pt-4">
-        {/* Top badge */}
-        <div className="inline-flex items-center gap-2 bg-amber-500/8 border border-amber-500/20 text-amber-400 px-3 py-1.5 rounded-full text-xs font-semibold mb-8">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-          {t('hero.badge')}
-        </div>
-
-        {/* Title */}
-        <h1 className="text-5xl sm:text-6xl font-black tracking-tight mb-5 leading-none flex items-center justify-center gap-4 flex-wrap">
-          <span className="text-ink-50">i18n</span>
-          <span className="bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 bg-clip-text text-transparent">
-            {t('hero.title_bakery')}
-          </span>
-          <IconBread aria-hidden="true" size={52} className="text-amber-400" />
-        </h1>
-
-        <p className="text-lg sm:text-xl text-ink-300 font-medium mb-3">
-          {t('hero.subtitle')}
-        </p>
-        <p className="text-ink-500 max-w-xl mx-auto leading-relaxed text-sm">
-          {t('hero.description')}
-        </p>
-
-        {/* CTA */}
-        <div className="mt-8 flex items-center justify-center gap-3 flex-wrap">
-          <Link
-            href="/showcase"
-            className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-surface-0 shadow-lg shadow-amber-500/20 transition-all hover:bg-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 active:scale-95"
-          >
-            <IconBolt aria-hidden="true" size={15} />
-            {t('hero.cta.showcase')}
-          </Link>
-          <a
-            href="https://github.com/artur0sky/i18n-bakery"
-            target="_blank"
-            rel="noreferrer noopener"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-surface-2 px-5 py-2.5 text-sm font-semibold text-ink-200 transition-all hover:border-white/20 hover:text-ink-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 active:scale-95"
-          >
-            <IconBrandGithub aria-hidden="true" size={15} />
-            {t('hero.cta.github')}
-          </a>
-        </div>
-      </div>
-
-      {/* Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-12">
-        {stats.map((s) => (
-          <div key={s.id} className="bg-surface-2 border border-white/7 rounded-xl p-4 text-center">
-            <div className="text-2xl font-black text-amber-400 mb-0.5">{s.value}</div>
-            <div className="text-xs text-ink-500 font-medium">{t(`stats.${s.id}`)}</div>
-          </div>
-        ))}
-      </div>
-
-      {/* Nav Cards */}
-      <div className="grid sm:grid-cols-3 gap-4 mb-14">
-        {navCards.map((c) => {
-          const badge = c.id === 'roadmap' ? t(`nav_cards.${c.id}.badge`) : undefined
-
-          return (
-            <Link
-              key={c.href}
-              href={c.href}
-              className={`group relative rounded-2xl border border-white/7 bg-surface-2 p-5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${c.accent}`}
-            >
-              {badge && (
-                <span className="absolute top-3 right-3 text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 px-2 py-0.5 rounded-full">
-                  {badge}
-                </span>
-              )}
-              <c.Icon
-                aria-hidden="true"
-                size={28}
-                className={`mb-3 transition-transform duration-200 group-hover:scale-110 ${c.iconColor}`}
-              />
-              <h3 className="text-sm font-bold text-ink-50 mb-1.5">{t(`nav_cards.${c.id}.title`)}</h3>
-              <p className="text-xs text-ink-500 leading-relaxed">{t(`nav_cards.${c.id}.desc`)}</p>
-            </Link>
-          )
-        })}
-      </div>
-
-      {/* Features Grid */}
-      <div>
-        <h2 className="text-lg font-bold text-ink-50 mb-5 flex items-center gap-2">
-          <IconSparkles size={18} className="text-amber-400" /> {t('features.sectionHeading')}
-        </h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {features.map((f) => (
-            <div
-              key={f.id}
-              className={`flex items-start gap-3.5 p-4 rounded-xl border ${f.bg} transition-all duration-200 hover:scale-[1.02]`}
-            >
-              <f.Icon size={18} className={`flex-shrink-0 mt-0.5 ${f.color}`} />
-              <div>
-                <h4 className={`text-sm font-semibold mb-0.5 ${f.color}`}>{t(`features.${f.id}.title`)}</h4>
-                <p className="text-xs text-ink-500 leading-relaxed">{t(`features.${f.id}.desc`)}</p>
-              </div>
+    <div>
+      <section className="landing-grid relative overflow-hidden rounded-xl border border-white/8 px-6 py-16 sm:px-10 lg:px-14 lg:py-24">
+        <div className="relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="mb-6 inline-flex items-center gap-2 rounded border border-white/10 bg-surface-2 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden="true" />
+              {t('landing.eyebrow')}
+            </p>
+            <h1 className="max-w-xl text-4xl font-semibold leading-[1.08] tracking-tight text-ink-50 sm:text-5xl xl:text-6xl">
+              {t('landing.title')}
+            </h1>
+            <p className="mt-6 max-w-lg text-sm leading-7 text-ink-300 sm:text-base">{t('landing.description')}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/showcase" className="inline-flex items-center gap-2 rounded-md bg-ink-50 px-4 py-2.5 text-sm font-semibold text-surface-0 transition-colors hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
+                {t('landing.tryDemo')} <IconArrowRight aria-hidden="true" size={16} />
+              </Link>
+              <Link href="/docs" className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-surface-1 px-4 py-2.5 text-sm font-medium text-ink-100 transition-colors hover:border-amber-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
+                <IconBook aria-hidden="true" size={16} /> {t('landing.readDocs')}
+              </Link>
             </div>
+          </div>
+          <TranslationPreview />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl py-16 sm:py-20" aria-labelledby="ingredients-title">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-amber-400">{t('landing.ingredients')}</p>
+            <h2 id="ingredients-title" className="text-2xl font-semibold tracking-tight text-ink-50 sm:text-3xl">{t('landing.featuresTitle')}</h2>
+          </div>
+          <Link href="/showcase" className="inline-flex items-center gap-2 text-sm text-ink-300 hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
+            {t('landing.explore')} <IconArrowRight aria-hidden="true" size={16} />
+          </Link>
+        </div>
+        <div className="grid gap-3 md:grid-cols-3">
+          {features.map(({ id, Icon }) => (
+            <article key={id} className="rounded-xl border border-white/8 bg-surface-1 p-6">
+              <Icon aria-hidden="true" size={21} className="mb-6 text-amber-400" />
+              <h3 className="mb-2 text-sm font-semibold text-ink-50">{t(`features.${id}.title`)}</h3>
+              <p className="text-sm leading-6 text-ink-300">{t(`landing.features.${id}`)}</p>
+            </article>
           ))}
         </div>
-      </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-8 rounded-xl border border-white/8 bg-surface-2 p-6 sm:p-10 md:grid-cols-2 md:items-center">
+        <div>
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-amber-400">{t('landing.getStarted')}</p>
+          <h2 className="text-2xl font-semibold tracking-tight text-ink-50">{t('landing.installTitle')}</h2>
+          <p className="mt-3 text-sm leading-6 text-ink-300">{t('landing.installDescription')}</p>
+          <a href="https://github.com/artur0sky/i18n-bakery" target="_blank" rel="noreferrer noopener" className="mt-5 inline-flex items-center gap-2 text-sm text-ink-200 hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
+            <IconBrandGithub aria-hidden="true" size={17} /> GitHub <IconArrowRight aria-hidden="true" size={14} />
+          </a>
+        </div>
+        <InstallCommand />
+      </section>
     </div>
   )
 }

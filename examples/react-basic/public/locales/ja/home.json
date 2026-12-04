@@ -1,4 +1,35 @@
 {
+  "landing": {
+    "eyebrow": "国際化をもっとフレッシュに",
+    "title": "開発の流れに寄り添う翻訳を。",
+    "description": "JavaScriptとReactのための柔軟な国際化ツールキット。言葉を用意したら、あとはベーカリーにお任せください。",
+    "tryDemo": "デモを試す",
+    "readDocs": "ドキュメントを読む",
+    "previewTitle": "翻訳プレビュー",
+    "input": "コード",
+    "output": "焼きたての結果",
+    "addLoaf": "パンを追加",
+    "removeLoaf": "パンを減らす",
+    "loaves": "シェアできるパンが{{count}}個",
+    "loaves_0": "オーブンにパンはまだありません",
+    "loaves_plural": "シェアできるパンが{{count}}個",
+    "previewHint": "数や言語を変えて結果を確認しましょう。",
+    "easterEgg": "パン職人のラッキーナンバー。7個はおいしそう。",
+    "ingredients": "材料",
+    "featuresTitle": "始めるために必要なものを、すべて。",
+    "explore": "ショーケースを見る",
+    "features": {
+      "multi_lang": "メッセージを翻訳し、言語ごとの複数形に対応します。",
+      "zero_deps": "フレームワーク非依存のコアには、サードパーティの実行時依存関係がありません。",
+      "plugin_system": "フォーマッター、ローダー、言語検出で設定を拡張できます。"
+    },
+    "getStarted": "焼き始めましょう",
+    "installTitle": "基本の材料から。",
+    "installDescription": "コアとReact連携を追加し、ドキュメントに沿って最初の翻訳を設定しましょう。",
+    "copy": "インストールコマンドをコピー",
+    "copied": "コピーできました。",
+    "copyError": "コピーできませんでした。コマンドを選択して手動でコピーしてください。"
+  },
   "features": {
     "encryption": {
       "desc": "ビルド時に暗号化を行い、クライアント側で即座に復号します。",

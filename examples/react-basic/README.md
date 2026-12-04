@@ -41,6 +41,8 @@ The model status changes while the pack is being prepared and refreshes afterwar
 
 The formatting samples use `NumberFormatPlugin`'s single-brace recipes, such as `{price|currency:USD}`. Percent inputs are whole percentages: `15` means 15%. The app uses Mustache for regular messages, so the ordinal sample separately applies `ICUMessageFormatter` to its localized ICU template.
 
+The landing page includes a live pluralization preview: change the loaf count or select a different language in the header to see the translated result. The preview count is held in an in-memory Zustand store across route changes; the i18n provider remains the source of truth for the language. The install command can be copied when the browser's Clipboard API is available; otherwise it can be selected and copied manually.
+
 The initial locale is detected by `BrowserLanguageDetector` using `?lng=`, cookie, localStorage, navigator, and `<html lang>` (in that priority order). For example, open `/?lng=it` to try query-string detection. The Japanese locale uses its standard language tag, `ja`.
 
 The source follows a small Vite + React layout: `src/app` composes providers and routes, `src/pages` contains route views, `src/templates` provides the shared shell, `src/components/organisms` contains page sections, and `src/shared` holds configuration, hooks, and reusable UI.
