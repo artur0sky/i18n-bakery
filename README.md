@@ -6,7 +6,6 @@
 
 [![npm version](https://img.shields.io/npm/v/@i18n-bakery/core.svg)](https://www.npmjs.com/package/@i18n-bakery/core)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests](https://img.shields.io/badge/tests-316%20passing-brightgreen.svg)](https://github.com/artur0sky/i18n-bakery)
 
 ---
 
@@ -386,11 +385,12 @@ Compatibility is partial and is tracked feature-by-feature in the [comparison ma
 - ✅ Fallback locales
 - ✅ Plugin system
 - ✅ Number formatting
+- ✅ Browser language detection
+- ✅ On-device translation and speech where supported
 
 ### 🔄 Planned (No Release Dates Promised)
 
 - 🔜 Context support (`{ context: 'male' }`)
-- 🔜 Language detection
 - 🔜 Nesting translations
 - 🔜 Return objects
 
@@ -543,7 +543,7 @@ pnpm test
 pnpm build
 ```
 
-**Current Stats:** 316 tests pass across 33 test files in the six workspace packages. Coverage is not currently measured as an aggregate.
+The workspace includes package and React example tests. Coverage is not currently measured as an aggregate.
 
 ## 🧰 Development Toolchain
 

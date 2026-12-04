@@ -83,3 +83,13 @@ it('filters roadmap entries and announces expanded cards', async () => {
   fireEvent.click(card)
   expect(card.getAttribute('aria-expanded')).toBe('true')
 })
+
+it('lists language detection as released and context support as planned', async () => {
+  render(<I18nProvider config={config}><RoadmapPage /></I18nProvider>)
+  fireEvent.click(await screen.findByRole('button', { name: roadmap.filters.released }))
+  expect(screen.getByText(roadmap.items.phase16.title)).toBeTruthy()
+  expect(screen.queryByText(roadmap.items.phase15.title)).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: roadmap.filters.planned }))
+  expect(screen.getByText(roadmap.items.phase15.title)).toBeTruthy()
+  expect(screen.queryByText(roadmap.items.phase16.title)).toBeNull()
+})

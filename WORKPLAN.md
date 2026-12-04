@@ -16,7 +16,7 @@ Este documento describe el plan de implementación completo de **i18n-bakery**, 
 ### ✅ FASE 2 — Auto-guardado (Self-Rising) — **COMPLETADA** (v0.2.0)
 - ✅ TranslationSaver port
 - ✅ JSONFileSaver adapter (Node.js)
-- ✅ ConsoleSaver adapter
+- ✅ Custom `TranslationSaver` contract
 - ✅ Detección automática de claves faltantes
 - ✅ Testing de auto-save
 
@@ -125,18 +125,18 @@ Este documento describe el plan de implementación completo de **i18n-bakery**, 
 
 ---
 
-## 📊 Estado Actual: v1.0.10
+## 📊 Estado Actual: v1.1.0 — The Polyglot Baker (workspace)
 
-**Características Implementadas:** 15/15 fases core completadas
+**Características Implementadas:** fases 1–15 y detección de idioma de la fase 17.
 **Compatibilidad con i18next:** parcial; consulta la matriz de [comparación](./docs/I18NEXT_COMPARISON.md).
-**Tests Totales:** 316 tests pasando en 33 archivos de prueba.
+**Tests:** ejecuta `pnpm test` para conocer el resultado actual.
 **Cobertura:** no se mide como métrica agregada.
 
 ---
 
 ## Fases Pendientes (Roadmap hacia Seamless i18next Integration)
 
-# FASE 16 — Context Support (The Context Baker) — **PRIORIDAD ALTA** (v1.1.0)
+# FASE 16 — Context Support (The Context Baker) — **PRIORIDAD ALTA** (versión por definir)
 
 ## 15.1 Context Parameter
 Implementar soporte para traducciones contextuales (género, formalidad, etc.)
@@ -166,49 +166,21 @@ t('friend', { context: 'formal' }) // → friend_formal
 
 ---
 
-# FASE 17 — Language Detection (The Detector Baker) — **PRIORIDAD ALTA** (v1.1.0)
+# FASE 17 — Language Detection (The Detector Baker) — **IMPLEMENTADA** (v1.1.0)
 
-## 17.1 Browser Language Detector Plugin
-Auto-detectar idioma del navegador/sistema
+`BrowserLanguageDetector` detecta el idioma usando fuentes configurables y
+valida las etiquetas BCP 47. El orden predeterminado es query string, cookie,
+localStorage, sessionStorage, navigator y atributo HTML `lang`; la caché
+predeterminada usa localStorage. También admite detectores personalizados.
 
-**Implementación:**
+**Uso:**
 ```typescript
-class BrowserLanguageDetector implements Plugin {
-  metadata = {
-    name: 'browser-language-detector',
-    type: 'detector',
-    version: '1.0.0'
-  };
-  
-  detect(): string {
-    // 1. Query string (?lng=es)
-    // 2. localStorage
-    // 3. Cookie
-    // 4. navigator.language
-    // 5. HTML lang attribute
-    return detectedLanguage;
-  }
-}
+import { BrowserLanguageDetector, initI18n } from '@i18n-bakery/core'
+
+initI18n({ fallbackLocale: 'en', plugins: [new BrowserLanguageDetector()] })
 ```
 
-## 17.2 Detection Options
-```typescript
-interface DetectorOptions {
-  order?: ('querystring' | 'localStorage' | 'cookie' | 'navigator' | 'htmlTag')[];
-  lookupQuerystring?: string;
-  lookupCookie?: string;
-  lookupLocalStorage?: string;
-  caches?: ('localStorage' | 'cookie')[];
-}
-```
-
-**Testing:**
-- Detection order
-- Fallback behavior
-- Cache persistence
-- Multi-source detection
-
-**Estimación:** 2 días
+El README de Core documenta las opciones y la prioridad de `locale` explícito.
 
 ---
 
@@ -456,7 +428,7 @@ El proyecto sigue estrictamente Clean Architecture:
 **Adapters (Implementaciones):**
 - `MemoryStore`
 - `JSONFileSaver`
-- `ConsoleSaver`
+- Custom `TranslationSaver` implementations
 - `MustacheFormatter`
 - `ICUMessageFormatter`
 - `DefaultKeyParser`
@@ -513,10 +485,10 @@ El proyecto sigue estrictamente Clean Architecture:
 
 The versions below are planning targets, not release commitments. No release dates are currently announced.
 
-- **v1.1.0:** Context support and language detection (phases 16–17).
+- **Version to be decided:** Context support (phase 16). Language detection (phase 17) is implemented.
 - **v1.2.0:** Event system (phase 18).
 - **v1.3.0:** Translation nesting and object returns (phases 19–20).
 - **v1.4.0:** Multiple instances and advanced formatting (phases 21–22).
 - **v1.5.0:** Custom missing-key handler (phase 23).
 
-*Última actualización: 2026-11-26 (v1.0.10 — The Master Baker).*
+*Última actualización: 2026-12-03 (workspace v1.1.0).*

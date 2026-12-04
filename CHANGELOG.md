@@ -5,7 +5,12 @@ All notable changes to the **i18n-bakery** project will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.0] - 2026-12-03 (The Polyglot Baker)
+
+### Added
+
+- Add browser language detection, Chromium on-device translation, speech synthesis, and `cimode` support.
+- Add React native-tool hooks and buttons with user-initiated model preparation.
 
 ### Fixed
 
@@ -14,14 +19,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Make synchronously initialized plugins available for the first translation, notify subscribers when asynchronous plugins become ready, and report initialization errors.
 - Update ICU cardinal and ordinal rules when the locale changes.
 - Correct the React showcase's localized number formatting and ICU ordinal samples.
+- Point Tray's CommonJS and ESM exports at the current build and clean package output before builds.
 
 ### Changed
 
 - Add a native-browser feature tour to the React example for language detection, on-device translation, speech, and i18next `cimode`.
 - Use the standard `ja` language tag for the example's Japanese locale.
 - Load fallback namespaces on demand so missing active-locale keys resolve from `fallbackLocale`.
+- Refresh the React example's landing page, navigation, and responsive section layouts.
+- Align the six public packages at version 1.1.0.
 
-## [1.0.10] - 2026-11-26
+## [1.0.10] - 2026-11-26 (workspace only)
 
 ### Fixed
 

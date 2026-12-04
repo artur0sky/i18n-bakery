@@ -48,3 +48,19 @@ The showcase, documentation, roadmap, and Tray pages share a sidebar for section
 The initial locale is detected by `BrowserLanguageDetector` using `?lng=`, cookie, localStorage, navigator, and `<html lang>` (in that priority order). For example, open `/?lng=it` to try query-string detection. The Japanese locale uses its standard language tag, `ja`.
 
 The source follows a small Vite + React layout: `src/app` composes providers and routes, `src/pages` contains route views, `src/templates` provides the shared shell, `src/components/organisms` contains page sections, and `src/shared` holds configuration, hooks, and reusable UI.
+
+## 🚀 Serving the Sample (Firebase Hosting)
+
+From the workspace root, build the sample and deploy the static output using a
+locally supplied Firebase project ID:
+
+```bash
+pnpm build
+pnpm dlx firebase-tools@15.38.1 login
+pnpm dlx firebase-tools@15.38.1 deploy --only hosting --project "$FIREBASE_PROJECT"
+```
+
+Set `FIREBASE_PROJECT` in your local shell. Do not commit project aliases,
+credentials, access tokens, or local environment files. The shared Hosting
+configuration uses SPA rewrites, security headers, immutable cache headers for
+hashed assets, and revalidation for locale files.

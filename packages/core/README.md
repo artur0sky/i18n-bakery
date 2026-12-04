@@ -46,18 +46,22 @@ including prototype-named keys. Nested lookup only follows own properties.
 
 ### With Auto-Save (Self-Rising Dough)
 
-Core exposes the `TranslationSaver` interface and a `ConsoleSaver`. File-based savers are provided by Baker.
+Core exposes the `TranslationSaver` interface. File-based savers are provided by Baker.
 
 ```typescript
-import { ConsoleSaver, initI18n, t } from '@i18n-bakery/core'
+import { initI18n, t } from '@i18n-bakery/core'
 
 initI18n({
   locale: 'en',
   saveMissing: true,
-  saver: new ConsoleSaver(),
+  saver: {
+    async save(locale, namespace, key, value) {
+      console.log(locale, namespace, key, value)
+    },
+  },
 })
 
-t('common:welcome', 'Welcome!') // Logs the missing entry through ConsoleSaver
+t('common:welcome', 'Welcome!') // Passes the missing entry to the saver
 ```
 
 ---
@@ -300,7 +304,7 @@ The loader contract is `load(locale, namespace): Promise<TranslationMap | null>`
 - `MemoryStore` — in-memory translation storage.
 - `MustacheFormatter` and `ICUMessageFormatter` — interpolation.
 - `SuffixPluralResolver` and `CLDRPluralResolver` — plural selection.
-- `ConsoleSaver` and `TOMLLoader` — built-in saver and loader adapters.
+- `TOMLLoader` — built-in loader adapter.
 - `HttpBackend` — fetch-based loader with optional manifest and decryption support.
 - `Aes256GcmCipher` — AES-GCM encryption/decryption adapter.
 - `NumberFormatPlugin` and `CapitalizePlugin` — built-in plugins.
@@ -320,7 +324,7 @@ The loader contract is `load(locale, namespace): Promise<TranslationMap | null>`
 
 Important configuration fields include:
 
-- `locale` (required), `fallbackLocale`, and `defaultNamespace`.
+- `locale`, `fallbackLocale`, and `defaultNamespace`. If `locale` is omitted, a detector can choose it.
 - `loader` with a `load(locale, namespace)` method returning a translation map or `null`.
 - `saver` and `saveMissing` to handle missing keys.
 - `pluralizationStrategy: 'suffix' | 'cldr'`.
@@ -328,7 +332,6 @@ Important configuration fields include:
 - `plugins` for plugin instances.
 
 ```typescript
-import { ConsoleSaver } from '@i18n-bakery/core'
 import type { I18nConfig } from '@i18n-bakery/core'
 
 const config: I18nConfig = {
@@ -343,7 +346,11 @@ const config: I18nConfig = {
       return null
     },
   },
-  saver: new ConsoleSaver(),
+  saver: {
+    async save(locale, namespace, key, value) {
+      console.log(locale, namespace, key, value)
+    },
+  },
   saveMissing: true,
   pluralizationStrategy: 'suffix',
   messageFormat: 'mustache',
@@ -430,7 +437,7 @@ pnpm --filter @i18n-bakery/core test
 pnpm test
 ```
 
-The full workspace currently has 316 tests across 33 test files. Coverage is not maintained as an aggregate metric.
+The workspace also tests the React example. Coverage is not maintained as an aggregate metric.
 
 ---
 

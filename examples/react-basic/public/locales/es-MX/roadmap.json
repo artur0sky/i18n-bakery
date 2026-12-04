@@ -68,8 +68,8 @@
     }
   },
   "next_release": {
-    "desc": "Soporte de contexto y detección de idioma; fecha de lanzamiento no anunciada",
-    "title": "Próximo: v1.1.0"
+    "desc": "El soporte de contexto está planeado; no hay fecha de lanzamiento anunciada",
+    "title": "Próximos ingredientes"
   },
   "progress": {
     "parity": "Compatibilidad parcial; consulta la matriz de funciones",

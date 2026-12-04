@@ -24,6 +24,7 @@ import {
   IconMap,
 } from '@tabler/icons-react'
 import { PageIntro } from '../../shared/ui/molecules/PageIntro'
+import { APP_VERSION } from '../../shared/config/site'
 import { SectionLayout } from '../../shared/ui/molecules/SectionLayout'
 import { SectionTabs } from '../../shared/ui/molecules/SectionTabs'
 
@@ -90,7 +91,7 @@ const roadmapData: RoadmapItem[] = [
     ],
   },
   {
-    phase: 16, version: 'v1.1.0', id: 'phase15',
+    phase: 16, version: '—', id: 'phase15',
     status: 'planned', Icon: IconMasksTheater,
     features: [
       't("friend", { context: "male" }) → friend_male',
@@ -101,11 +102,11 @@ const roadmapData: RoadmapItem[] = [
   },
   {
     phase: 17, version: 'v1.1.0', id: 'phase16',
-    status: 'planned', Icon: IconScanEye,
+    status: 'done', Icon: IconScanEye,
     features: [
       'Auto-detect from navigator.language',
-      'Detection order: querystring → localStorage → cookie → navigator → htmlTag',
-      'Cache persistence (localStorage/cookie)',
+      'Detection order: querystring → cookie → localStorage → sessionStorage → navigator → htmlTag',
+      'Configurable cache persistence',
       'BrowserLanguageDetector plugin',
     ],
   },
@@ -304,7 +305,7 @@ export function RoadmapPage() {
             </div>
             <div className="flex justify-between mt-2 text-[10px] text-ink-600">
               <span>v0.1.0</span>
-              <span>v1.0.10 (current)</span>
+              <span>v{APP_VERSION}</span>
               <span>{t('progress.target')}</span>
             </div>
           </div>
