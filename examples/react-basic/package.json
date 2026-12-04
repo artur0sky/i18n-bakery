@@ -28,7 +28,7 @@
     "@vitejs/plugin-react": "6.3.0",
     "autoprefixer": "10.7.0",
     "jsdom": "31.0.1",
-    "oxlint": "1.93.0",
+    "oxlint": "1.96.0",
     "postcss": "8.5.33",
     "tailwindcss": "4.3.5",
     "tailwindcss-patch": "10.0.2",
