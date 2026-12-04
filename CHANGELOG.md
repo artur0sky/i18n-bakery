@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Load the active namespace even when a cached fallback is available; prefer active-locale plural forms and apply the fallback locale's CLDR rules to fallback forms.
+- Make synchronously initialized plugins available for the first translation, notify subscribers when asynchronous plugins become ready, and report initialization errors.
+- Update ICU cardinal and ordinal rules when the locale changes.
+- Correct the React showcase's localized number formatting and ICU ordinal samples.
+
 ### Changed
 
 - Add a native-browser feature tour to the React example for language detection, on-device translation, speech, and i18next `cimode`.

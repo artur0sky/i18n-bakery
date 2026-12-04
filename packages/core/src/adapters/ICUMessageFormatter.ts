@@ -34,12 +34,12 @@ import { Formatter } from '../domain/types';
  * ); // → "He liked this"
  */
 export class ICUMessageFormatter implements Formatter {
-  private locale: string;
   private pluralRules: Intl.PluralRules;
+  private ordinalRules: Intl.PluralRules;
 
   constructor(locale: string = 'en') {
-    this.locale = locale;
     this.pluralRules = new Intl.PluralRules(locale);
+    this.ordinalRules = new Intl.PluralRules(locale, { type: 'ordinal' });
   }
 
   /**
@@ -295,35 +295,16 @@ export class ICUMessageFormatter implements Formatter {
 
   /**
    * Gets the ordinal category for a number.
-   * This is a simplified version - full implementation would use Intl.PluralRules with type: 'ordinal'
    */
   private getOrdinalCategory(count: number): string {
-    // English ordinal rules
-    if (this.locale.startsWith('en')) {
-      const lastDigit = count % 10;
-      const lastTwoDigits = count % 100;
-
-      if (lastTwoDigits >= 11 && lastTwoDigits <= 13) {
-        return 'other';
-      }
-
-      switch (lastDigit) {
-        case 1: return 'one';
-        case 2: return 'two';
-        case 3: return 'few';
-        default: return 'other';
-      }
-    }
-
-    // For other locales, use cardinal rules as fallback
-    return this.pluralRules.select(count);
+    return this.ordinalRules.select(count);
   }
 
   /**
    * Updates the locale for this formatter.
    */
   setLocale(locale: string): void {
-    this.locale = locale;
     this.pluralRules = new Intl.PluralRules(locale);
+    this.ordinalRules = new Intl.PluralRules(locale, { type: 'ordinal' });
   }
 }

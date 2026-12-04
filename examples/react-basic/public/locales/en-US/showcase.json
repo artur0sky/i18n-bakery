@@ -93,7 +93,7 @@
       "title": "Variable Interpolation"
     },
     "pluralization": {
-      "desc": "Handle counts correctly with CLDR rules and ICU MessageFormat.",
+      "desc": "Handle counts with suffix rules and ICU MessageFormat.",
       "title": "Pluralization & ICU"
     },
     "react": {
@@ -129,10 +129,10 @@
       "value": "This text will always fallback to English in other languages"
     },
     "formatting": {
-      "compact": "{{views|compact}} views",
-      "percent": "Discount: {{val|percent}}",
+      "compact": "{views|compact} views",
+      "percent": "Discount: {val|percent}",
       "title": "Number Formatting",
-      "value": "Price: {{price|currency:USD}}"
+      "value": "Price: {price|currency:USD}"
     },
     "interpolation": {
       "nested": "Hello, {{user.name}}!",

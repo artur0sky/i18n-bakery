@@ -9,6 +9,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { DefaultPluginManager } from '../src/adapters/DefaultPluginManager';
 import { NumberFormatPlugin } from '../src/plugins/NumberFormatPlugin';
 import { CapitalizePlugin } from '../src/plugins/CapitalizePlugin';
+import { I18nService } from '../src/use-cases/I18nService';
 import type { Plugin, PluginContext } from '../src/domain/Plugin';
 
 describe('Plugin System', () => {
@@ -134,6 +135,45 @@ describe('Plugin System', () => {
   });
 
   describe('Plugin Hooks', () => {
+    it('notifies subscribers when an asynchronously initialized plugin becomes usable', async () => {
+      let finishInitialization: () => void = () => {};
+      const initialization = new Promise<void>(resolve => { finishInitialization = resolve; });
+      const plugin: Plugin = {
+        metadata: { name: 'async-formatter', version: '1.0.0', type: 'formatter' },
+        config: { enabled: true },
+        init: () => initialization,
+        afterTranslate: context => `${context.result}!`,
+      };
+      const i18n = new I18nService({ locale: 'en', defaultNamespace: 'common', plugins: [plugin] });
+      i18n.addTranslations('en', 'common', { greeting: 'Hello' });
+      const listener = vi.fn();
+      i18n.subscribe(listener);
+
+      expect(i18n.t('greeting')).toBe('Hello');
+      finishInitialization();
+      await vi.waitFor(() => expect(listener).toHaveBeenCalled());
+      expect(i18n.t('greeting')).toBe('Hello!');
+    });
+
+    it('reports asynchronous plugin initialization failures', async () => {
+      const error = vi.fn();
+      const plugin: Plugin = {
+        metadata: { name: 'broken-plugin', version: '1.0.0', type: 'formatter' },
+        config: { enabled: true },
+        init: async () => { throw new Error('initialization failed'); },
+      };
+      new I18nService({
+        locale: 'en',
+        plugins: [plugin],
+        logger: { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error },
+      });
+
+      await vi.waitFor(() => expect(error).toHaveBeenCalledWith(
+        "Failed to register plugin 'broken-plugin'",
+        expect.objectContaining({ message: expect.stringContaining('initialization failed') }),
+      ));
+    });
+
     it('should execute beforeTranslate hook', async () => {
       const mockPlugin: Plugin = {
         metadata: {
@@ -276,6 +316,41 @@ describe('Plugin System', () => {
 
       expect(result).toContain('$99.99');
       expect(result).toContain('20.00%');
+    });
+
+    it('formats through the public translation pipeline and respects locale changes', async () => {
+      const i18n = new I18nService({
+        locale: 'en-US',
+        defaultNamespace: 'common',
+        plugins: [plugin],
+      });
+      const message = 'Hello {{name}}: {price|currency:USD}, {discount|percent}, {views|compact}';
+      i18n.addTranslations('en-US', 'common', { summary: message });
+      i18n.addTranslations('it', 'common', { summary: message });
+      const vars = { name: 'Baker', price: 42.5, discount: 15, views: 1250000 };
+
+      expect(i18n.t('summary', vars)).toBe('Hello Baker: $42.50, 15.00%, 1.3M');
+      await i18n.setLocale('it');
+      const currency = new Intl.NumberFormat('it', { style: 'currency', currency: 'USD' }).format(42.5);
+      const percent = new Intl.NumberFormat('it', {
+        style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2,
+      }).format(0.15);
+      const compact = new Intl.NumberFormat('it', { notation: 'compact', compactDisplay: 'short' }).format(1250000);
+      expect(i18n.t('summary', vars)).toBe(`Hello Baker: ${currency}, ${percent}, ${compact}`);
+    });
+
+    it('leaves numeric placeholders untouched when their values are missing or not numbers', () => {
+      const i18n = new I18nService({
+        locale: 'en-US',
+        defaultNamespace: 'common',
+        plugins: [plugin],
+      });
+      i18n.addTranslations('en-US', 'common', {
+        summary: '{price|currency:USD} / {discount|percent}',
+      });
+
+      expect(i18n.t('summary', { price: '42.5' })).toBe('{price|currency:USD} / {discount|percent}');
+      expect(i18n.t('summary', { price: 0, discount: 0 })).toBe('$0.00 / 0.00%');
     });
   });
 

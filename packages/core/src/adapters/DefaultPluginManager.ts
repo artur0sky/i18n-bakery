@@ -62,7 +62,8 @@ export class DefaultPluginManager implements PluginManager {
     // Initialize plugin
     if (plugin.init) {
       try {
-        await plugin.init(config?.options);
+        const initialization = plugin.init(config?.options);
+        if (initialization) await initialization;
         if (this.debug) {
           console.log(`[PluginManager] Initialized plugin: ${name}`);
         }

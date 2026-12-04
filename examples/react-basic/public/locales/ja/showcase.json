@@ -93,7 +93,7 @@
       "title": "変数の補間"
     },
     "pluralization": {
-      "desc": "CLDR ルールと ICU MessageFormat を使用して、カウントを正しく処理します。",
+      "desc": "接尾辞ルールと ICU MessageFormat を使用して、カウントを処理します。",
       "title": "複数形と ICU"
     },
     "react": {
@@ -125,10 +125,10 @@
       "title": "フォールバック動作"
     },
     "formatting": {
-      "compact": "{{views|compact}} 回の表示",
-      "percent": "割引：{{val, percent}}",
+      "compact": "{views|compact} 回の表示",
+      "percent": "割引：{val|percent}",
       "title": "数値のフォーマット",
-      "value": "価格：{{price, currency}}"
+      "value": "価格：{price|currency:USD}"
     },
     "interpolation": {
       "nested": "こんにちは、{{user.name}}さん！",

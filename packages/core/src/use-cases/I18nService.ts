@@ -89,7 +89,15 @@ export class I18nService {
     // Register plugins
     if (config.plugins) {
       config.plugins.forEach(plugin => {
-        this.pluginManager.register(plugin);
+        const registration = this.pluginManager.register(plugin);
+        const pending = !this.pluginManager.has(plugin.metadata.name);
+        if (registration instanceof Promise) {
+          registration.then(() => {
+            if (pending) this.notifyListeners();
+          }, error => {
+            this.logger.error(`Failed to register plugin '${plugin.metadata.name}'`, error);
+          });
+        }
       });
     }
 
@@ -189,6 +197,9 @@ export class I18nService {
 
   public async setLocale(locale: Locale): Promise<void> {
     const oldLocale = this.currentLocale;
+    if (this.formatter instanceof ICUMessageFormatter && locale !== 'cimode') {
+      this.formatter.setLocale(locale);
+    }
     this.currentLocale = locale;
     this.detectors.forEach(d => d.cacheUserLanguage?.(locale));
 
@@ -226,6 +237,9 @@ export class I18nService {
 
     // i18next `cimode`: return the key untouched so CI/QA can spot untranslated UI
     if (this.currentLocale === 'cimode') return actualKey;     // Per-text flags travel with the vars object but are not interpolation data
+    if (!this.attemptedLoads.has(`${this.currentLocale}:${namespace}`)) {
+      this.ensureNamespaceLoaded(this.currentLocale, namespace);
+    }
     const callOptions: TranslateCallOptions = vars ?? {};
     const autoTranslate = callOptions.autoTranslate ?? this.autoTranslateDefault;
     if (typeof callOptions.speechable === 'boolean') {
@@ -259,7 +273,7 @@ export class I18nService {
     
     if (needsPluralization) {
       // Try pluralization
-      translation = this.getPluralTranslation(namespace, context.key || actualKey, count, vars);
+      translation = this.getPluralTranslation(namespace, context.key || actualKey, count);
     } else {
       // Normal translation lookup
       // 1. Try current locale
@@ -326,52 +340,22 @@ export class I18nService {
   private getPluralTranslation(
     namespace: Namespace,
     key: Key,
-    count: number,
-    vars?: Record<string, any>
+    count: number
   ): string | undefined {
-    // Step 1: Try exact count match (key_0, key_1, key_2, etc.) for suffix strategy
-    const exactKey = `${key}_${count}`;
-    let translation = this.store.get(this.currentLocale, namespace, exactKey);
-    
-    if (translation) {
-      return translation;
+    const locales = this.fallbackLocale && this.fallbackLocale !== this.currentLocale
+      ? [this.currentLocale, this.fallbackLocale]
+      : [this.currentLocale];
+
+    for (const locale of locales) {
+      const exactKey = `${key}_${count}`;
+      const pluralKey = this.pluralResolver.resolve(key, count, locale).key;
+      const translation = this.store.get(locale, namespace, exactKey)
+        || this.store.get(locale, namespace, pluralKey)
+        || this.store.get(locale, namespace, key);
+      if (translation) return translation;
     }
 
-    // Try fallback locale for exact match
-    if (this.fallbackLocale) {
-      translation = this.store.get(this.fallbackLocale, namespace, exactKey);
-      if (translation) {
-        return translation;
-      }
-    }
-
-    // Step 2: Use the plural resolver to get the appropriate key
-    const resolution = this.pluralResolver.resolve(key, count, this.currentLocale);
-    const pluralKey = resolution.key;
-    
-    // Try to get the translation for the resolved plural key
-    translation = this.store.get(this.currentLocale, namespace, pluralKey);
-    
-    if (translation) {
-      return translation;
-    }
-
-    // Try fallback locale
-    if (this.fallbackLocale) {
-      translation = this.store.get(this.fallbackLocale, namespace, pluralKey);
-      if (translation) {
-        return translation;
-      }
-    }
-
-    // If no plural form exists, fall back to base key
-    translation = this.store.get(this.currentLocale, namespace, key);
-    
-    if (!translation && this.fallbackLocale) {
-      translation = this.store.get(this.fallbackLocale, namespace, key);
-    }
-
-    return translation;
+    return undefined;
   }
 
 

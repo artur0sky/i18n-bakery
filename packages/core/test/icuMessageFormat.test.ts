@@ -6,9 +6,25 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { initI18n, t, addTranslations } from '../src/index';
+import { I18nService, initI18n, t, addTranslations } from '../src/index';
 
 describe('ICU MessageFormat', () => {
+  it('updates cardinal and ordinal rules when the locale changes', async () => {
+    const i18n = new I18nService({ locale: 'fr', messageFormat: 'icu', defaultNamespace: 'common' });
+    const messages = {
+      cardinal: '{n, plural, one {one} other {other}}',
+      ordinal: '{n, selectordinal, one {one} other {other}}',
+    };
+    i18n.addTranslations('fr', 'common', messages);
+    i18n.addTranslations('ja', 'common', messages);
+
+    expect(i18n.t('cardinal', { n: 0 })).toBe('one');
+    expect(i18n.t('ordinal', { n: 0 })).toBe('other');
+    await i18n.setLocale('ja');
+    expect(i18n.t('cardinal', { n: 0 })).toBe('other');
+    expect(i18n.t('ordinal', { n: 1 })).toBe('other');
+  });
+
   describe('Plural Syntax', () => {
     beforeEach(() => {
       initI18n({

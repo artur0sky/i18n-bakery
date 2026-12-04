@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { ComponentType } from 'react'
+import { ICUMessageFormatter } from '@i18n-bakery/core'
 import { useTranslation, useI18n } from '@i18n-bakery/react'
 import {
   IconLetterT,
@@ -117,7 +118,10 @@ const InterpolationSection: ComponentType = () => {
 // ---------- SECTION: Pluralization ----------
 const PluralSection: ComponentType = () => {
   const { t } = useTranslation('showcase')
+  const { locale } = useI18n()
   const { count, increment: inc, decrement: dec, setCount } = useCounter(0)
+  const ordinalFormatter = new ICUMessageFormatter(locale)
+  const ordinalTemplate = t('tests.ordinal.value')
 
   return (
     <div>
@@ -137,13 +141,13 @@ const PluralSection: ComponentType = () => {
           </div>
           <TestItem label="t('plural.value', { count })" value={t('tests.plural.value', { count })} status="success" />
           <CodeSnippet lines={[
-            { text: "// CLDR Rules: 1 item, 2 items, 5 items", color: 'muted' },
+            { text: "// Suffix rules: 1 item, 2 items, 5 items", color: 'muted' },
             { text: `t('key', { count: ${count} })`, color: 'yellow' },
           ]} />
         </Card>
 
         <Card title={t('cards.zeroPlural')} accent="jade" badge="New" badgeVariant="beta">
-          <TestItem label="t('plural.value_0') override" value={t('tests.plural_cases', { count: 0 })} status="success" />
+          <TestItem label="t('plural.value', { count: 0 })" value={t('tests.plural.value', { count: 0 })} status="success" />
           <CodeSnippet lines={[
             { text: "// i18next-style _0 suffix", color: 'muted' },
             { text: "t('key', { count: 0 }) → 'No items...'", color: 'green' },
@@ -151,11 +155,11 @@ const PluralSection: ComponentType = () => {
         </Card>
 
         <Card title={t('cards.ordinal')} accent="jade" badge="ICU" badgeVariant="stable">
-          <TestItem label={t('tests.ordinal.label')} value={t('tests.ordinal.value', { n: 1 })} status="success" />
-          <TestItem label="" value={t('tests.ordinal.value', { n: 2 })} status="success" />
+          <TestItem label={t('tests.ordinal.label')} value={ordinalFormatter.interpolate(ordinalTemplate, { n: 1 })} status="success" />
+          <TestItem label="" value={ordinalFormatter.interpolate(ordinalTemplate, { n: 2 })} status="success" />
           <CodeSnippet lines={[
-            { text: "// Built-in ICU support via native Intl", color: 'muted' },
-            { text: "t('{n, ordinal, ...}', { n: 2 })", color: 'yellow' },
+            { text: "// Format the localized ICU template separately from Mustache", color: 'muted' },
+            { text: "new ICUMessageFormatter(locale).interpolate(template, { n: 2 })", color: 'yellow' },
           ]} />
         </Card>
       </div>
@@ -177,7 +181,7 @@ const FormattingSection: ComponentType = () => {
       />
       <div className="grid sm:grid-cols-2 gap-4">
         <Card title={t('cards.currency')} accent="amber" badge="Plugin" badgeVariant="stable">
-          <TestItem label="Currency pipe: {{val|currency:USD}}" value={t('tests.formatting.value', { price: 42.5 })} status="success" />
+          <TestItem label="Currency: {price|currency:USD}" value={t('tests.formatting.value', { price: 42.5 })} status="success" />
           <CodeSnippet lines={[
             { text: "// Plugins: NumberFormat + currency:USD", color: 'muted' },
             { text: "t('key', { price: 42.5 })", color: 'yellow' },
@@ -186,8 +190,8 @@ const FormattingSection: ComponentType = () => {
         </Card>
 
         <Card title={t('cards.percentage')} accent="amber" badge="Plugin">
-          <TestItem label="Percentage: {{val|percent}}" value={t('tests.formatting.percent', { val: 0.15 })} status="success" />
-          <TestItem label="Compact: {{val|compact}}" value={t('tests.formatting.compact', { views: 1250000 })} status="success" />
+          <TestItem label="Percentage: {val|percent}" value={t('tests.formatting.percent', { val: 15 })} status="success" />
+          <TestItem label="Compact: {views|compact}" value={t('tests.formatting.compact', { views: 1250000 })} status="success" />
         </Card>
       </div>
     </div>

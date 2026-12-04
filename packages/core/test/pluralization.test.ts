@@ -6,7 +6,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { initI18n, t, addTranslations } from '../src/index';
+import { I18nService, initI18n, t, addTranslations } from '../src/index';
 
 describe('Pluralization', () => {
   beforeEach(() => {
@@ -139,6 +139,24 @@ describe('Pluralization', () => {
   });
 
   describe('Fallback Behavior', () => {
+    it('prefers the active locale plural over an exact-count fallback', () => {
+      const i18n = new I18nService({ locale: 'es', fallbackLocale: 'en', defaultNamespace: 'common' });
+      i18n.addTranslations('es', 'common', { item: '{{count}} artículo', item_plural: '{{count}} artículos' });
+      i18n.addTranslations('en', 'common', { item_0: 'No items', item_plural: '{{count}} items' });
+
+      expect(i18n.t('item', { count: 0 })).toBe('0 artículos');
+    });
+
+    it('uses the fallback locale plural rules for CLDR fallback translations', () => {
+      const i18n = new I18nService({
+        locale: 'ja', fallbackLocale: 'en', defaultNamespace: 'common', pluralizationStrategy: 'cldr',
+      });
+      i18n.addTranslations('en', 'common', { item_one: '{{count}} item', item_other: '{{count}} items' });
+
+      expect(i18n.t('item', { count: 1 })).toBe('1 item');
+      expect(i18n.t('item', { count: 2 })).toBe('2 items');
+    });
+
     it('should fall back to base key if plural form does not exist', () => {
       addTranslations('en', 'common', {
         'apple': 'apple',

@@ -40,6 +40,28 @@ describe('i18n-bakery core', () => {
     expect(load).toHaveBeenCalledWith('en', 'common');
   });
 
+  it('loads the active namespace even when a fallback translation is already cached', async () => {
+    const load = vi.fn(async (locale: string) => (
+      locale === 'es' ? { hello: 'Hola', items_plural: '{{count}} artículos' } : null
+    ));
+    const i18n = new I18nService({
+      locale: 'es',
+      fallbackLocale: 'en',
+      defaultNamespace: 'common',
+      loader: { load },
+    });
+    i18n.addTranslations('en', 'common', { hello: 'Hello', items_plural: '{{count}} items' });
+
+    expect(i18n.t('hello')).toBe('Hello');
+    expect(i18n.t('items', { count: 2 })).toBe('2 items');
+    await new Promise(resolve => setTimeout(resolve, 0));
+
+    expect(i18n.t('hello')).toBe('Hola');
+    expect(i18n.t('items', { count: 2 })).toBe('2 artículos');
+    expect(load).toHaveBeenCalledTimes(1);
+    expect(load).toHaveBeenCalledWith('es', 'common');
+  });
+
   it('should return default text if key missing', () => {
     expect(t('common:missing', 'Default Text')).toBe('Default Text');
   });

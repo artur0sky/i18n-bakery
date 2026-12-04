@@ -93,7 +93,7 @@
       "title": "Interpolación de Variables"
     },
     "pluralization": {
-      "desc": "Maneja los conteos correctamente con las reglas CLDR y ICU MessageFormat.",
+      "desc": "Maneja los conteos con reglas de sufijos y ICU MessageFormat.",
       "title": "Pluralización e ICU"
     },
     "react": {
@@ -127,10 +127,10 @@
       "title": "Comportamiento Fallback"
     },
     "formatting": {
-      "compact": "{{views|compact}} vistas",
-      "percent": "Descuento: {{val|percent}}",
+      "compact": "{views|compact} vistas",
+      "percent": "Descuento: {val|percent}",
       "title": "Formateo de Números",
-      "value": "Precio: {{price|currency:USD}}"
+      "value": "Precio: {price|currency:USD}"
     },
     "interpolation": {
       "nested": "¡Hola, {{user.name}}!",

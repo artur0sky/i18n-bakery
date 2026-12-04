@@ -67,8 +67,9 @@ t('common:welcome', 'Welcome!') // Logs the missing entry through ConsoleSaver
 ### 1. Translation Engine (The Oven)
 
 Translate keys, use a fallback value, and interpolate Mustache-style variables:
-When a key is absent from the active locale, Core loads the fallback namespace
-as needed so the translation can resolve after the asynchronous load completes.
+Core loads the active namespace on demand, even if a cached fallback can be
+served immediately. Missing keys can also trigger loading the fallback namespace;
+subscribers are notified when translations arrive.
 
 ```typescript
 t('home:title', 'Welcome')
@@ -101,6 +102,7 @@ t('common:apple', { count: 5 }) // → 'apples'
 #### CLDR Categories (The Locale's Own Recipe)
 
 Set `pluralizationStrategy: 'cldr'` to use the categories returned by the runtime's `Intl.PluralRules`, such as `zero`, `one`, `two`, `few`, `many`, and `other`.
+Core checks the active locale's forms before falling back, and applies the fallback locale's own rules when looking up its plural forms.
 
 ```typescript
 initI18n({ locale: 'ar', pluralizationStrategy: 'cldr' })
@@ -128,7 +130,7 @@ t('cart:items', '{count, plural, =0 {no items} one {# item} other {# items}}', {
 }) // → '3 items'
 ```
 
-The formatter implements a supported subset of ICU patterns, not the complete ICU MessageFormat specification. Ordinal selection uses simplified English rules and falls back to cardinal rules for other locales.
+The formatter implements a supported subset of ICU patterns, not the complete ICU MessageFormat specification. Cardinal and ordinal selection use the active locale's `Intl.PluralRules` and update when the locale changes.
 
 ```typescript
 t('notification:body', '{gender, select, male {He} female {She} other {They}} liked your post', {
@@ -158,6 +160,7 @@ initI18n({
 ```
 
 `NumberFormatPlugin` supports currency, number, percent, and compact formatting. Percent inputs are whole percentages (`25` formats as `25%`). `CapitalizePlugin` recognizes `_upper`, `_lower`, `_capitalize`, and `_title` key suffixes.
+Plugins with synchronous initialization are ready for the first translation. Async initialization completes in the background; Core notifies subscribers when the plugin is ready and logs registration failures.
 
 ```typescript
 t('price', 'Total: {amount|currency:USD}', { amount: 1234.56 })
