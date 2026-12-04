@@ -98,6 +98,43 @@ describe('native machine translation', () => {
     expect(i18n.t('bye')).toBe('[es] Goodbye');
   });
 
+  it('refreshes availability after a status check during preparation', async () => {
+    let status: MachineTranslationStatus = 'downloadable';
+    let finish!: () => void;
+    const translator: MachineTranslator = {
+      availability: async () => status,
+      prepare: () => new Promise<void>(resolve => { finish = () => { status = 'available'; resolve(); }; }),
+      translate: async text => `[es] ${text}`
+    };
+    const i18n = service(translator);
+    const preparation = i18n.prepareMachineTranslation();
+    expect(await i18n.getMachineTranslationStatus()).toBe('downloading');
+    finish();
+    await preparation;
+    expect(await i18n.getMachineTranslationStatus()).toBe('available');
+    i18n.t('bye');
+    await flush();
+    expect(i18n.t('bye')).toBe('[es] Goodbye');
+  });
+
+  it('refreshes availability after preparation fails', async () => {
+    let status: MachineTranslationStatus = 'downloadable';
+    let fail!: () => void;
+    const translator: MachineTranslator = {
+      availability: async () => status,
+      prepare: () => new Promise<void>((_, reject) => {
+        fail = () => { status = 'unavailable'; reject(new Error('download failed')); };
+      }),
+      translate: async text => text
+    };
+    const i18n = service(translator);
+    const preparation = i18n.prepareMachineTranslation();
+    expect(await i18n.getMachineTranslationStatus()).toBe('downloading');
+    fail();
+    await expect(preparation).rejects.toThrow('download failed');
+    expect(await i18n.getMachineTranslationStatus()).toBe('unavailable');
+  });
+
   it('skips ICU plural messages and same-language locales', async () => {
     const { translator, translate } = fakeTranslator();
     const i18n = service(translator, 'en-GB');

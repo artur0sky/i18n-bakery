@@ -226,6 +226,7 @@ Rules of the oven:
 
 - Real translations always win; machine output is only a fill-in and is never written through `saver`.
 - Translation runs only when the pair is `available`. A `downloadable` pack needs a user gesture, so call `prepareMachineTranslation()` from a click (see `TranslationPackButton` in `@i18n-bakery/react`).
+- While preparation is in flight, its pair reports `downloading`; subscribers are notified at the start and end, and availability is checked again after success or failure.
 - Placeholders (`{{name}}`, `{name}`) must survive translation unchanged, otherwise the result is discarded. ICU plural/select messages, texts over 2000 characters and same-language locales (`en-US` → `en-GB`) are skipped. Plural lookups (`count`) are not machine translated yet.
 - Regional tags are tried first (`pt-BR`), then the primary subtag (`pt`). Tags are validated as BCP 47 before reaching the browser.
 - The result is plain text; keep rendering it as text and never inject it as HTML.

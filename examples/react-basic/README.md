@@ -37,6 +37,8 @@ Check out `src/shared/config/i18n.ts` to see the `I18nProvider` config: the HTTP
 
 The Showcase's **Native** tab demonstrates browser language detection, auto-translation of default text, per-text opt-outs, speech synthesis, language-pack preparation, and i18next `cimode`. In Chromium with the Translator API, switch to another locale and the marked sample can be translated on-device from `en-US`; other browsers still show the API's unsupported state. The header's listen control appears only when speech is available and its text is marked `speechable`.
 
+The model status changes while the pack is being prepared and refreshes afterwards. A failed preparation displays a localized message; retry when the download button is available. Model downloads and language-pair support depend on the browser and device, so the first preparation can take time.
+
 The formatting samples use `NumberFormatPlugin`'s single-brace recipes, such as `{price|currency:USD}`. Percent inputs are whole percentages: `15` means 15%. The app uses Mustache for regular messages, so the ordinal sample separately applies `ICUMessageFormatter` to its localized ICU template.
 
 The initial locale is detected by `BrowserLanguageDetector` using `?lng=`, cookie, localStorage, navigator, and `<html lang>` (in that priority order). For example, open `/?lng=it` to try query-string detection. The Japanese locale uses its standard language tag, `ja`.

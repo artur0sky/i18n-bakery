@@ -172,8 +172,13 @@ export class I18nService {
    */
   public async prepareMachineTranslation(onProgress?: (ratio: number) => void): Promise<void> {
     if (!this.machineTranslation || !this.sourceLocale) return;
-    await this.machineTranslation.prepare(this.sourceLocale, this.currentLocale, onProgress);
-    this.notifyListeners(); // Re-render so missing keys are translated now
+    const preparation = this.machineTranslation.prepare(this.sourceLocale, this.currentLocale, onProgress);
+    this.notifyListeners();
+    try {
+      await preparation;
+    } finally {
+      this.notifyListeners();
+    }
   }
 
   public getCurrentLocale(): Locale {

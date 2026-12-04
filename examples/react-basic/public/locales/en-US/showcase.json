@@ -63,6 +63,7 @@
       "badge": "Chromium API",
       "downloadHint": "A download button appears only when the browser requires a user gesture.",
       "enable": "Enable on-device translation",
+      "error": "The language pack could not be prepared. Please try again.",
       "keyMode": "Not checked in key mode",
       "modelStatus": "Model status · en-US → {{locale}}",
       "optOut": "Per-text opt-out",

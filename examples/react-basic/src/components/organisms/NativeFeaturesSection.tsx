@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import {
   detectNativeCapabilities,
   type MachineTranslationStatus,
@@ -7,6 +7,7 @@ import {
   SpeakButton,
   TranslationPackButton,
   useI18n,
+  useMachineTranslation,
   useTranslation,
 } from '@i18n-bakery/react'
 import { IconLanguage, IconRobot, IconVolume, IconBraces } from '@tabler/icons-react'
@@ -31,34 +32,19 @@ const STATUS_LABEL_KEYS: Record<MachineTranslationStatus, string> = {
 export function NativeFeaturesSection() {
   const { t, i18n } = useTranslation('showcase')
   const { locale, setLocale } = useI18n()
-  const [translationStatus, setTranslationStatus] = useState<{
-    locale: string
-    value: MachineTranslationStatus
-  }>({ locale: '', value: 'unsupported' })
+  const { status: translationStatus } = useMachineTranslation()
   const capabilities = useMemo(() => detectNativeCapabilities(), [])
   const detectedLocales = browserLanguageDetector.detectAll()
   const detectedLocale = browserLanguageDetector.detect()
   const previousLocale = useRef(locale === 'cimode' ? 'en-US' : locale)
   const status =
-    locale === 'en-US' || locale === 'cimode' || translationStatus.locale !== locale
+    locale === 'en-US' || locale === 'cimode'
       ? 'unsupported'
-      : translationStatus.value
+      : translationStatus
 
   useEffect(() => {
     if (locale !== 'cimode') previousLocale.current = locale
   }, [locale])
-
-  useEffect(() => {
-    let active = true
-    if (locale === 'en-US' || locale === 'cimode') return
-
-    i18n.getMachineTranslationStatus().then(next => {
-      if (active) setTranslationStatus({ locale, value: next })
-    })
-    return () => {
-      active = false
-    }
-  }, [i18n, locale])
 
   const machineTextValue = t(machineTextKey, machineText, {
     autoTranslate: true,
@@ -140,6 +126,7 @@ export function NativeFeaturesSection() {
             {locale !== 'en-US' && locale !== 'cimode' && (
               <TranslationPackButton
                 label={t('nativeDemo.translation.enable')}
+                errorMessage={t('nativeDemo.translation.error')}
                 className="rounded-lg border border-violet-400/30 bg-violet-500/10 px-3 py-2 text-xs font-semibold text-violet-200 hover:bg-violet-500/20"
               />
             )}

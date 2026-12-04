@@ -46,6 +46,7 @@ export class MachineTranslationService {
   private queue: MachineTranslationRequest[] = [];
   private draining = false;
   private statuses = new Map<string, Promise<MachineTranslationStatus>>();
+  private preparations = new Map<string, number>();
   private readonly scheduler: TaskScheduler;
 
   constructor(
@@ -61,6 +62,7 @@ export class MachineTranslationService {
 
   status(source: Locale, target: Locale): Promise<MachineTranslationStatus> {
     const id = this.pairId(source, target);
+    if (this.preparations.has(id)) return Promise.resolve('downloading');
     let status = this.statuses.get(id);
     if (!status) {
       status = this.translator.availability(source, target).catch((): MachineTranslationStatus => 'unavailable');
@@ -70,9 +72,18 @@ export class MachineTranslationService {
   }
 
   async prepare(source: Locale, target: Locale, onProgress?: (ratio: number) => void): Promise<void> {
-    this.statuses.delete(this.pairId(source, target));
-    await this.translator.prepare(source, target, onProgress);
-    this.failed.clear();
+    const id = this.pairId(source, target);
+    this.statuses.delete(id);
+    this.preparations.set(id, (this.preparations.get(id) ?? 0) + 1);
+    try {
+      await this.translator.prepare(source, target, onProgress);
+      this.failed.clear();
+    } finally {
+      const remaining = this.preparations.get(id)! - 1;
+      if (remaining > 0) this.preparations.set(id, remaining);
+      else this.preparations.delete(id);
+      this.statuses.delete(id);
+    }
   }
 
   request(request: MachineTranslationRequest): void {

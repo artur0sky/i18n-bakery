@@ -45,6 +45,8 @@ export const SpeakButton: React.FC<SpeakButtonProps> = ({ text, i18nKey, default
 
 export interface TranslationPackButtonProps {
   label?: string;
+  /** Localized message shown when preparation fails. */
+  errorMessage?: string;
   children?: React.ReactNode;
   className?: string;
 }
@@ -53,23 +55,39 @@ export interface TranslationPackButtonProps {
  * Offers the one-time on-device language pack download. Renders nothing unless
  * the browser supports the Translator API and the pack still needs a user gesture.
  */
-export const TranslationPackButton: React.FC<TranslationPackButtonProps> = ({ label = 'Enable on-device translation', children, className }) => {
-  const { locale } = useI18n();
+export const TranslationPackButton: React.FC<TranslationPackButtonProps> = ({ label = 'Enable on-device translation', errorMessage = 'Unable to prepare on-device translation. Please try again.', children, className }) => {
+  const { i18n, locale } = useI18n();
   const { status, progress, prepare } = useMachineTranslation();
-  if (status !== 'downloadable' && status !== 'downloading') return null;
+  const [errorLocale, setErrorLocale] = React.useState<string | null>(null);
+  React.useEffect(() => {
+    if (status === 'available') setErrorLocale(null);
+  }, [status]);
+  const canPrepare = status === 'downloadable' || status === 'downloading';
+  if (!canPrepare && errorLocale !== locale) return null;
 
   const busy = status === 'downloading' || progress !== null;
   return (
-    <button
-      type="button"
-      className={className}
-      lang={locale}
-      disabled={busy}
-      aria-busy={busy}
-      onClick={() => prepare().catch(() => undefined)}
-    >
-      {children ?? label}
-      {progress !== null ? ` (${Math.round(progress * 100)}%)` : ''}
-    </button>
+    <>
+      {canPrepare && (
+        <button
+          type="button"
+          className={className}
+          lang={locale}
+          disabled={busy}
+          aria-busy={busy}
+          onClick={() => {
+            setErrorLocale(null);
+            void prepare().catch(error => {
+              i18n.getLogger().error('[i18n-bakery] Unable to prepare on-device translation', error);
+              setErrorLocale(locale);
+            });
+          }}
+        >
+          {children ?? label}
+          {progress !== null ? ` (${Math.round(progress * 100)}%)` : ''}
+        </button>
+      )}
+      {errorLocale === locale && <span role="alert">{errorMessage}</span>}
+    </>
   );
 };

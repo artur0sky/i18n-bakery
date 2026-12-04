@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { NumberFormatPlugin } from '@i18n-bakery/core'
-import type { I18nConfig, TranslationMap } from '@i18n-bakery/core'
+import type { I18nConfig, MachineTranslationStatus, TranslationMap } from '@i18n-bakery/core'
 import { I18nProvider } from '@i18n-bakery/react'
 import { ShowcasePage } from '../src/pages/showcase/ShowcasePage'
 import en from '../public/locales/en-US/showcase.json'
@@ -78,4 +78,30 @@ it('updates localized ICU ordinals after changing language in the React demo', a
   fireEvent.click(await screen.findByRole('button', { name: ja.sections.pluralization.title }))
   expect(screen.getByText('第1位')).toBeTruthy()
   expect(screen.getByText('第2位')).toBeTruthy()
+})
+
+it('updates the native model status and sample after preparing the language pack', async () => {
+  let status: MachineTranslationStatus = 'downloadable'
+  const config: I18nConfig = {
+    locale: 'es-MX',
+    fallbackLocale: 'en-US',
+    autoTranslateOptions: { notifyDelayMs: 0 },
+    loader: { load: async (locale, namespace) => namespace === 'showcase'
+      ? locales.find(item => item.locale === locale)?.catalog ?? null
+      : null },
+    machineTranslator: {
+      availability: async () => status,
+      prepare: async () => { status = 'available' },
+      translate: async text => text === 'Fresh bread comes out of the oven every morning.'
+        ? 'Cada mañana sale pan fresco del horno.'
+        : text,
+    },
+  }
+  render(<I18nProvider config={config}><ShowcasePage /></I18nProvider>)
+  fireEvent.click(await screen.findByRole('button', { name: es.sections.native.title }))
+  expect(await screen.findByText(es.nativeDemo.translation.status.downloadable)).toBeTruthy()
+  fireEvent.click(await screen.findByRole('button', { name: es.nativeDemo.translation.enable }))
+  expect(await screen.findByText(es.nativeDemo.translation.status.available)).toBeTruthy()
+  await waitFor(() => expect(screen.queryByRole('button', { name: es.nativeDemo.translation.enable })).toBeNull())
+  expect(await screen.findByText('Cada mañana sale pan fresco del horno.')).toBeTruthy()
 })

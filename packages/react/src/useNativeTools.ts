@@ -8,30 +8,48 @@ import { useI18n } from './I18nProvider';
  */
 export function useMachineTranslation() {
   const { i18n, locale } = useI18n();
-  const [status, setStatus] = useState<MachineTranslationStatus>('unsupported');
-  const [progress, setProgress] = useState<number | null>(null);
+  const [readiness, setReadiness] = useState<{ locale: string; status: MachineTranslationStatus }>({ locale, status: 'unsupported' });
+  const [preparation, setPreparation] = useState<{ locale: string; progress: number } | null>(null);
   const active = useRef(true);
+  const requestId = useRef(0);
+  const currentLocale = useRef(locale);
+  currentLocale.current = locale;
 
   const refresh = useCallback(() => {
-    i18n.getMachineTranslationStatus().then(next => active.current && setStatus(next));
-  }, [i18n]);
+    if (currentLocale.current !== locale) return;
+    const id = ++requestId.current;
+    void i18n.getMachineTranslationStatus().then(next => {
+      if (active.current && id === requestId.current && currentLocale.current === locale) {
+        setReadiness({ locale, status: next });
+      }
+    });
+  }, [i18n, locale]);
 
   useEffect(() => {
     active.current = true;
     refresh();
-    return () => { active.current = false; };
-  }, [refresh, locale]);
-
-  const prepare = useCallback(async () => {
-    setProgress(0);
-    try {
-      await i18n.prepareMachineTranslation(ratio => active.current && setProgress(ratio));
-    } finally {
-      if (active.current) setProgress(null);
-      refresh();
-    }
+    const unsubscribe = i18n.subscribe(refresh);
+    return () => {
+      active.current = false;
+      requestId.current++;
+      unsubscribe();
+    };
   }, [i18n, refresh]);
 
+  const prepare = useCallback(async () => {
+    setPreparation({ locale, progress: 0 });
+    try {
+      await i18n.prepareMachineTranslation(ratio => {
+        if (active.current && currentLocale.current === locale) setPreparation({ locale, progress: ratio });
+      });
+    } finally {
+      if (active.current) setPreparation(current => current?.locale === locale ? null : current);
+      refresh();
+    }
+  }, [i18n, locale, refresh]);
+
+  const status = readiness.locale === locale ? readiness.status : 'unsupported';
+  const progress = preparation?.locale === locale ? preparation.progress : null;
   return { status, progress, prepare, supported: status !== 'unsupported' && status !== 'unavailable' };
 }
 

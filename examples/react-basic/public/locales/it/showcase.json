@@ -63,6 +63,7 @@
       "badge": "API Chromium",
       "downloadHint": "Il pulsante di download appare solo quando il browser richiede un'azione dell'utente.",
       "enable": "Attiva la traduzione sul dispositivo",
+      "error": "Impossibile preparare il pacchetto lingua. Riprova.",
       "keyMode": "Non verificato in modalità chiavi",
       "modelStatus": "Stato del modello · en-US → {{locale}}",
       "optOut": "Esclusione per singolo testo",

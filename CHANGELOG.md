@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Keep on-device translation readiness in sync during and after pack preparation, and surface preparation failures in the React button.
 - Load the active namespace even when a cached fallback is available; prefer active-locale plural forms and apply the fallback locale's CLDR rules to fallback forms.
 - Make synchronously initialized plugins available for the first translation, notify subscribers when asynchronous plugins become ready, and report initialization errors.
 - Update ICU cardinal and ordinal rules when the locale changes.

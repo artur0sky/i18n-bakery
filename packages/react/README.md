@@ -124,6 +124,7 @@ With `machineTranslator: new ChromeTranslator()` in the config (see [`@i18n-bake
 import { SpeakButton, TranslationPackButton, useSpeech, useMachineTranslation } from '@i18n-bakery/react'
 
 <TranslationPackButton />   {/* only when the language pack still needs a user-initiated download */}
+<TranslationPackButton errorMessage="Could not prepare the language pack. Please try again." />
 <SpeakButton i18nKey="description" defaultText="Welcome" speechable label="Listen" />
 <SpeakButton text="Any plain text" label="Listen" />
 
@@ -132,6 +133,8 @@ const { status, progress, prepare } = useMachineTranslation()
 ```
 
 `SpeakButton` reads text aloud in the active locale (override with `locale`). With `i18nKey` it renders only when the text is speechable: the global `speechable` config flag, overridden by the `speechable` prop in either direction. With `text` it always renders when speech is supported.
+
+`useMachineTranslation` refreshes its status when Core notifies subscribers, including after another component prepares a pack. `TranslationPackButton` reports preparation errors with an alert and logs the underlying error; pass a localized `errorMessage` and retry when the pair remains downloadable.
 
 ---
 
