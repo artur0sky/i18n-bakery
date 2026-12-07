@@ -48,7 +48,7 @@
     "dependencies": {
         "@babel/parser": "8.1.3",
         "@babel/traverse": "8.1.3",
-        "@babel/types": "8.1.3",
+        "@babel/types": "8.1.5",
         "@i18n-bakery/baker": "workspace:*",
         "@i18n-bakery/core": "workspace:*",
         "@i18n-bakery/poacher": "workspace:*",
