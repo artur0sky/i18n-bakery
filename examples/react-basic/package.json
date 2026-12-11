@@ -19,7 +19,7 @@
   "devDependencies": {
     "@i18n-bakery/cli": "workspace:*",
     "@i18n-bakery/tray": "workspace:*",
-    "@tabler/icons-react": "3.53.0",
+    "@tabler/icons-react": "3.56.0",
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/react": "16.3.3",
     "@types/node": "24.19.4",
