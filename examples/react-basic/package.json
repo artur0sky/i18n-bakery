@@ -32,7 +32,7 @@
     "postcss": "8.5.33",
     "tailwindcss": "4.3.5",
     "tailwindcss-patch": "10.0.2",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "unplugin-tailwindcss-mangle": "6.0.1",
     "vite": "8.4.0",
     "vitest": "5.1.2",
