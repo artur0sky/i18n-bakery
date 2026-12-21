@@ -59,7 +59,7 @@
   "dependencies": {
     "@i18n-bakery/baker": "workspace:*",
     "@i18n-bakery/core": "workspace:*",
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "fs-extra": "11.4.1",
     "glob": "14.0.6",
     "zod": "4.6.7"
